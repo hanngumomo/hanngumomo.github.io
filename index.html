@@ -620,7 +620,7 @@ async function azureSpeak(text,btn,py){
 const AUD={set:null,cur:null,tok:0,pool:null};
 const audKey=t=>String(t||'').replace(/[\s（()）]/g,'');
 function audHash(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
-fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.files)AUD.set=new Set(m.files)}).catch(()=>{});
+fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.files){AUD.set=new Set(m.files);AUD.ver=m.v||1}}).catch(()=>{});
 function audPool(){if(AUD.pool)return AUD.pool;const set=new Set();
   LESSONS.forEach(l=>{l.texts.forEach(t=>t.lines.forEach(x=>set.add(audKey(x[1]))));[...l.notes,...l.grammar].forEach(g=>(g.ex||[]).forEach(e=>set.add(audKey(e[0]))));(l.tr||[]).forEach(t=>set.add(audKey(t.zh.replace(/\|/g,''))))});
   return AUD.pool=[...set].filter(k=>k.length>=4&&AUD.set.has(audHash(k))).sort((a,b)=>b.length-a.length)}
@@ -634,7 +634,7 @@ function audPlay(plan,btn){
   const tok=AUD.tok;if(btn)btn.classList.add('playing');
   const done=()=>{if(tok===AUD.tok&&btn)btn.classList.remove('playing')};
   const step=i=>{if(tok!==AUD.tok)return;if(i>=plan.length){done();return}
-    const a=new Audio('audio/'+plan[i]+'.mp3');a.preservesPitch=true;a.playbackRate=S.rate===1?1:.8;AUD.cur=a;
+    const a=new Audio('audio/'+plan[i]+'.mp3?v='+(AUD.ver||1));a.preservesPitch=true;a.playbackRate=S.rate===1?1:.8;AUD.cur=a;
     a.onended=()=>setTimeout(()=>step(i+1),i+1<plan.length?320:0);
     a.onerror=()=>{if(tok===AUD.tok){done();AUD.set&&AUD.set.delete(plan[i]);}};
     a.play().catch(()=>done())};
