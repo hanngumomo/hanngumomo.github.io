@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Ứng dụng ôn tập tiếng Trung theo Giáo trình Hán ngữ 3 và 4 (25 bài), trình độ HSK 3. Người học xem từ vựng, thẻ lật, bài khóa, ngữ pháp từng bước, luyện dịch Việt–Trung bằng ghép thẻ hoặc gõ câu, đọc hiểu và làm trắc nghiệm. Giao diện Giáng sinh với tuyết rơi và linh vật gấu trúc, có Pinyin, phát âm, Pomodoro và sổ tay. Còn gọi là Chinese study app, HSK flashcards, Hanyu Jiaocheng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css" rel="stylesheet">
 <style>
@@ -1035,9 +1035,54 @@ window.MOMO={
   saveWords(ws){const st=MOMO.state();const nw=ws.map(w=>({h:w.h,p:w.p,m:w.m,t:'Từ vựng tự thêm',ex:w.ex,ep:w.ep,ev:w.ev}));if(JSON.stringify(nw)!==JSON.stringify(st.words||[])){st.words=nw;save()}}
 };
 VIEWS.games=()=>{const st=MOMO.state();
-  return `<div class="row between"><div><div class="title">Trò chơi</div><div class="sub">5 trò chơi ôn từ vựng 25 bài Hán ngữ 3 & 4. Điểm và từ tự thêm được lưu theo tài khoản.</div></div>
+  return `<div class="row between"><div><div class="title">Trò chơi</div><div class="sub">5 trò chơi ôn từ vựng 25 bài Hán ngữ 3 & 4 · nhấn <span class="kbd">Enter</span> để kiểm tra / chuyển câu.</div></div>
    <span class="tag butter" style="font-size:14px;padding:6px 14px">Hạt Dẻ Vàng: <b id="gameScore">${st.score||0}</b></span></div>
-   <iframe id="gameFrame" src="games.html" title="Trò chơi" loading="lazy" style="display:block;width:100%;height:calc(100dvh - 190px);min-height:520px;border:0;border-radius:var(--r);margin-top:14px;background:#fff;box-shadow:var(--shadow)"></iframe>`};
+   <div id="gameHost" style="margin-top:14px;min-height:420px"></div>`};
+const GAME={src:null,api:null};
+const GAME_CSS=`:host{display:block}
+.gbody{background:none!important;padding:0!important;min-height:0!important;overflow:visible!important;font-family:var(--font-sans);color:var(--ink)}
+.top-bar{max-width:none!important;margin:0 0 12px!important;justify-content:flex-end!important}
+.brand-tag,#btn-toggle-snow,#score-display,.postcard-header{display:none!important}
+.pill-btn{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--border-soft)!important}
+.pill-btn.active{background:var(--evergreen)!important;color:#fff!important;border-color:var(--evergreen)!important}
+.postcard-frame{max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+.postcard-inner{background:none!important;padding:0!important}
+.game-stage{animation:gfade .25s cubic-bezier(.22,1,.36,1)}
+@keyframes gfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`;
+async function mountGames(){
+  const host=$('#gameHost');if(!host)return;
+  try{
+    if(!GAME.src){const r=await fetch('games.html',{cache:'no-cache'});if(!r.ok)throw 0;const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+      const css=[...doc.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/:root\s*\{/g,':host{').replace(/(^|[\s,}])body\s*\{/g,'$1.gbody{').replace(/(^|[\s,}])html\s*\{/g,'$1.ghtml{');
+      const scripts=[...doc.querySelectorAll('script')].map(x=>x.textContent);doc.querySelectorAll('script,style,canvas').forEach(x=>x.remove());
+      GAME.src={css,html:doc.body.innerHTML,js:scripts[0]}}
+    if(!$('#gameHost'))return;
+    const root=host.shadowRoot||host.attachShadow({mode:'open'});
+    root.innerHTML=`<style>${GAME.src.css}\n${GAME_CSS}</style><div class="gbody">${GAME.src.html}</div>`;
+    const GDOC={getElementById:id=>root.getElementById(id),querySelector:q=>root.querySelector(q),querySelectorAll:q=>root.querySelectorAll(q),
+      createElement:t=>document.createElement(t),addEventListener:(ev,fn,o)=>{if(ev==='DOMContentLoaded')GDOC._ready.push(fn);else document.addEventListener(ev,fn,o)},_ready:[],body:root,documentElement:host};
+    const BRIDGE=`;(function(){const M=window.MOMO;snowEnabled=false;
+      speakChinese=function(text,rate){if(!soundEnabled||!text)return;M.speak(String(text),rate!=null&&rate<0.85)};
+      const st=M.state();const custom=(st.words||[]).filter(w=>w&&w.h&&w.p&&w.m);const seen=new Set();
+      vocabList=[...custom,...M.lessonWords(),...vocabList].filter(w=>{const k=w.h+'|'+w.t;if(seen.has(k))return false;seen.add(k);return true});
+      const cur=M.currentTopic();if(vocabList.some(w=>w.t===cur))selectedTopic=cur;
+      totalScore=st.score||0;const _add=addScore;addScore=function(p){_add(p);M.addScore(p,currentGame)};
+      const _pop=populateTopics;populateTopics=function(){_pop();const sel=document.getElementById('topic-select');if(sel)sel.value=selectedTopic;
+        M.saveWords(vocabList.filter(w=>w.t==='Từ vựng tự thêm'));const b=document.getElementById('btn-open-vocab');if(b)b.textContent='Kho từ vựng ('+vocabList.length+')'};
+      document.addEventListener('DOMContentLoaded',()=>{const ps=document.getElementById('active-pool-stat');if(ps)ps.textContent='Đang dùng: '+getActivePool().length+' từ vựng'});
+      return {enter(){const g=currentGame,$=id=>document.getElementById(id),cl=id=>{const b=$(id);if(b){b.click();return true}return false};
+        if(document.getElementById('vocab-modal').classList.contains('open'))return false;
+        if(g===1)return bakeState.matchedPairs.length===bakeState.pairs.length?cl('g1-new'):false;
+        if(g===2)return cl('g2-next');
+        if(g===3)return false;
+        if(g===4){const fb=$('g4-feedback');return fb&&fb.classList.contains('success')?cl('g4-next'):cl('g4-check')}
+        if(g===5)return cl('g5-next');return false}};
+    })()`;
+    GAME.api=new Function('document',GAME.src.js+'\nreturn '+BRIDGE.slice(1)+';')(GDOC);
+    GDOC._ready.forEach(fn=>fn());
+  }catch(e){console.warn('games',e);host.innerHTML='<div class="empty">Chưa tải được trò chơi. Kiểm tra mạng rồi mở lại mục này nhé.</div>'}
+}
+after.games=()=>{mountGames()};
 
 /* ---------- TOOLS ---------- */
 VIEWS.tools=()=>{
@@ -1246,7 +1291,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');closePop()}
   if(S.view==='quiz'&&Q&&!Q.done&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>-1&&Q.picked==null){const i=k%4;if(i<Q.list[Q.i].o.length&&!Q.elim.includes(i))pickAnswer(i)}else if(e.key==='Enter'&&Q.picked!=null)nextQ()}
-  if(e.key==='Enter'&&e.target.id==='tyIn'&&!e.shiftKey){e.preventDefault();$('[data-act="tyCheck"]').click()}
+  if(e.key==='Enter'&&e.target.id==='tyIn'&&!e.shiftKey){e.preventDefault();($('#tyRes').classList.contains('open')?$('[data-act="tyNav"][data-d="1"]'):$('[data-act="tyCheck"]')).click();return}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)&&!$('.dlg')){
+    if(S.view==='games'&&GAME.api){const h=$('#gameHost'),ia=h&&h.shadowRoot&&h.shadowRoot.activeElement;if(!(ia&&/INPUT|TEXTAREA|SELECT/.test(ia.tagName))&&GAME.api.enter()){e.preventDefault();return}}
+    if(S.view==='practice'&&S.xTab==='cards'&&$('#tokAns')){e.preventDefault();($('#trRes').classList.contains('open')?$('[data-act="trNav"][data-d="1"]'):$('[data-act="trCheck"]')).click();return}
+    if(S.view==='practice'&&S.xTab==='type'&&$('#tyRes')){e.preventDefault();($('#tyRes').classList.contains('open')?$('[data-act="tyNav"][data-d="1"]'):$('[data-act="tyCheck"]')).click();return}
+  }
 });
 function importJson(text){try{const o=JSON.parse(text);const data=o&&o.app==='hsk3momo'?o.data:o;if(!data||typeof data!=='object'||!('qz' in data||'as' in data))throw new Error('format');
   const merged=mergeState(stripState(S),Object.assign(stripState(data),{_ts:Date.now()}));const cm=new Map();[...S.custom,...(data.custom||[])].forEach(q=>cm.set(q.id,q));
