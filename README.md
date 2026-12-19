@@ -16,4 +16,4 @@
 
 ## Xuất bản bằng GitHub Pages
 
-Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, thư mục `/ (root)` → Save.
+Đang chạy tại **https://hanngumomo.github.io** (Settings → Pages → Deploy from a branch → `main` / root).

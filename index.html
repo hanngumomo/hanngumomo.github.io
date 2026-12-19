@@ -376,10 +376,11 @@ const UIKEYS=['view','tTab','xTab','L'];
 function setSync(st){SYNC.status=st;const el=document.getElementById('syncChip');if(el){const m=SYNCTXT[st];el.textContent=m[0];el.title=m[1];el.dataset.st=st}const t=document.getElementById('syncInfo');if(t)t.innerHTML=syncInfoHTML()}
 const SYNCTXT={local:['💾 Trên máy này','Tiến độ chỉ lưu trong trình duyệt này. Mở bản trên claude.ai để đồng bộ giữa các máy.'],login:['🔑 Chưa đăng nhập','Đã cấu hình Supabase — vào Công cụ để đăng nhập'],connecting:['🔄 Đang kết nối…','Đang tải tiến độ từ tài khoản Claude của bạn'],saving:['🔄 Đang lưu…','Đang đồng bộ lên tài khoản Claude'],ok:['☁️ Đã đồng bộ','Tiến độ đã được lưu lên đám mây và đồng bộ với mọi máy bạn đăng nhập'],error:['⚠️ Chưa đồng bộ','Không kết nối được, tiến độ vẫn lưu trên máy này và sẽ thử lại']};
 function syncInfoHTML(){
-  if(SYNC.status==='local')return `<b>💾 Đang lưu trên máy này.</b> Muốn đồng bộ điện thoại ↔ máy tính, hãy mở bản app trên <b>claude.ai</b> (link artifact) khi đã đăng nhập cùng một tài khoản Claude. Có thể chuyển tiến độ cũ sang bằng nút Xuất/Nhập JSON bên dưới.`;
+  if(SYNC.status==='local'&&!IN_CLAUDE)return `<b>💾 Đang lưu trên máy này.</b> Đăng nhập hoặc đăng ký bên dưới để đồng bộ giữa các máy.`;
+  if(SYNC.status==='local')return `<b>💾 Đang lưu trên máy này.</b> Muốn đồng bộ điện thoại ↔ máy tính, hãy mở bản app trên <b>claude.ai</b> (link artifact) khi đã đăng nhập cùng một tài khoản Claude. `;
   if(SYNC.status==='error')return `<b>⚠️ Chưa đồng bộ được.</b> Tiến độ vẫn được giữ trên máy này và sẽ tự đẩy lên khi kết nối lại.`;
-  if(SYNC.status==='login')return `<b>🔑 Đã cấu hình Supabase.</b> Đăng nhập ở ô Supabase bên dưới để bắt đầu đồng bộ.`;
-  if(SYNC.provider==='supabase')return `<b>☁️ Đồng bộ bằng Supabase</b> (${esc(SBUSER&&SBUSER.email||'')}). Mở app ở máy nào, đăng nhập cùng tài khoản này là thấy cùng tiến độ.${SYNC.at?`<br><span class="small muted">Lần đồng bộ gần nhất: ${new Date(SYNC.at).toLocaleTimeString('vi-VN')}</span>`:''}`;
+  if(SYNC.status==='login')return `<b>🔑 Chưa đăng nhập.</b> Đăng nhập hoặc đăng ký bên dưới để lưu tiến độ và đồng bộ giữa các máy.`;
+  if(SYNC.provider==='supabase')return `<b>☁️ Đã đăng nhập:</b> ${esc(SBUSER&&SBUSER.email||'')}. Mở app ở máy nào, đăng nhập cùng tài khoản này là thấy cùng tiến độ.${SYNC.at?`<br><span class="small muted">Lần đồng bộ gần nhất: ${new Date(SYNC.at).toLocaleTimeString('vi-VN')}</span>`:''}`;
   return `<b>☁️ Đồng bộ bằng tài khoản Claude.</b> Mở app này trên máy nào (đã đăng nhập cùng tài khoản) cũng thấy cùng tiến độ, sổ tay, câu sai và bộ đề tự nhập. Dữ liệu là của riêng bạn, người khác mở link cũng không xem được.${SYNC.at?`<br><span class="small muted">Lần đồng bộ gần nhất: ${new Date(SYNC.at).toLocaleTimeString('vi-VN')}</span>`:''}`;
 }
 function stripState(o){const c=clone(o);delete c.custom;delete c._cts;return c}
@@ -941,11 +942,7 @@ Giải thích: Phủ định việc đã xảy ra dùng 没.
     ${sets.length?`<hr class="soft"><b>Bộ đề đã nhập</b>${sets.map(s=>`<div class="row between" style="margin-top:6px"><span>📘 ${esc(s)} <span class="muted small">(${S.custom.filter(q=>q.set===s).length} câu)</span></span><span class="row"><button class="btn mint sm sp" data-act="impPlay" data-s="${esc(s)}">Luyện</button><button class="btn ghost sm sp" data-act="impDel" data-s="${esc(s)}">Xóa</button></span></div>`).join('')}`:''}
    </div>
    <div class="stack">
-    <div class="card stack"><h3>☁️ Lưu trữ & đồng bộ</h3><div class="box use small" id="syncInfo">${syncInfoHTML()}</div>
-     <div class="small muted">Tự động lưu: tiến độ nắm bài, từ đã thuộc, lịch sử trắc nghiệm, câu sai, câu dịch đã làm, sổ tay và bộ đề tự nhập.</div>
-     <div class="row"><button class="btn sky sp" data-act="export">⬇️ Xuất JSON</button><button class="btn sky sp" data-act="copyJson">📋 Sao chép JSON</button><button class="btn lav sp" data-act="import">⬆️ Nhập JSON</button><button class="btn ghost sp" data-act="reset">🗑️ Đặt lại</button></div>
-     <details><summary class="small" style="cursor:pointer">Dán JSON để khôi phục</summary><textarea class="inp" id="pasteJson" rows="3" placeholder="Dán nội dung file sao lưu vào đây…" style="margin-top:8px"></textarea><button class="btn lav sm sp" data-act="pasteImport" style="margin-top:8px">Khôi phục từ nội dung dán</button></details></div>
-    ${IN_CLAUDE?'':supaCardHTML()}
+    ${accountCardHTML()}
     <div class="card stack"><h3>⏱️ Đồng hồ Pomodoro</h3>
      <div class="row"><label>Học <input class="inp" type="number" min="1" max="90" value="${S.pomo.focus}" data-pomo="focus" style="width:80px;display:inline-block"> phút</label>
       <label>Nghỉ <input class="inp" type="number" min="1" max="30" value="${S.pomo.brk}" data-pomo="brk" style="width:80px;display:inline-block"> phút</label></div>
@@ -955,17 +952,16 @@ Giải thích: Phủ định việc đã xảy ra dùng 没.
    <div class="card" style="margin-top:16px"><h3>📝 Sổ tay ghi chú (${notes.length})</h3>
     ${notes.length?notes.map(([id,v])=>{const m=id.match(/^([ng])(\d+)-(\d+)$/);if(!m)return '';const li=+m[2];const p=points(li).find(x=>x.id===id);return `<div class="ex"><div style="flex:1"><div class="small"><b>Bài ${LESSONS[li].n}</b> · ${esc(p?p.t:'')}</div><div style="white-space:pre-wrap">${esc(v)}</div></div><button class="btn ghost sm sp" data-act="gotoPoint" data-id="${id}">Mở</button></div>`}).join(''):'<div class="muted">Chưa có ghi chú. Ghi ở cuối mỗi điểm ngữ pháp trong mục Ôn lý thuyết.</div>'}</div>`;
 };
-function supaCardHTML(){const c=supaCfg()||{};
-  return `<div class="card stack"><h3>🟢 Đồng bộ bằng Supabase</h3>
-   <div class="small muted">${c.builtin?'Đã kết nối sẵn với dự án Supabase của bạn — chỉ cần đăng ký / đăng nhập bên dưới.':'Đang dùng dự án Supabase tự cấu hình.'} Muốn đổi dự án thì dán Project URL và publishable/anon key. Tuyệt đối không dán khóa <b>service_role</b> hay secret key.</div>
-   <input class="inp" id="sbUrl" placeholder="https://xxxx.supabase.co" value="${esc(c.url||'')}" autocomplete="off">
-   <input class="inp" id="sbKey" placeholder="anon public key (eyJ…)" value="${esc(c.key||'')}" autocomplete="off">
-   <div class="row"><button class="btn mint sm sp" data-act="sbSave">Lưu cấu hình</button>${supaStored()?'<button class="btn ghost sm sp" data-act="sbClear">Dùng lại dự án mặc định</button>':''}</div>
-   ${!c.url?'':SBUSER?`<div class="box ok small">Đang đăng nhập: <b>${esc(SBUSER.email||'')}</b></div>
+function accountCardHTML(){const c=IN_CLAUDE?null:supaCfg();
+  let body='';
+  if(c&&c.url){body=SBUSER?`<div class="row"><button class="btn ghost sm sp" data-act="sbOut">Đăng xuất</button></div>
     <div><div class="small muted" style="font-weight:700;margin-bottom:6px">🎙️ GIỌNG ĐỌC</div><select class="lessonsel" id="ttsSel" style="max-width:100%">${AZ_VOICES.map(([v,t])=>`<option value="${v}" ${(S.ttsVoice||'zh-CN-XiaoxiaoNeural')===v?'selected':''}>Azure · ${t}</option>`).join('')}<option value="device" ${S.ttsVoice==='device'?'selected':''}>Giọng có sẵn của máy</option></select></div>
-    <div class="row"><button class="btn sky sm sp" data-act="ttsTest">🔊 Nghe thử</button><button class="btn ghost sm sp" data-act="sbOut">Đăng xuất</button></div>`:
+    <div class="row"><button class="btn sky sm sp" data-act="ttsTest">🔊 Nghe thử</button></div>`:
    `<input class="inp" id="sbEmail" type="email" placeholder="Email" autocomplete="email"><input class="inp" id="sbPw" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" autocomplete="current-password">
-    <div class="row"><button class="btn sp" data-act="sbIn">Đăng nhập</button><button class="btn lav sp" data-act="sbUp">Đăng ký</button></div>`}</div>`}
+    <div class="row"><button class="btn sp" data-act="sbIn">Đăng nhập</button><button class="btn lav sp" data-act="sbUp">Đăng ký</button></div>`}
+  return `<div class="card stack"><h3>👤 Tài khoản & đồng bộ</h3><div class="box use small" id="syncInfo">${syncInfoHTML()}</div>
+   ${body}
+   <div class="row" style="justify-content:flex-end"><button class="btn ghost sm sp" data-act="reset">🗑️ Đặt lại tiến độ</button></div></div>`}
 function parseImport(text){
   const blocks=text.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);const out=[],bad=[];
   blocks.forEach((b,bi)=>{
@@ -1113,7 +1109,7 @@ document.addEventListener('click',e=>{
     case 'sbUp':supaAuth('up');break;
     case 'sbOut':supaAuth('out');break;
     case 'import':$('#fileIn').click();break;
-    case 'reset':ask('Đặt lại toàn bộ tiến độ? Nếu đang đồng bộ, mọi máy cũng sẽ bị đặt lại. Nên xuất JSON trước để dự phòng.','Đặt lại').then(async ok=>{if(!ok)return;const keepIt=await ask('Giữ lại bộ đề tự nhập và sổ tay?','Giữ lại','Xóa hết');const keep=keepIt?{custom:S.custom,notes:S.notes}:{};const ui={view:S.view,L:S.L};S=merge(clone(DEF),keep);Object.assign(S,ui);S._ts=Date.now();S._resetAt=S._ts;
+    case 'reset':ask('Đặt lại toàn bộ tiến độ? Nếu đang đồng bộ, mọi máy cũng sẽ bị đặt lại. Không thể hoàn tác.','Đặt lại').then(async ok=>{if(!ok)return;const keepIt=await ask('Giữ lại bộ đề tự nhập và sổ tay?','Giữ lại','Xóa hết');const keep=keepIt?{custom:S.custom,notes:S.notes}:{};const ui={view:S.view,L:S.L};S=merge(clone(DEF),keep);Object.assign(S,ui);S._ts=Date.now();S._resetAt=S._ts;
       // reset must override other devices: push the cleared state as newest (skip merge)
       saveLocal();doPush();saveCustom();render();toast('Đã đặt lại tiến độ')});break;
     case 'pomo':P.run=!P.run;clearInterval(P.t);if(P.run){P.t=setInterval(pomoTick,1000);toast(P.mode==='focus'?'🍅 Bắt đầu tập trung!':'☕ Bắt đầu nghỉ')}renderShell();if(S.view==='tools')render();break;
