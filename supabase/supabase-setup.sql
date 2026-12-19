@@ -55,3 +55,6 @@ begin
     alter publication supabase_realtime add table public.hanngu_progress;
   end if;
 end $$;
+
+-- Cấp quyền cho người dùng đã đăng nhập (RLS vẫn giới hạn mỗi người chỉ thấy dòng của mình)
+grant select, insert, update, delete on public.hanngu_progress to authenticated;
