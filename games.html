@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学习中文吧 — Tiệm Học Chữ Mùa Đông • HSK 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+  <style>
+    :root {
+      --evergreen: #183629;
+      --evergreen-mid: #234b3a;
+      --evergreen-light: #2f614c;
+      --cream: #FAF4E6;
+      --cream-dark: #EFE6D2;
+      --cream-card: #FFFDF8;
+      --cranberry: #9E2A2B;
+      --cranberry-dark: #7A1E1F;
+      --gold: #C89B3C;
+      --gold-light: #E8C77B;
+      --ink: #2B2118;
+      --ink-muted: #66584A;
+      --border-soft: rgba(43, 33, 24, 0.14);
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Quicksand', sans-serif;
+      --font-hanzi: 'LXGW WenKai', 'KaiTi', 'STKaiti', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--evergreen);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(200, 155, 60, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(158, 42, 43, 0.12) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Snow Canvas: strictly non-interactive */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .hanzi {
+      font-family: var(--font-hanzi);
+      font-weight: 400;
+    }
+
+    /* Top Control Bar */
+    .top-bar {
+      max-width: 1060px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(250, 244, 230, 0.1);
+      border: 1px solid rgba(232, 199, 123, 0.35);
+      color: var(--cream);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-tag .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      background: rgba(250, 244, 230, 0.12);
+      color: var(--cream);
+      border: 1px solid rgba(250, 244, 230, 0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 12;
+    }
+
+    .pill-btn:hover {
+      background: rgba(250, 244, 230, 0.22);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .score-badge {
+      background: var(--cranberry);
+      color: var(--cream);
+      border: 1px solid var(--gold-light);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Postcard Container with Air Mail Striped Border */
+    .postcard-frame {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 22px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--cranberry) 0px,
+        var(--cranberry) 14px,
+        var(--cream) 14px,
+        var(--cream) 26px,
+        var(--evergreen-mid) 26px,
+        var(--evergreen-mid) 40px,
+        var(--cream) 40px,
+        var(--cream) 52px
+      );
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+      position: relative;
+      z-index: 10;
+    }
+
+    .postcard-inner {
+      background-color: var(--cream);
+      border-radius: 15px;
+      padding: 26px 26px 32px;
+      position: relative;
+    }
+
+    /* Postcard Header */
+    .postcard-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px dashed rgba(43, 33, 24, 0.22);
+    }
+
+    .header-left {
+      flex: 1 1 320px;
+    }
+
+    .airmail-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 6px;
+    }
+
+    .main-title {
+      font-family: var(--font-hanzi);
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      color: var(--evergreen);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .sub-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+    }
+
+    /* Postage Stamp */
+    .postage-stamp {
+      background: var(--evergreen);
+      color: var(--cream);
+      border: 3px dotted var(--cream);
+      outline: 2px solid var(--evergreen);
+      padding: 10px 14px;
+      border-radius: 6px;
+      text-align: center;
+      min-width: 145px;
+      transform: rotate(2deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .stamp-top {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(232, 199, 123, 0.35);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .stamp-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 1.35rem;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .stamp-bottom {
+      font-size: 0.68rem;
+      margin-top: 4px;
+      color: var(--cream-dark);
+      letter-spacing: 0.08em;
+    }
+
+    /* Topic Filter Bar */
+    .filter-section {
+      margin: 18px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--cream-dark);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--evergreen);
+    }
+
+    .topic-select {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--cream-card);
+      border: 1.5px solid rgba(24, 54, 41, 0.28);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .topic-select:focus {
+      border-color: var(--cranberry);
+    }
+
+    .vocab-stat {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Advent Calendar 5 Game Pockets */
+    .advent-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--evergreen);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .advent-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .advent-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .postcard-inner {
+        padding: 18px 14px 24px;
+      }
+    }
+
+    .pocket-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--evergreen);
+      color: var(--cream);
+      border: 2px solid var(--evergreen-light);
+      border-radius: 14px;
+      padding: 14px 12px 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 124px;
+      box-shadow: 0 6px 14px rgba(24, 54, 41, 0.16);
+    }
+
+    .pocket-btn:nth-child(2),
+    .pocket-btn:nth-child(4) {
+      background: var(--cranberry);
+      border-color: #B84041;
+    }
+
+    .pocket-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(24, 54, 41, 0.25);
+      border-color: var(--gold-light);
+    }
+
+    .pocket-btn.active {
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.35), 0 10px 22px rgba(0, 0, 0, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .pocket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(250, 244, 230, 0.35);
+      padding-bottom: 6px;
+    }
+
+    .pocket-num {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .pocket-status {
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pocket-btn.active .pocket-status {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .pocket-name {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      color: var(--cream);
+    }
+
+    .pocket-desc {
+      font-size: 0.77rem;
+      line-height: 1.3;
+      color: rgba(250, 244, 230, 0.85);
+    }
+
+    /* Game Stage Box */
+    .game-stage {
+      background: var(--cream-card);
+      border: 1.5px solid rgba(24, 54, 41, 0.22);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: inset 0 2px 8px rgba(43, 33, 24, 0.04);
+      position: relative;
+      z-index: 11;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .stage-title-wrap h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--evergreen);
+      margin-bottom: 3px;
+    }
+
+    .stage-title-wrap p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Standard Buttons */
+    .btn {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--evergreen);
+      color: var(--cream);
+      border-color: var(--evergreen);
+    }
+
+    .btn-primary:hover {
+      background: var(--evergreen-light);
+    }
+
+    .btn-cranberry {
+      background: var(--cranberry);
+      color: var(--cream);
+      border-color: var(--cranberry);
+    }
+
+    .btn-cranberry:hover {
+      background: var(--cranberry-dark);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: rgba(43, 33, 24, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--evergreen);
+      background: var(--cream-dark);
+    }
+
+    /* Feedback Banner */
+    .feedback-bar {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .feedback-bar.show {
+      display: block;
+    }
+
+    .feedback-bar.success {
+      background: rgba(24, 54, 41, 0.1);
+      border: 1px solid var(--evergreen);
+      color: var(--evergreen);
+    }
+
+    .feedback-bar.error {
+      background: rgba(158, 42, 43, 0.1);
+      border: 1px solid var(--cranberry);
+      color: var(--cranberry-dark);
+    }
+
+    .feedback-bar.info {
+      background: rgba(200, 155, 60, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+    }
+
+    /* GAME 1: COMPOUND BAKING */
+    .bake-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 560px;
+      margin: 18px auto;
+    }
+
+    @media (max-width: 520px) {
+      .bake-tray {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .char-tile {
+      appearance: none;
+      background: var(--cream);
+      border: 2px solid rgba(43, 33, 24, 0.2);
+      border-radius: 14px;
+      padding: 16px 8px;
+      font-family: var(--font-hanzi);
+      font-size: 2.1rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 0 rgba(43, 33, 24, 0.12);
+    }
+
+    .char-tile:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .char-tile.selected {
+      background: var(--gold);
+      border-color: var(--cranberry);
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 var(--cranberry);
+    }
+
+    .char-tile.matched {
+      background: var(--evergreen);
+      color: var(--cream);
+      border-color: var(--evergreen);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .baked-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .baked-chip {
+      background: var(--cream-dark);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--evergreen);
+      cursor: pointer;
+    }
+
+    /* GAME 2: TONE ORNAMENTS */
+    .prompt-card {
+      text-align: center;
+      background: var(--cream);
+      border: 1.5px dashed rgba(24, 54, 41, 0.3);
+      border-radius: 14px;
+      padding: 20px 16px;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .prompt-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 3.2rem;
+      color: var(--evergreen);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .prompt-meaning {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cranberry);
+      margin-bottom: 10px;
+    }
+
+    .ornament-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .ornament-btn {
+      appearance: none;
+      background: var(--cream);
+      border: 2px solid var(--evergreen-mid);
+      border-radius: 999px;
+      padding: 15px 18px;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      box-shadow: 0 5px 12px rgba(24, 54, 41, 0.1);
+    }
+
+    .ornament-btn:hover {
+      background: var(--evergreen);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .ornament-btn.correct {
+      background: var(--evergreen);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .ornament-btn.wrong {
+      background: var(--cranberry);
+      color: var(--cream);
+      border-color: var(--cranberry-dark);
+    }
+
+    /* GAME 3: WORD CHAIN */
+    .chain-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--cream);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+      min-height: 78px;
+    }
+
+    .chain-node {
+      background: var(--evergreen);
+      color: var(--cream);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1.5px solid var(--gold);
+    }
+
+    .chain-node .hz {
+      font-family: var(--font-hanzi);
+      font-size: 1.45rem;
+      display: block;
+    }
+
+    .chain-node .py {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .chain-arrow {
+      font-weight: 700;
+      color: var(--cranberry);
+      font-size: 1.1rem;
+    }
+
+    .chain-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .chain-choice {
+      appearance: none;
+      background: var(--cream);
+      border: 2px solid rgba(43, 33, 24, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .chain-choice:hover {
+      border-color: var(--cranberry);
+      background: #FFF8EB;
+    }
+
+    .chain-choice .hz {
+      font-family: var(--font-hanzi);
+      font-size: 1.65rem;
+      color: var(--evergreen);
+      display: block;
+    }
+
+    .chain-choice .sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* GAME 4: GRAMMAR TRAIN */
+    .train-meaning {
+      text-align: center;
+      background: var(--evergreen);
+      color: var(--cream);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .train-meaning span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .train-track-box {
+      min-height: 68px;
+      background: var(--cream);
+      border: 2px dashed var(--cranberry);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .train-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .train-car {
+      appearance: none;
+      background: var(--cream-card);
+      border: 2px solid var(--evergreen);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: var(--font-hanzi);
+      font-size: 1.4rem;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--evergreen);
+      transition: all 0.15s ease;
+    }
+
+    .train-car:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .train-car.placed {
+      background: var(--evergreen);
+      color: var(--cream);
+      border-color: var(--gold);
+      box-shadow: 0 3px 0 var(--cranberry);
+    }
+
+    /* GAME 5: VINYL LISTENING DETECTIVE */
+    .vinyl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .vinyl-record {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        var(--cream) 0 10px,
+        var(--cranberry) 10px 36px,
+        var(--gold) 36px 39px,
+        #1e1e1e 39px 48px,
+        #2d2d2d 49px 50px,
+        #1b1b1b 51px 62px,
+        #2d2d2d 63px 64px,
+        #181818 65px 100%
+      );
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .vinyl-record.spinning {
+      animation: spinVinyl 4s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .listen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .listen-card {
+      appearance: none;
+      background: var(--cream);
+      border: 2px solid rgba(43, 33, 24, 0.22);
+      border-radius: 12px;
+      padding: 16px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .listen-card:hover {
+      border-color: var(--evergreen);
+      background: #FFF9ED;
+    }
+
+    .listen-card .hz {
+      font-family: var(--font-hanzi);
+      font-size: 2rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .listen-card .reveal {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .listen-card.revealed .reveal {
+      display: block;
+    }
+
+    .listen-card.correct {
+      background: var(--evergreen);
+      border-color: var(--gold);
+    }
+
+    .listen-card.correct .hz,
+    .listen-card.correct .reveal {
+      color: var(--cream);
+    }
+
+    .listen-card.wrong {
+      background: var(--cranberry);
+      border-color: var(--cranberry-dark);
+    }
+
+    .listen-card.wrong .hz,
+    .listen-card.wrong .reveal {
+      color: var(--cream);
+    }
+
+    /* Vocabulary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 27, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      background: var(--evergreen);
+      color: var(--cream);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr auto;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .add-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .text-input {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border: 1.5px solid rgba(43, 33, 24, 0.25);
+      border-radius: 8px;
+      background: var(--cream-card);
+      color: var(--ink);
+    }
+
+    .vocab-table-wrap {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-height: 340px;
+    }
+
+    table.vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.vocab-table th,
+    table.vocab-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    table.vocab-table th {
+      background: var(--cream-dark);
+      color: var(--evergreen);
+      position: sticky;
+      top: 0;
+    }
+
+    .mini-speak {
+      appearance: none;
+      background: var(--evergreen);
+      color: var(--cream);
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <div class="top-bar">
+    <div class="brand-tag">
+      <span class="dot"></span>
+      <span>NORTH POLE STUDY POST • HSK 2</span>
+    </div>
+    <div class="top-actions">
+      <span class="score-badge" id="score-display">Hạt Dẻ Vàng: 0</span>
+      <button type="button" class="pill-btn active" id="btn-toggle-snow">Tuyết rơi: Bật</button>
+      <button type="button" class="pill-btn active" id="btn-toggle-sound">Âm thanh: Bật</button>
+      <button type="button" class="pill-btn" id="btn-open-vocab">Kho từ vựng (148)</button>
+    </div>
+  </div>
+
+  <!-- Main Christmas Postcard -->
+  <main class="postcard-frame">
+    <div class="postcard-inner">
+      <header class="postcard-header">
+        <div class="header-left">
+          <div class="airmail-label">SPECIAL WINTER EDITION • HÁN NGỮ SƠ CẤP</div>
+          <h1 class="main-title">学习中文吧</h1>
+          <p class="sub-title">Tiệm Học Chữ Mùa Đông — 5 túi trò chơi ghi nhớ từ vựng &amp; ngữ pháp HSK 2</p>
+        </div>
+        <div class="postage-stamp">
+          <div class="stamp-top">DECEMBER POST</div>
+          <div class="stamp-hanzi">圣诞快乐</div>
+          <div class="stamp-bottom">25 • XII • HSK 2</div>
+        </div>
+      </header>
+
+      <!-- Topic Filter -->
+      <section class="filter-section">
+        <div class="filter-group">
+          <label for="topic-select" class="filter-label">Chủ đề ôn tập:</label>
+          <select id="topic-select" class="topic-select">
+            <option value="ALL">Tất cả 10 chủ đề HSK 2 (148 từ)</option>
+          </select>
+        </div>
+        <div class="vocab-stat" id="active-pool-stat">Đang dùng: 148 từ vựng chuẩn HSK 2</div>
+      </section>
+
+      <!-- Advent Calendar 5 Game Pockets -->
+      <div class="advent-title">
+        <span>Chọn một túi Lịch Mùa Vọng để bắt đầu chơi:</span>
+      </div>
+      <nav class="advent-grid" id="advent-nav">
+        <button type="button" class="pocket-btn active" data-game="1">
+          <div class="pocket-top">
+            <span class="pocket-num">TÚI 01</span>
+            <span class="pocket-status">Đang mở</span>
+          </div>
+          <div>
+            <div class="pocket-name">Lò Nướng Từ Ghép</div>
+            <div class="pocket-desc">Ghép 2 chữ Hán đơn thành từ đôi hoàn chỉnh</div>
+          </div>
+        </button>
+
+        <button type="button" class="pocket-btn" data-game="2">
+          <div class="pocket-top">
+            <span class="pocket-num">TÚI 02</span>
+            <span class="pocket-status">Mở túi</span>
+          </div>
+          <div>
+            <div class="pocket-name">Bong Bóng Thanh Điệu</div>
+            <div class="pocket-desc">Chọn đúng dấu thanh 1-2-3-4 cho chữ Hán</div>
+          </div>
+        </button>
+
+        <button type="button" class="pocket-btn" data-game="3">
+          <div class="pocket-top">
+            <span class="pocket-num">TÚI 03</span>
+            <span class="pocket-status">Mở túi</span>
+          </div>
+          <div>
+            <div class="pocket-name">Nối Đuôi Chữ Hán</div>
+            <div class="pocket-desc">Thắp sáng chuỗi từ vựng nối tiếp 接龙</div>
+          </div>
+        </button>
+
+        <button type="button" class="pocket-btn" data-game="4">
+          <div class="pocket-top">
+            <span class="pocket-num">TÚI 04</span>
+            <span class="pocket-status">Mở túi</span>
+          </div>
+          <div>
+            <div class="pocket-name">Đoàn Tàu Ngữ Pháp</div>
+            <div class="pocket-desc">Sắp xếp các toa chữ thành câu HSK 2 đúng</div>
+          </div>
+        </button>
+
+        <button type="button" class="pocket-btn" data-game="5">
+          <div class="pocket-top">
+            <span class="pocket-num">TÚI 05</span>
+            <span class="pocket-status">Mở túi</span>
+          </div>
+          <div>
+            <div class="pocket-name">Thám Tử Nghe Âm</div>
+            <div class="pocket-desc">Nghe đĩa than phát âm và bắt đúng mặt chữ</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Active Game Stage -->
+      <section class="game-stage" id="game-stage">
+        <!-- Rendered dynamically by JS -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Vocabulary Manager Modal -->
+  <div class="modal-backdrop" id="vocab-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Kho Từ Vựng HSK 2 &amp; Từ Bổ Sung</h3>
+        <button type="button" class="pill-btn" id="btn-close-vocab">Đóng lại</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 0.86rem; color: var(--ink-muted);">
+          Thêm nhanh từ vựng mới của riêng bạn vào kho chơi chung:
+        </div>
+        <div class="add-form">
+          <input type="text" id="new-hanzi" class="text-input hanzi" placeholder="Chữ Hán (vd: 圣诞)" />
+          <input type="text" id="new-pinyin" class="text-input" placeholder="Pinyin (vd: shèngdàn)" />
+          <input type="text" id="new-meaning" class="text-input" placeholder="Nghĩa tiếng Việt" />
+          <button type="button" class="btn btn-primary" id="btn-add-word">Thêm từ</button>
+        </div>
+        <input type="text" id="search-vocab" class="text-input" placeholder="Tìm kiếm chữ Hán, pinyin hoặc nghĩa tiếng Việt..." />
+        <div class="vocab-table-wrap">
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>Chữ Hán</th>
+                <th>Pinyin</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Chủ đề</th>
+                <th>Nghe</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. HSK 2 DATABASE (148 WORDS) =================
+    const INITIAL_VOCAB = [{"h":"好吃","p":"hǎochī","m":"ngon","t":"Ăn uống & Nhà hàng","ex":"这道菜很好吃。","ep":"Zhè dào cài hěn hǎo chī.","ev":"Món ăn này rất ngon."},{"h":"鸡蛋","p":"jīdàn","m":"trứng gà","t":"Ăn uống & Nhà hàng","ex":"我喜欢吃鸡蛋。","ep":"Wǒ xǐhuān chī jīdàn.","ev":"Tôi thích ăn trứng."},{"h":"咖啡","p":"kāfēi","m":"cà phê","t":"Ăn uống & Nhà hàng","ex":"我每天早上喝咖啡。","ep":"Wǒ měitiān zǎoshang hē kāfēi.","ev":"Tôi uống cà phê mỗi sáng."},{"h":"牛奶","p":"niúnǎi","m":"sữa bò","t":"Ăn uống & Nhà hàng","ex":"我每天早上喝牛奶。","ep":"Wǒ měitiān zǎoshang hē niúnǎi.","ev":"Tôi uống sữa mỗi sáng."},{"h":"西瓜","p":"xīguā","m":"dưa hấu","t":"Ăn uống & Nhà hàng","ex":"我喜欢吃西瓜。","ep":"Wǒ xǐhuān chī xīguā.","ev":"Tôi thích ăn dưa hấu."},{"h":"羊肉","p":"yángròu","m":"thịt cừu","t":"Ăn uống & Nhà hàng","ex":"我喜欢吃羊肉。","ep":"Wǒ xǐhuān chī yángròu.","ev":"Tôi thích ăn thịt cừu."},{"h":"鱼","p":"yú","m":"cá","t":"Ăn uống & Nhà hàng","ex":"我们晚饭吃鱼。","ep":"Wǒmen wǎnfàn chī yú.","ev":"Chúng tôi ăn cá vào bữa tối."},{"h":"服务员","p":"fúwùyuán","m":"nhân viên phục vụ","t":"Ăn uống & Nhà hàng","ex":"服务员请帮忙。","ep":"Fúwùyuán qǐng bāngmáng.","ev":"Nhân viên phục vụ, xin giúp đỡ."},{"h":"身体","p":"shēntǐ","m":"cơ thể","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"你的身体怎么样？","ep":"Nǐ de shēntǐ zěnme yàng?","ev":"Sức khỏe của bạn thế nào?"},{"h":"生病","p":"shēngbìng","m":"bị bệnh","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"他生病了，不能来上课。","ep":"Tā shēngbìng le, bùnéng lái shàngkè.","ev":"Anh ấy bị ốm, không thể đến lớp."},{"h":"药","p":"yào","m":"thuốc","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"我生病了，要吃药。","ep":"Wǒ shēngbìng le, yào chī yào.","ev":"Tôi bị ốm, cần uống thuốc."},{"h":"眼睛","p":"yǎnjing","m":"mắt","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"他的眼睛很大。","ep":"Tā de yǎnjīng hěn dà.","ev":"Mắt của anh ấy rất to."},{"h":"累","p":"lèi","m":"mệt","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"我累了，想休息一下。","ep":"Wǒ lèile, xiǎng xiūxí yīxià.","ev":"Tôi mệt rồi, muốn nghỉ ngơi một chút."},{"h":"休息","p":"xiūxi","m":"nghỉ ngơi","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"我累了，需要休息。","ep":"Wǒ lèile, xūyào xiūxí.","ev":"Tôi mệt rồi, cần nghỉ ngơi."},{"h":"洗","p":"xǐ","m":"rửa","t":"Sức khỏe, Cơ thể & Khám bệnh","ex":"请洗手。","ep":"Qǐng xǐ shǒu.","ev":"Xin rửa tay."},{"h":"机场","p":"jīchǎng","m":"sân bay","t":"Địa điểm & Phương hướng","ex":"机场离这里很近。","ep":"Jīchǎng lí zhèlǐ hěn jìn.","ev":"Sân bay gần đây."},{"h":"教室","p":"jiàoshì","m":"lớp học","t":"Địa điểm & Phương hướng","ex":"学生们在教室里学习。","ep":"Xuéshēngmen zài jiàoshì lǐ xuéxí.","ev":"Học sinh đang học trong lớp học."},{"h":"房间","p":"fángjiān","m":"phòng","t":"Địa điểm & Phương hướng","ex":"房间里很安静。","ep":"Fángjiān lǐ hěn ānjìng.","ev":"Trong phòng rất yên tĩnh."},{"h":"公司","p":"gōngsī","m":"công ty","t":"Địa điểm & Phương hướng","ex":"我在公司工作。","ep":"Wǒ zài gōngsī gōngzuò.","ev":"Tôi làm việc ở công ty."},{"h":"路","p":"lù","m":"đường","t":"Địa điểm & Phương hướng","ex":"这条路很长。","ep":"Zhè tiáo lù hěn cháng.","ev":"Con đường này rất dài."},{"h":"旁边","p":"pángbiān","m":"bên cạnh","t":"Địa điểm & Phương hướng","ex":"学校在我家旁边。","ep":"Xuéxiào zài wǒ jiā pángbiān.","ev":"Trường học ở cạnh nhà tôi."},{"h":"左边","p":"zuǒbiān","m":"bên trái","t":"Địa điểm & Phương hướng","ex":"他坐在我左边。","ep":"Tā zuò zài wǒ zuǒbiān.","ev":"Anh ấy ngồi bên trái tôi."},{"h":"右边","p":"yòubiān","m":"bên phải","t":"Địa điểm & Phương hướng","ex":"他坐在我右边。","ep":"Tā zuò zài wǒ yòubiān.","ev":"Anh ấy ngồi bên phải tôi."},{"h":"外","p":"wài","m":"ngoài","t":"Địa điểm & Phương hướng","ex":"他在外面等你。","ep":"Tā zài wàimiàn děng nǐ.","ev":"Anh ấy đang đợi bạn ở bên ngoài."},{"h":"近","p":"jìn","m":"gần","t":"Địa điểm & Phương hướng","ex":"学校离我家很近。","ep":"Xuéxiào lí wǒ jiā hěn jìn.","ev":"Trường học gần nhà tôi."},{"h":"远","p":"yuǎn","m":"xa","t":"Địa điểm & Phương hướng","ex":"他家离学校很远。","ep":"Tā jiā lí xuéxiào hěn yuǎn.","ev":"Nhà anh ấy cách xa trường học."},{"h":"离","p":"lí","m":"cách (khoảng cách), rời","t":"Địa điểm & Phương hướng","ex":"学校离我家不远。","ep":"Xuéxiào lí wǒ jiā bù yuǎn.","ev":"Trường học không xa nhà tôi."},{"h":"向","p":"xiàng","m":"hướng về, đối với","t":"Địa điểm & Phương hướng","ex":"向左走。","ep":"Xiàng zuǒ zǒu.","ev":"Đi về phía bên trái."},{"h":"船","p":"chuán","m":"thuyền","t":"Giao thông, Di chuyển & Du lịch","ex":"他坐在船上。","ep":"Tā zuò zài chuán shàng.","ev":"Anh ấy ngồi trên thuyền."},{"h":"公共汽车","p":"gōnggòng qìchē","m":"xe buýt","t":"Giao thông, Di chuyển & Du lịch","ex":"公共汽车很方便。","ep":"Gōnggòng qìchē hěn fāngbiàn.","ev":"Xe buýt rất tiện lợi."},{"h":"旅游","p":"lǚyóu","m":"du lịch","t":"Giao thông, Di chuyển & Du lịch","ex":"我喜欢旅游。","ep":"Wǒ xǐhuān lǚyóu.","ev":"Tôi thích du lịch."},{"h":"票","p":"piào","m":"vé","t":"Giao thông, Di chuyển & Du lịch","ex":"我买了两张电影票。","ep":"Wǒ mǎile liǎng zhāng diànyǐng piào.","ev":"Tôi đã mua hai vé xem phim."},{"h":"自行车","p":"zìxíngchē","m":"xe đạp","t":"Giao thông, Di chuyển & Du lịch","ex":"他骑自行车去上班。","ep":"Tā qí zìxíngchē qù shàngbān.","ev":"Anh ấy đi làm bằng xe đạp."},{"h":"走","p":"zǒu","m":"đi","t":"Giao thông, Di chuyển & Du lịch","ex":"我们一起走吧。","ep":"Wǒmen yīqǐ zǒu ba.","ev":"Chúng ta cùng đi nhé."},{"h":"快","p":"kuài","m":"nhanh","t":"Giao thông, Di chuyển & Du lịch","ex":"他跑得很快。","ep":"Tā pǎo de hěn kuài.","ev":"Anh ấy chạy rất nhanh."},{"h":"慢","p":"màn","m":"chậm","t":"Giao thông, Di chuyển & Du lịch","ex":"他走得很慢。","ep":"Tā zǒu de hěn màn.","ev":"Anh ấy đi rất chậm."},{"h":"到","p":"dào","m":"đến","t":"Giao thông, Di chuyển & Du lịch","ex":"我们今天到学校了。","ep":"Wǒmen jīntiān dào xuéxiào le.","ev":"Hôm nay chúng tôi đã đến trường."},{"h":"过","p":"guò","m":"qua, đi qua","t":"Giao thông, Di chuyển & Du lịch","ex":"请过安检门。","ep":"Qǐng guò ānjiǎn mén.","ev":"Mời đi qua cửa an ninh."},{"h":"穿","p":"chuān","m":"mặc","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"你穿的衣服很漂亮。","ep":"Nǐ chuān de yīfú hěn piàoliang.","ev":"Quần áo bạn mặc rất đẹp."},{"h":"贵","p":"guì","m":"đắt, quý","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"这件衣服很贵。","ep":"Zhè jiàn yīfú hěn guì.","ev":"Cái áo này rất đắt."},{"h":"便宜","p":"piányí","m":"rẻ","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"这件衣服很便宜。","ep":"Zhè jiàn yīfú hěn piányí.","ev":"Cái áo này rất rẻ."},{"h":"卖","p":"mài","m":"bán","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"他在商店里卖东西。","ep":"Tā zài shāngdiàn lǐ mài dōngxī.","ev":"Anh ấy bán hàng trong cửa hàng."},{"h":"手表","p":"shǒubiǎo","m":"đồng hồ","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"这块手表很贵。","ep":"Zhè kuài shǒubiǎo hěn guì.","ev":"Chiếc đồng hồ này rất đắt."},{"h":"手机","p":"shǒujī","m":"điện thoại di động","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"我的手机没电了。","ep":"Wǒ de shǒujī méi diàn le.","ev":"Điện thoại của tôi hết pin rồi."},{"h":"元","p":"yuán","m":"Đồng (đơn vị tiền tệ)","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"这本书要十元。","ep":"Zhè běn shū yào shí yuán.","ev":"Quyển sách này giá mười đồng."},{"h":"送","p":"sòng","m":"tặng","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"我送你一本书。","ep":"Wǒ sòng nǐ yī běn shū.","ev":"Tôi tặng bạn một quyển sách."},{"h":"颜色","p":"yánsè","m":"màu sắc","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"你喜欢什么颜色？","ep":"Nǐ xǐhuān shénme yánsè?","ev":"Bạn thích màu gì?"},{"h":"白","p":"bái","m":"trắng","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"他的白色衬衫很漂亮。","ep":"Tā de báisè chènshān hěn piàoliang.","ev":"Áo sơ mi trắng của anh ấy rất đẹp."},{"h":"黑","p":"hēi","m":"đen","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"我的车是黑色的。","ep":"Wǒ de chē shì hēisè de.","ev":"Xe của tôi màu đen."},{"h":"红","p":"hóng","m":"đỏ","t":"Mua sắm, Tiền bạc & Đồ dùng","ex":"她喜欢红色的衣服。","ep":"Tā xǐhuān hóngsè de yīfú.","ev":"Cô ấy thích quần áo màu đỏ."},{"h":"帮助","p":"bāngzhù","m":"giúp đỡ","t":"Học tập, Công việc & Trường lớp","ex":"请你帮忙翻译这篇文章。","ep":"Qǐng nǐ bāngmáng fānyì zhè piān wénzhāng.","ev":"Xin bạn giúp dịch bài viết này."},{"h":"报纸","p":"bàozhǐ","m":"báo","t":"Học tập, Công việc & Trường lớp","ex":"我每天都看报纸。","ep":"Wǒ měitiān dōu kàn bàozhǐ.","ev":"Tôi đọc báo mỗi ngày."},{"h":"错","p":"cuò","m":"sai","t":"Học tập, Công việc & Trường lớp","ex":"他做错了一个题。","ep":"Tā zuò cuòle yīgè tí.","ev":"Anh ấy đã làm sai một bài tập."},{"h":"懂","p":"dǒng","m":"hiểu","t":"Học tập, Công việc & Trường lớp","ex":"我不懂这个问题。","ep":"Wǒ bù dǒng zhège wèntí.","ev":"Tôi không hiểu vấn đề này."},{"h":"回答","p":"huídá","m":"trả lời","t":"Học tập, Công việc & Trường lớp","ex":"请回答我的问题。","ep":"Qǐng huídá wǒ de wèntí.","ev":"Xin trả lời câu hỏi của tôi."},{"h":"开始","p":"kāishǐ","m":"bắt đầu","t":"Học tập, Công việc & Trường lớp","ex":"我们现在开始上课。","ep":"Wǒmen xiànzài kāishǐ shàngkè.","ev":"Bây giờ chúng ta bắt đầu học."},{"h":"考试","p":"kǎoshì","m":"thi","t":"Học tập, Công việc & Trường lớp","ex":"我准备好考试了。","ep":"Wǒ zhǔnbèi hǎo kǎoshì le.","ev":"Tôi đã chuẩn bị sẵn sàng cho kỳ thi."},{"h":"课","p":"kè","m":"bài học","t":"Học tập, Công việc & Trường lớp","ex":"我们今天有三节课。","ep":"Wǒmen jīntiān yǒu sān jié kè.","ev":"Hôm nay chúng ta có ba tiết học."},{"h":"上班","p":"shàngbān","m":"đi làm","t":"Học tập, Công việc & Trường lớp","ex":"我每天八点上班。","ep":"Wǒ měitiān bā diǎn shàngbān.","ev":"Tôi đi làm lúc tám giờ mỗi ngày."},{"h":"题","p":"tí","m":"câu hỏi, đề bài","t":"Học tập, Công việc & Trường lớp","ex":"这道题很难。","ep":"Zhè dào tí hěn nán.","ev":"Câu hỏi này rất khó."},{"h":"问题","p":"wèntí","m":"vấn đề","t":"Học tập, Công việc & Trường lớp","ex":"这个问题很重要。","ep":"Zhège wèntí hěn zhòngyào.","ev":"Vấn đề này rất quan trọng."},{"h":"知道","p":"zhīdào","m":"biết","t":"Học tập, Công việc & Trường lớp","ex":"我知道他是谁。","ep":"Wǒ zhīdào tā shì shéi.","ev":"Tôi biết anh ấy là ai."},{"h":"准备","p":"zhǔnbèi","m":"chuẩn bị","t":"Học tập, Công việc & Trường lớp","ex":"我正在准备考试。","ep":"Wǒ zhèngzài zhǔnbèi kǎoshì.","ev":"Tôi đang chuẩn bị cho kỳ thi."},{"h":"唱歌","p":"chànggē","m":"hát","t":"Giải trí, Thể thao & Sở thích","ex":"我喜欢唱歌。","ep":"Wǒ xǐhuān chànggē.","ev":"Tôi thích hát."},{"h":"打篮球","p":"dǎ lánqiú","m":"chơi bóng rổ","t":"Giải trí, Thể thao & Sở thích","ex":"他打篮球打得很好。","ep":"Tā dǎ lánqiú dǎ de hěn hǎo.","ev":"Anh ấy chơi bóng rổ rất giỏi."},{"h":"跑步","p":"pǎobù","m":"chạy bộ","t":"Giải trí, Thể thao & Sở thích","ex":"我每天早上跑步。","ep":"Wǒ měitiān zǎoshang pǎobù.","ev":"Tôi chạy bộ mỗi sáng."},{"h":"踢足球","p":"tī zúqiú","m":"đá bóng","t":"Giải trí, Thể thao & Sở thích","ex":"我们一起踢足球吧。","ep":"Wǒmen yīqǐ tī zúqiú ba.","ev":"Chúng ta cùng chơi đá bóng nhé."},{"h":"跳舞","p":"tiàowǔ","m":"nhảy múa","t":"Giải trí, Thể thao & Sở thích","ex":"我喜欢跳舞。","ep":"Wǒ xǐhuān tiàowǔ.","ev":"Tôi thích nhảy múa."},{"h":"玩","p":"wán","m":"chơi","t":"Giải trí, Thể thao & Sở thích","ex":"小孩子们在玩游戏。","ep":"Xiǎo háizimen zài wán yóuxì.","ev":"Các em nhỏ đang chơi trò chơi."},{"h":"游泳","p":"yóuyǒng","m":"bơi","t":"Giải trí, Thể thao & Sở thích","ex":"我喜欢游泳。","ep":"Wǒ xǐhuān yóuyǒng.","ev":"Tôi thích bơi lội."},{"h":"运动","p":"yùndòng","m":"vận","t":"Giải trí, Thể thao & Sở thích","ex":"我每天都运动。","ep":"Wǒ měitiān dōu yùndòng.","ev":"Tôi tập thể dục mỗi ngày."},{"h":"大家","p":"dàjiā","m":"mọi người","t":"Gia đình, Con người & Cảm xúc","ex":"大家都很高兴。","ep":"Dàjiā dōu hěn gāoxìng.","ev":"Mọi người đều rất vui."},{"h":"弟弟","p":"dìdì","m":"em trai","t":"Gia đình, Con người & Cảm xúc","ex":"弟弟在玩玩具。","ep":"Dìdì zài wán wánjù.","ev":"Em trai đang chơi đồ chơi."},{"h":"哥哥","p":"gēge","m":"anh trai","t":"Gia đình, Con người & Cảm xúc","ex":"哥哥在家里。","ep":"Gēge zài jiālǐ.","ev":"Anh trai đang ở nhà."},{"h":"孩子","p":"háizi","m":"trẻ con","t":"Gia đình, Con người & Cảm xúc","ex":"孩子们都在玩。","ep":"Háizimen dōu zài wán.","ev":"Những đứa trẻ đang chơi."},{"h":"姐姐","p":"jiějie","m":"chị gái","t":"Gia đình, Con người & Cảm xúc","ex":"姐姐比我大三岁。","ep":"Jiějiě bǐ wǒ dà sān suì.","ev":"Chị gái lớn hơn tôi ba tuổi."},{"h":"快乐","p":"kuàilè","m":"vui vẻ","t":"Gia đình, Con người & Cảm xúc","ex":"祝你生日快乐。","ep":"Zhù nǐ shēngrì kuàilè.","ev":"Chúc bạn sinh nhật vui vẻ."},{"h":"妹妹","p":"mèimei","m":"em gái","t":"Gia đình, Con người & Cảm xúc","ex":"妹妹在唱歌。","ep":"Mèimei zài chànggē.","ev":"Em gái đang hát."},{"h":"男人","p":"nánrén","m":"đàn ông","t":"Gia đình, Con người & Cảm xúc","ex":"那个男人很高。","ep":"Nàgè nánrén hěn gāo.","ev":"Người đàn ông đó rất cao."},{"h":"您","p":"nín","m":"bạn (dùng lịch sự)","t":"Gia đình, Con người & Cảm xúc","ex":"您好，请进。","ep":"Nín hǎo, qǐng jìn.","ev":"Xin chào, mời vào."},{"h":"女人","p":"nǚrén","m":"phụ nữ","t":"Gia đình, Con người & Cảm xúc","ex":"那个女人是我妈妈。","ep":"Nàgè nǚrén shì wǒ māma.","ev":"Người phụ nữ đó là mẹ tôi."},{"h":"妻子","p":"qīzi","m":"vợ","t":"Gia đình, Con người & Cảm xúc","ex":"这是我的妻子。","ep":"Zhè shì wǒ de qīzi.","ev":"Đây là vợ tôi."},{"h":"笑","p":"xiào","m":"cười","t":"Gia đình, Con người & Cảm xúc","ex":"他在笑什么？","ep":"Tā zài xiào shénme?","ev":"Anh ấy đang cười gì vậy?"},{"h":"姓","p":"xìng","m":"họ","t":"Gia đình, Con người & Cảm xúc","ex":"你姓什么？","ep":"Nǐ xìng shénme?","ev":"Họ của bạn là gì?"},{"h":"丈夫","p":"zhàngfu","m":"chồng","t":"Gia đình, Con người & Cảm xúc","ex":"这是我的丈夫。","ep":"Zhè shì wǒ de zhàngfu.","ev":"Đây là chồng tôi."},{"h":"晴","p":"qíng","m":"nắng, quang đãng","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"今天是晴天。","ep":"Jīntiān shì qíngtiān.","ev":"Hôm nay trời nắng."},{"h":"去年","p":"qùnián","m":"năm ngoái","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"我去年去了中国。","ep":"Wǒ qùnián qùle zhōngguó.","ev":"Năm ngoái tôi đã đi Trung Quốc."},{"h":"生日","p":"shēngrì","m":"sinh nhật","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"今天是我的生日。","ep":"Jīntiān shì wǒ de shēngrì.","ev":"Hôm nay là sinh nhật của tôi."},{"h":"时间","p":"shíjiān","m":"thời gian","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"现在我没有时间。","ep":"Xiànzài wǒ méiyǒu shíjiān.","ev":"Bây giờ tôi không có thời gian."},{"h":"晚上","p":"wǎnshàng","m":"buổi tối","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"我晚上九点睡觉。","ep":"Wǒ wǎnshàng jiǔ diǎn shuìjiào.","ev":"Tôi đi ngủ lúc chín giờ tối."},{"h":"小时","p":"xiǎoshí","m":"tiếng đồng hồ","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"我每天学习一个小时。","ep":"Wǒ měitiān xuéxí yī gè xiǎoshí.","ev":"Tôi học một tiếng mỗi ngày."},{"h":"雪","p":"xuě","m":"tuyết","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"明天会下雪。","ep":"Míngtiān huì xià xuě.","ev":"Ngày mai sẽ có tuyết rơi."},{"h":"阴","p":"yīn","m":"âm u, trời nhiều mây","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"今天是阴天。","ep":"Jīntiān shì yīntiān.","ev":"Hôm nay là ngày trời âm u."},{"h":"早上","p":"zǎoshàng","m":"buổi sáng","t":"Thời gian, Thời tiết & Thiên nhiên","ex":"我每天早上六点起床。","ep":"Wǒ měitiān zǎoshang liù diǎn qǐchuáng.","ev":"Tôi dậy lúc sáu giờ sáng mỗi ngày."},{"h":"吧","p":"ba","m":"đi, nhé, nhỉ (đứng cuối câu)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请你帮我吧。","ep":"Qǐng nǐ bāng wǒ ba.","ev":"Xin bạn giúp tôi nhé."},{"h":"百","p":"bǎi","m":"trăm","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我们要买一百个苹果。","ep":"Wǒmen yào mǎi yī bǎi gè píngguǒ.","ev":"Chúng tôi muốn mua một trăm quả táo."},{"h":"比","p":"bǐ","m":"so sánh","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我的家比你的家大。","ep":"Wǒ de jiā bǐ nǐ de jiā dà.","ev":"Nhà của tôi lớn hơn nhà của bạn."},{"h":"别","p":"bié","m":"đừng, khác biệt","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"别忘带钥匙。","ep":"Bié wàng dài yàoshi.","ev":"Đừng quên mang theo chìa khóa."},{"h":"出","p":"chū","m":"ra ngoài","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我们出去玩吧。","ep":"Wǒmen chūqù wán ba.","ev":"Chúng ta ra ngoài chơi đi."},{"h":"次","p":"cì","m":"lần","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这是我第一次来这里。","ep":"Zhè shì wǒ dì yī cì lái zhèlǐ.","ev":"Đây là lần đầu tiên tôi đến đây."},{"h":"从","p":"cóng","m":"từ, theo","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他从早上工作到晚上。","ep":"Tā cóng zǎoshang gōngzuò dào wǎnshang.","ev":"Anh ấy làm việc từ sáng đến tối."},{"h":"但是","p":"dànshì","m":"nhưng","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我想去，但是没有时间。","ep":"Wǒ xiǎng qù, dànshì méiyǒu shíjiān.","ev":"Tôi muốn đi, nhưng không có thời gian."},{"h":"得","p":"děi","m":"phải, đạt được","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你得努力学习。","ep":"Nǐ děi nǔlì xuéxí.","ev":"Bạn phải cố gắng học."},{"h":"等","p":"děng","m":"đợi","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我们等你来。","ep":"Wǒmen děng nǐ lái.","ev":"Chúng tôi đợi bạn đến."},{"h":"第一","p":"dì yī","m":"đầu tiên","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他是第一名。","ep":"Tā shì dì yī míng.","ev":"Anh ấy là người đứng đầu."},{"h":"对","p":"duì","m":"đúng, đối với","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你对我很好。","ep":"Nǐ duì wǒ hěn hǎo.","ev":"Bạn đối xử tốt với tôi."},{"h":"非常","p":"fēicháng","m":"rất, cực kỳ","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这道菜非常好吃。","ep":"Zhè dào cài fēicháng hǎochī.","ev":"Món ăn này rất ngon."},{"h":"高","p":"gāo","m":"cao","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他很高。","ep":"Tā hěn gāo.","ev":"Anh ấy rất cao."},{"h":"告诉","p":"gàosù","m":"nói cho, thông báo","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请告诉我答案。","ep":"Qǐng gàosù wǒ dá'àn.","ev":"Xin cho tôi biết đáp án."},{"h":"给","p":"gěi","m":"đưa cho, cho","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请给我一本书。","ep":"Qǐng gěi wǒ yī běn shū.","ev":"Xin hãy đưa cho tôi một cuốn sách."},{"h":"公斤","p":"gōngjīn","m":"kilogram (kg)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这个包十公斤。","ep":"Zhège bāo shí gōngjīn.","ev":"Cái túi này mười kilogram."},{"h":"号","p":"hào","m":"số (như số điện thoại, số nhà)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你的手机号是多少？","ep":"Nǐ de shǒujī hào shì duōshǎo?","ev":"Số điện thoại của bạn là bao nhiêu?"},{"h":"欢迎","p":"huānyíng","m":"hoan nghênh, chào mừng","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"欢迎你来我家。","ep":"Huānyíng nǐ lái wǒ jiā.","ev":"Chào mừng bạn đến nhà tôi."},{"h":"件","p":"jiàn","m":"cái (dùng cho sự việc, quần áo)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这件衣服很好看。","ep":"Zhè jiàn yīfú hěn hǎokàn.","ev":"Cái áo này rất đẹp."},{"h":"介绍","p":"jièshào","m":"giới thiệu","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请介绍一下你自己。","ep":"Qǐng jièshào yīxià nǐ zìjǐ.","ev":"Xin hãy giới thiệu về bản thân."},{"h":"进","p":"jìn","m":"vào","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请进，别客气。","ep":"Qǐng jìn, bié kèqì.","ev":"Mời vào, đừng khách sáo."},{"h":"就","p":"jiù","m":"thì, ngay","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他就住在我家旁边。","ep":"Tā jiù zhù zài wǒ jiā pángbiān.","ev":"Anh ấy sống ngay cạnh nhà tôi."},{"h":"觉得","p":"juéde","m":"cảm thấy","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我觉得今天很热。","ep":"Wǒ juéde jīntiān hěn rè.","ev":"Tôi cảm thấy hôm nay rất nóng."},{"h":"可能","p":"kěnéng","m":"có thể","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"可能会下雨。","ep":"Kěnéng huì xiàyǔ.","ev":"Có thể sẽ mưa."},{"h":"可以","p":"kěyǐ","m":"có thể","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你可以坐在这里。","ep":"Nǐ kěyǐ zuò zài zhèlǐ.","ev":"Bạn có thể ngồi ở đây."},{"h":"两","p":"liǎng","m":"hai (khi đếm số lượng)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我有两个弟弟。","ep":"Wǒ yǒu liǎng gè dìdì.","ev":"Tôi có hai em trai."},{"h":"忙","p":"máng","m":"bận","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我今天很忙。","ep":"Wǒ jīntiān hěn máng.","ev":"Hôm nay tôi rất bận."},{"h":"每","p":"měi","m":"mỗi","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"每个人都有机会。","ep":"Měi gèrén dōu yǒu jīhuì.","ev":"Mỗi người đều có cơ hội."},{"h":"门","p":"mén","m":"cửa","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他站在门口。","ep":"Tā zhàn zài ménkǒu.","ev":"Anh ấy đứng ở cửa."},{"h":"起床","p":"qǐchuáng","m":"dậy (rời khỏi giường)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我每天六点起床。","ep":"Wǒ měitiān liù diǎn qǐchuáng.","ev":"Tôi thức dậy lúc sáu giờ mỗi ngày."},{"h":"千","p":"qiān","m":"nghìn","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我有一千块钱。","ep":"Wǒ yǒu yīqiān kuài qián.","ev":"Tôi có một ngàn đồng."},{"h":"让","p":"ràng","m":"để, làm cho, nhường","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请让他进来。","ep":"Qǐng ràng tā jìnlái.","ev":"Xin hãy để anh ấy vào."},{"h":"事情","p":"shìqíng","m":"việc","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你在做什么事情？","ep":"Nǐ zài zuò shénme shìqíng?","ev":"Bạn đang làm việc gì vậy?"},{"h":"所以","p":"suǒyǐ","m":"vì vậy","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他很累，所以休息了。","ep":"Tā hěn lèi, suǒyǐ xiūxí le.","ev":"Anh ấy rất mệt, nên đã nghỉ ngơi rồi."},{"h":"它","p":"tā","m":"nó (cho vật, động vật)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"它是一只可爱的小猫。","ep":"Tā shì yī zhī kě'ài de xiǎo māo.","ev":"Nó là một chú mèo đáng yêu."},{"h":"完","p":"wán","m":"xong, hoàn thành","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我已经做完了作业。","ep":"Wǒ yǐjīng zuò wán le zuòyè.","ev":"Tôi đã làm xong bài tập."},{"h":"为什么","p":"wèishénme","m":"tại sao","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"你为什么不来？","ep":"Nǐ wèishéme bù lái?","ev":"Tại sao bạn không đến?"},{"h":"问","p":"wèn","m":"hỏi","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请问你叫什么名字？","ep":"Qǐng wèn nǐ jiào shénme míngzì?","ev":"Xin hỏi bạn tên là gì?"},{"h":"希望","p":"xīwàng","m":"hy vọng","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我希望你能来。","ep":"Wǒ xīwàng nǐ néng lái.","ev":"Tôi hy vọng bạn có thể đến."},{"h":"新","p":"xīn","m":"mới","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我有一个新手机。","ep":"Wǒ yǒu yī gè xīn shǒujī.","ev":"Tôi có một chiếc điện thoại mới."},{"h":"要","p":"yào","m":"muốn, cần","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我要一杯水。","ep":"Wǒ yào yī bēi shuǐ.","ev":"Tôi muốn một cốc nước."},{"h":"也","p":"yě","m":"cũng","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他也喜欢游泳。","ep":"Tā yě xǐhuān yóuyǒng.","ev":"Anh ấy cũng thích bơi lội."},{"h":"已经","p":"yǐjīng","m":"đã","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我已经吃过饭了。","ep":"Wǒ yǐjīng chī guò fàn le.","ev":"Tôi đã ăn cơm rồi."},{"h":"一起","p":"yìqǐ","m":"cùng nhau","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我们一起去看电影吧。","ep":"Wǒmen yīqǐ qù kàn diànyǐng ba.","ev":"Chúng ta cùng đi xem phim nhé."},{"h":"意思","p":"yìsi","m":"ý nghĩa","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这是什么意思？","ep":"Zhè shì shénme yìsi?","ev":"Điều này có nghĩa là gì?"},{"h":"因为","p":"yīnwèi","m":"vì","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"因为下雨，我不去跑步。","ep":"Yīnwèi xiàyǔ, wǒ bú qù pǎobù.","ev":"Vì trời mưa, tôi không đi chạy bộ."},{"h":"再","p":"zài","m":"lại","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"请再说一遍。","ep":"Qǐng zài shuō yī biàn.","ev":"Xin hãy nói lại một lần nữa."},{"h":"张","p":"zhāng","m":"tờ, bức (dùng cho vật phẳng, giấy, tranh, bàn)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这是一张照片。","ep":"Zhè shì yī zhāng zhàopiàn.","ev":"Đây là một tấm ảnh."},{"h":"找","p":"zhǎo","m":"tìm","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"我在找我的钥匙。","ep":"Wǒ zài zhǎo wǒ de yàoshi.","ev":"Tôi đang tìm chìa khóa của mình."},{"h":"着","p":"zhe","m":"đang (dùng để chỉ trạng thái hiện tại)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"他在吃着饭呢。","ep":"Tā zài chī zhe fàn ne.","ev":"Anh ấy đang ăn cơm."},{"h":"真","p":"zhēn","m":"thật","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这个苹果真好吃。","ep":"Zhège píngguǒ zhēn hào chī.","ev":"Quả táo này thật ngon."},{"h":"正在","p":"zhèngzài","m":"đang","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"妈妈正在打电话。","ep":"Māma zhèngzài dǎ diànhuà.","ev":"Mẹ đang gọi điện thoại."},{"h":"最","p":"zuì","m":"nhất (so sánh nhất)","t":"Hành động, Tính chất & Ngữ pháp trọng tâm","ex":"这是我最喜欢的书。","ep":"Zhè shì wǒ zuì xǐhuān de shū.","ev":"Đây là cuốn sách tôi thích nhất."}];
+
+    let vocabList = [...INITIAL_VOCAB];
+    let selectedTopic = 'ALL';
+    let currentGame = 1;
+    let totalScore = 0;
+    let soundEnabled = true;
+    let snowEnabled = true;
+
+    // ================= 2. AUDIO & SPEECH HELPER =================
+    function speakChinese(text, rate = 0.92) {
+      if (!soundEnabled || !text) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'zh-CN';
+          utter.rate = rate;
+          const voices = window.speechSynthesis.getVoices();
+          const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+          if (zhVoice) utter.voice = zhVoice;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {
+        // Safe fallback if browser blocks speech
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function addScore(points) {
+      totalScore += points;
+      const el = document.getElementById('score-display');
+      if (el) el.textContent = 'Hạt Dẻ Vàng: ' + totalScore;
+    }
+
+    function getActivePool() {
+      if (selectedTopic === 'ALL') return vocabList;
+      const filtered = vocabList.filter(w => w.t === selectedTopic);
+      return filtered.length > 0 ? filtered : vocabList;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ================= 3. SNOWFALL EFFECT =================
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 48 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.6 + 1.1,
+        d: Math.random() * 0.7 + 0.35,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (snowEnabled) {
+          ctx.fillStyle = 'rgba(250, 244, 230, 0.65)';
+          ctx.beginPath();
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.d;
+            f.x += f.drift;
+            if (f.y > h) {
+              f.y = -5;
+              f.x = Math.random() * w;
+            }
+            if (f.x > w) f.x = 0;
+            if (f.x < 0) f.x = w;
+          }
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ================= 4. GAME 1: LÒ NƯỚNG TỪ GHÉP =================
+    let bakeState = {
+      pairs: [],
+      tiles: [],
+      selectedIdx: null,
+      matchedPairs: []
+    };
+
+    function initGame1() {
+      const pool = getActivePool().filter(w => w.h.length === 2);
+      const source = pool.length >= 4 ? pool : vocabList.filter(w => w.h.length === 2);
+      const chosen = shuffle(source).slice(0, 6);
+
+      const tiles = [];
+      chosen.forEach((word, pairId) => {
+        tiles.push({ char: word.h[0], pairId, pos: 0, matched: false });
+        tiles.push({ char: word.h[1], pairId, pos: 1, matched: false });
+      });
+
+      bakeState = {
+        pairs: chosen,
+        tiles: shuffle(tiles),
+        selectedIdx: null,
+        matchedPairs: []
+      };
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const stage = document.getElementById('game-stage');
+      const doneAll = bakeState.matchedPairs.length === bakeState.pairs.length;
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Túi 01 • Lò Nướng Từ Ghép</h2>
+            <p>Chạm vào 2 mảnh chữ Hán trên khay bánh để ghép thành một từ vựng HSK 2 có nghĩa (${bakeState.matchedPairs.length}/${bakeState.pairs.length} từ).</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-outline" id="g1-hint">Gợi ý 1 từ</button>
+            <button type="button" class="btn btn-primary" id="g1-new">Khay bánh mới</button>
+          </div>
+        </div>
+
+        <div class="bake-tray">
+          ${bakeState.tiles.map((t, idx) => `
+            <button type="button"
+              class="char-tile ${bakeState.selectedIdx === idx ? 'selected' : ''} ${t.matched ? 'matched' : ''}"
+              data-idx="${idx}">
+              ${t.char}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="baked-list">
+          ${bakeState.matchedPairs.map(w => `
+            <button type="button" class="baked-chip" data-speak="${w.h}">
+              <span class="hanzi" style="font-size:1.05rem;">${w.h}</span> (${w.p}) — ${w.m}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="feedback-bar ${doneAll ? 'show success' : ''}" id="g1-feedback">
+          ${doneAll ? 'Hoàn thành mẻ bánh từ vựng! Bấm "Khay bánh mới" để tiếp tục luyện tập nhé.' : ''}
+        </div>
+      `;
+
+      stage.querySelectorAll('.char-tile').forEach(btn => {
+        btn.addEventListener('click', () => handleBakeClick(Number(btn.dataset.idx)));
+      });
+      stage.querySelectorAll('.baked-chip').forEach(chip => {
+        chip.addEventListener('click', () => speakChinese(chip.dataset.speak));
+      });
+      document.getElementById('g1-new').addEventListener('click', initGame1);
+      document.getElementById('g1-hint').addEventListener('click', () => {
+        const rem = bakeState.pairs.find((_, idx) => !bakeState.matchedPairs.some(m => m.h === bakeState.pairs[idx].h));
+        const fb = document.getElementById('g1-feedback');
+        if (rem && fb) {
+          fb.className = 'feedback-bar show info';
+          fb.textContent = `Gợi ý nghĩa của một từ trên khay: "${rem.m}" (${rem.p})`;
+        }
+      });
+    }
+
+    function handleBakeClick(idx) {
+      const tile = bakeState.tiles[idx];
+      if (!tile || tile.matched) return;
+      speakChinese(tile.char);
+
+      if (bakeState.selectedIdx === null) {
+        bakeState.selectedIdx = idx;
+        renderGame1();
+        return;
+      }
+
+      if (bakeState.selectedIdx === idx) {
+        bakeState.selectedIdx = null;
+        renderGame1();
+        return;
+      }
+
+      const first = bakeState.tiles[bakeState.selectedIdx];
+      const second = tile;
+      const combined1 = first.char + second.char;
+      const combined2 = second.char + first.char;
+
+      const matchedWord = bakeState.pairs.find(
+        w => !bakeState.matchedPairs.some(m => m.h === w.h) && (w.h === combined1 || w.h === combined2)
+      );
+
+      if (matchedWord) {
+        first.matched = true;
+        second.matched = true;
+        bakeState.selectedIdx = null;
+        bakeState.matchedPairs.push(matchedWord);
+        addScore(15);
+        speakChinese(matchedWord.h);
+        renderGame1();
+        const fb = document.getElementById('g1-feedback');
+        if (fb && bakeState.matchedPairs.length < bakeState.pairs.length) {
+          fb.className = 'feedback-bar show success';
+          fb.innerHTML = `Chính xác! <strong class="hanzi">${matchedWord.h}</strong> (${matchedWord.p}): ${matchedWord.m} — Ví dụ: <span class="hanzi">${matchedWord.ex}</span>`;
+        }
+      } else {
+        bakeState.selectedIdx = null;
+        renderGame1();
+        const fb = document.getElementById('g1-feedback');
+        if (fb) {
+          fb.className = 'feedback-bar show error';
+          fb.textContent = `Hai chữ "${first.char}" và "${second.char}" chưa ghép thành từ mục tiêu trên khay. Thử cặp khác nhé!`;
+        }
+      }
+    }
+
+    // ================= 5. GAME 2: BONG BÓNG THANH ĐIỆU =================
+    const TONE_MAP = {
+      'a': ['ā', 'á', 'ǎ', 'à'],
+      'e': ['ē', 'é', 'ě', 'è'],
+      'i': ['ī', 'í', 'ǐ', 'ì'],
+      'o': ['ō', 'ó', 'ǒ', 'ò'],
+      'u': ['ū', 'ú', 'ǔ', 'ù'],
+      'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ']
+    };
+    const ALL_TONED = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ';
+
+    function stripTone(syllable) {
+      let res = '';
+      for (const ch of syllable) {
+        let replaced = ch;
+        for (const [base, variants] of Object.entries(TONE_MAP)) {
+          if (variants.includes(ch)) {
+            replaced = base;
+            break;
+          }
+        }
+        res += replaced;
+      }
+      return res;
+    }
+
+    function applyTone(plain, toneNum) {
+      const idx = toneNum - 1;
+      if (plain.includes('a')) return plain.replace('a', TONE_MAP['a'][idx]);
+      if (plain.includes('e')) return plain.replace('e', TONE_MAP['e'][idx]);
+      if (plain.includes('ou')) return plain.replace('o', TONE_MAP['o'][idx]);
+      for (let i = plain.length - 1; i >= 0; i--) {
+        const ch = plain[i];
+        if (TONE_MAP[ch]) {
+          return plain.slice(0, i) + TONE_MAP[ch][idx] + plain.slice(i + 1);
+        }
+      }
+      return plain;
+    }
+
+    function generateToneDistractors(correctPinyin) {
+      const variants = new Set([correctPinyin]);
+      // Find first syllable with a tone mark
+      const chars = Array.from(correctPinyin);
+      let tonedPos = chars.findIndex(c => ALL_TONED.includes(c));
+      if (tonedPos !== -1) {
+        const origChar = chars[tonedPos];
+        let baseVowel = 'a';
+        for (const [b, arr] of Object.entries(TONE_MAP)) {
+          if (arr.includes(origChar)) {
+            baseVowel = b;
+            break;
+          }
+        }
+        for (const v of TONE_MAP[baseVowel]) {
+          const copy = [...chars];
+          copy[tonedPos] = v;
+          variants.add(copy.join(''));
+        }
+      }
+      // Fill up to 4 options if neutral tone
+      const fallbackTones = [1, 2, 3, 4];
+      const plain = stripTone(correctPinyin.split(' ')[0]);
+      for (const t of fallbackTones) {
+        if (variants.size >= 4) break;
+        variants.add(applyTone(plain, t));
+      }
+      return shuffle(Array.from(variants)).slice(0, 4);
+    }
+
+    let toneState = {
+      word: null,
+      options: [],
+      answered: false,
+      streak: 0
+    };
+
+    function initGame2() {
+      const pool = getActivePool();
+      const word = pool[Math.floor(Math.random() * pool.length)];
+      toneState = {
+        word,
+        options: generateToneDistractors(word.p),
+        answered: false,
+        streak: toneState.streak
+      };
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const stage = document.getElementById('game-stage');
+      const w = toneState.word;
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Túi 02 • Bong Bóng Thanh Điệu</h2>
+            <p>Quan sát chữ Hán và nghĩa tiếng Việt, sau đó chạm vào quả cầu mang Pinyin có dấu thanh chuẩn xác (Chuỗi đúng: ${toneState.streak}).</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-gold" id="g2-speak">Nghe phát âm</button>
+            <button type="button" class="btn btn-primary" id="g2-next">Câu tiếp theo</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-hanzi">${w.h}</div>
+          <div class="prompt-meaning">${w.m}</div>
+          <div style="font-size: 0.82rem; color: var(--ink-muted);">Chủ đề: ${w.t}</div>
+        </div>
+
+        <div class="ornament-grid">
+          ${toneState.options.map(opt => `
+            <button type="button" class="ornament-btn" data-opt="${opt}">${opt}</button>
+          `).join('')}
+        </div>
+
+        <div class="feedback-bar" id="g2-feedback"></div>
+      `;
+
+      document.getElementById('g2-speak').addEventListener('click', () => speakChinese(w.h));
+      document.getElementById('g2-next').addEventListener('click', initGame2);
+
+      stage.querySelectorAll('.ornament-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (toneState.answered) return;
+          toneState.answered = true;
+          const chosen = btn.dataset.opt;
+          const fb = document.getElementById('g2-feedback');
+          speakChinese(w.h);
+
+          stage.querySelectorAll('.ornament-btn').forEach(b => {
+            if (b.dataset.opt === w.p) b.classList.add('correct');
+            else if (b.dataset.opt === chosen) b.classList.add('wrong');
+          });
+
+          if (chosen === w.p) {
+            toneState.streak += 1;
+            addScore(10);
+            fb.className = 'feedback-bar show success';
+            fb.innerHTML = `Chuẩn xác! <strong class="hanzi">${w.h}</strong> đọc là <strong>${w.p}</strong>. Ví dụ: <span class="hanzi">${w.ex}</span> (${w.ev})`;
+          } else {
+            toneState.streak = 0;
+            fb.className = 'feedback-bar show error';
+            fb.innerHTML = `Chưa đúng rồi! Đáp án đúng là <strong>${w.p}</strong>. Ví dụ: <span class="hanzi">${w.ex}</span> (${w.ev})`;
+          }
+        });
+      });
+    }
+
+    // ================= 6. GAME 3: NỐI ĐUÔI CHỮ HÁN (接龙) =================
+    let chainState = {
+      chain: [],
+      options: [],
+      showPinyin: false
+    };
+
+    function getChainableWords() {
+      return vocabList.filter(w => w.h.length >= 2);
+    }
+
+    function buildChainRound(currentWord) {
+      const allMulti = getChainableWords();
+      const lastChar = currentWord.h[currentWord.h.length - 1];
+      const matches = allMulti.filter(w => w.h !== currentWord.h && w.h[0] === lastChar);
+
+      let target;
+      if (matches.length > 0) {
+        target = matches[Math.floor(Math.random() * matches.length)];
+      } else {
+        // Fallback: pick a word whose first char can connect to another word
+        const connectables = allMulti.filter(w =>
+          w.h !== currentWord.h && allMulti.some(other => other.h !== w.h && other.h[0] === w.h[w.h.length - 1])
+        );
+        target = connectables[Math.floor(Math.random() * connectables.length)] || allMulti[0];
+      }
+
+      const distractors = shuffle(
+        allMulti.filter(w => w.h !== target.h && w.h[0] !== target.h[0])
+      ).slice(0, 3);
+
+      chainState.options = shuffle([target, ...distractors]);
+      chainState.expectedFirstChar = matches.length > 0 ? lastChar : target.h[0];
+      chainState.isBridge = matches.length === 0;
+    }
+
+    function initGame3() {
+      const allMulti = getChainableWords();
+      const pool = getActivePool().filter(w => w.h.length >= 2);
+      const source = pool.length > 0 ? pool : allMulti;
+      // Prefer starting words that have at least 1 follow-up match
+      const goodStarters = source.filter(w =>
+        allMulti.some(other => other.h !== w.h && other.h[0] === w.h[w.h.length - 1])
+      );
+      const startWord = (goodStarters.length > 0 ? goodStarters : source)[
+        Math.floor(Math.random() * (goodStarters.length > 0 ? goodStarters.length : source.length))
+      ];
+
+      chainState.chain = [startWord];
+      buildChainRound(startWord);
+      renderGame3();
+    }
+
+    function renderGame3() {
+      const stage = document.getElementById('game-stage');
+      const current = chainState.chain[chainState.chain.length - 1];
+      const lastChar = current.h[current.h.length - 1];
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Túi 03 • Nối Đuôi Chữ Hán (接龙)</h2>
+            <p>${chainState.isBridge
+              ? `Nhánh này đã trọn vẹn! Chọn từ mở đầu bằng chữ <strong class="hanzi" style="color:var(--cranberry);font-size:1.15rem;">${chainState.expectedFirstChar}</strong> để nối tiếp toa mới.`
+              : `Tìm từ bắt đầu bằng chữ cuối cùng <strong class="hanzi" style="color:var(--cranberry);font-size:1.15rem;">${lastChar}</strong> của từ <strong>${current.h}</strong>.`
+            }</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-outline" id="g3-pinyin">${chainState.showPinyin ? 'Ẩn Pinyin' : 'Hiện Pinyin'}</button>
+            <button type="button" class="btn btn-primary" id="g3-reset">Chuỗi mới</button>
+          </div>
+        </div>
+
+        <div class="chain-track">
+          ${chainState.chain.map((w, i) => `
+            ${i > 0 ? '<span class="chain-arrow">&rarr;</span>' : ''}
+            <div class="chain-node">
+              <span class="hz">${w.h}</span>
+              <span class="py">${w.p} • ${w.m}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="chain-options">
+          ${chainState.options.map(opt => `
+            <button type="button" class="chain-choice" data-hanzi="${opt.h}">
+              <span class="hz">${opt.h}</span>
+              <span class="sub">${chainState.showPinyin ? opt.p + ' • ' : ''}${opt.m}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="feedback-bar" id="g3-feedback"></div>
+      `;
+
+      document.getElementById('g3-pinyin').addEventListener('click', () => {
+        chainState.showPinyin = !chainState.showPinyin;
+        renderGame3();
+      });
+      document.getElementById('g3-reset').addEventListener('click', initGame3);
+
+      stage.querySelectorAll('.chain-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = chainState.options.find(o => o.h === btn.dataset.hanzi);
+          const fb = document.getElementById('g3-feedback');
+          if (!picked) return;
+
+          if (picked.h[0] === chainState.expectedFirstChar) {
+            speakChinese(picked.h);
+            addScore(12);
+            chainState.chain.push(picked);
+            if (chainState.chain.length > 6) chainState.chain.shift();
+            buildChainRound(picked);
+            renderGame3();
+            const newFb = document.getElementById('g3-feedback');
+            if (newFb) {
+              newFb.className = 'feedback-bar show success';
+              newFb.innerHTML = `Nối thành công <strong class="hanzi">${picked.h}</strong> (${picked.p} — ${picked.m})!`;
+            }
+          } else {
+            fb.className = 'feedback-bar show error';
+            fb.innerHTML = `Chưa khớp chữ đầu! Cần tìm từ bắt đầu bằng chữ <strong class="hanzi">${chainState.expectedFirstChar}</strong>.`;
+          }
+        });
+      });
+    }
+
+    // ================= 7. GAME 4: ĐOÀN TÀU NGỮ PHÁP =================
+    let trainState = {
+      word: null,
+      tokens: [],
+      placedIndices: [],
+      solved: false
+    };
+
+    function tokenizeSentence(sentence) {
+      // Remove trailing punctuation for clean tile arrangement, keep punctuation at end or split thoughtfully
+      const clean = sentence.replace(/[。？！，、,.?!]+$/g, '').trim();
+      // Sort vocab by length descending so multi-char words stay together as natural grammar blocks
+      const sortedDict = [...vocabList]
+        .map(w => w.h)
+        .filter(h => h.length >= 2)
+        .sort((a, b) => b.length - a.length);
+
+      const tokens = [];
+      let i = 0;
+      while (i < clean.length) {
+        if (clean[i] === '，' || clean[i] === ',') {
+          tokens.push('，');
+          i++;
+          continue;
+        }
+        let matched = null;
+        for (const word of sortedDict) {
+          if (clean.startsWith(word, i)) {
+            matched = word;
+            break;
+          }
+        }
+        if (matched) {
+          tokens.push(matched);
+          i += matched.length;
+        } else {
+          tokens.push(clean[i]);
+          i++;
+        }
+      }
+      return tokens.length >= 3 ? tokens : Array.from(clean);
+    }
+
+    function initGame4() {
+      const pool = getActivePool().filter(w => w.ex && w.ex.length >= 5);
+      const source = pool.length > 0 ? pool : vocabList.filter(w => w.ex && w.ex.length >= 5);
+      const word = source[Math.floor(Math.random() * source.length)];
+      const rawTokens = tokenizeSentence(word.ex);
+
+      // Shuffle ensuring it's not identical to original order
+      let shuffled = shuffle(rawTokens.map((text, idx) => ({ text, id: idx })));
+      if (shuffled.map(x => x.text).join('') === rawTokens.join('') && shuffled.length > 1) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+
+      trainState = {
+        word,
+        targetStr: rawTokens.join(''),
+        tokens: shuffled,
+        placedIndices: [],
+        solved: false
+      };
+      renderGame4();
+    }
+
+    function renderGame4() {
+      const stage = document.getElementById('game-stage');
+      const w = trainState.word;
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Túi 04 • Đoàn Tàu Ngữ Pháp</h2>
+            <p>Chạm lần lượt vào các toa chữ bên dưới để xếp thành câu tiếng Trung hoàn chỉnh khớp với nghĩa tiếng Việt.</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-outline" id="g4-clear">Xếp lại</button>
+            <button type="button" class="btn btn-gold" id="g4-check">Kiểm tra câu</button>
+            <button type="button" class="btn btn-primary" id="g4-next">Câu khác</button>
+          </div>
+        </div>
+
+        <div class="train-meaning">
+          <span>Nghĩa tiếng Việt cần dịch</span>
+          "${w.ev}"
+        </div>
+
+        <div class="train-track-box" id="g4-track">
+          ${trainState.placedIndices.length === 0
+            ? '<span style="color:var(--ink-muted);font-size:0.86rem;">Chạm vào các toa chữ bên dưới để nối lên đường ray...</span>'
+            : trainState.placedIndices.map((tIdx, orderIdx) => `
+                <button type="button" class="train-car placed" data-order="${orderIdx}">${trainState.tokens[tIdx].text}</button>
+              `).join('')
+          }
+        </div>
+
+        <div class="train-pool">
+          ${trainState.tokens.map((tok, idx) => {
+            const isUsed = trainState.placedIndices.includes(idx);
+            return isUsed ? '' : `<button type="button" class="train-car" data-tidx="${idx}">${tok.text}</button>`;
+          }).join('')}
+        </div>
+
+        <div class="feedback-bar" id="g4-feedback"></div>
+      `;
+
+      document.getElementById('g4-clear').addEventListener('click', () => {
+        trainState.placedIndices = [];
+        trainState.solved = false;
+        renderGame4();
+      });
+
+      document.getElementById('g4-next').addEventListener('click', initGame4);
+
+      stage.querySelectorAll('.train-pool .train-car').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tIdx = Number(btn.dataset.tidx);
+          speakChinese(trainState.tokens[tIdx].text);
+          trainState.placedIndices.push(tIdx);
+          renderGame4();
+        });
+      });
+
+      stage.querySelectorAll('.train-track-box .train-car').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const orderIdx = Number(btn.dataset.order);
+          trainState.placedIndices.splice(orderIdx, 1);
+          renderGame4();
+        });
+      });
+
+      document.getElementById('g4-check').addEventListener('click', () => {
+        const fb = document.getElementById('g4-feedback');
+        const userStr = trainState.placedIndices.map(i => trainState.tokens[i].text).join('');
+        if (!userStr) {
+          fb.className = 'feedback-bar show info';
+          fb.textContent = 'Bạn hãy chọn các toa chữ xếp lên đường ray trước khi kiểm tra nhé!';
+          return;
+        }
+        if (userStr === trainState.targetStr) {
+          if (!trainState.solved) {
+            trainState.solved = true;
+            addScore(20);
+          }
+          speakChinese(w.ex);
+          fb.className = 'feedback-bar show success';
+          fb.innerHTML = `Hoàn hảo! <strong class="hanzi">${w.ex}</strong> (${w.ep})`;
+        } else {
+          fb.className = 'feedback-bar show error';
+          fb.innerHTML = `Trật tự chưa khớp lắm. Gợi ý mẫu câu chuẩn: <strong class="hanzi">${w.ex}</strong> (${w.ep})`;
+        }
+      });
+    }
+
+    // ================= 8. GAME 5: THÁM TỬ NGHE ÂM =================
+    let listenState = {
+      target: null,
+      options: [],
+      answered: false,
+      spinning: false
+    };
+
+    function initGame5() {
+      const pool = getActivePool();
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const others = shuffle(vocabList.filter(w => w.h !== target.h)).slice(0, 3);
+      listenState = {
+        target,
+        options: shuffle([target, ...others]),
+        answered: false,
+        spinning: false
+      };
+      renderGame5();
+      setTimeout(() => triggerVinylSpeak(0.9), 200);
+    }
+
+    function triggerVinylSpeak(rate = 0.9) {
+      if (!listenState.target) return;
+      speakChinese(listenState.target.h, rate);
+      const disc = document.getElementById('vinyl-disc');
+      if (disc) {
+        disc.classList.add('spinning');
+        setTimeout(() => disc.classList.remove('spinning'), 1800);
+      }
+    }
+
+    function renderGame5() {
+      const stage = document.getElementById('game-stage');
+      const t = listenState.target;
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Túi 05 • Thám Tử Nghe Âm</h2>
+            <p>Lắng nghe đĩa than phát âm tiếng Trung và chọn đúng tấm thẻ chữ Hán tương ứng.</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-primary" id="g5-next">Đĩa nhạc tiếp theo</button>
+          </div>
+        </div>
+
+        <div class="vinyl-stage">
+          <div class="vinyl-record" id="vinyl-disc"></div>
+          <div class="audio-controls">
+            <button type="button" class="btn btn-cranberry" id="g5-play">Phát âm chuẩn</button>
+            <button type="button" class="btn btn-outline" id="g5-slow">Nghe đọc chậm</button>
+            <button type="button" class="btn btn-gold" id="g5-clue">Gợi ý nghĩa</button>
+          </div>
+
+          <div class="listen-grid">
+            ${listenState.options.map(opt => `
+              <button type="button" class="listen-card" data-hanzi="${opt.h}">
+                <span class="hz">${opt.h}</span>
+                <span class="reveal">${opt.p} — ${opt.m}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="feedback-bar" id="g5-feedback"></div>
+      `;
+
+      document.getElementById('g5-play').addEventListener('click', () => triggerVinylSpeak(0.92));
+      document.getElementById('g5-slow').addEventListener('click', () => triggerVinylSpeak(0.65));
+      document.getElementById('g5-next').addEventListener('click', initGame5);
+      document.getElementById('g5-clue').addEventListener('click', () => {
+        const fb = document.getElementById('g5-feedback');
+        fb.className = 'feedback-bar show info';
+        fb.textContent = `Gợi ý nghĩa tiếng Việt của từ đang đọc: "${t.m}" (Chủ đề: ${t.t})`;
+      });
+
+      stage.querySelectorAll('.listen-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (listenState.answered) return;
+          listenState.answered = true;
+          const picked = card.dataset.hanzi;
+          const fb = document.getElementById('g5-feedback');
+
+          stage.querySelectorAll('.listen-card').forEach(c => {
+            c.classList.add('revealed');
+            if (c.dataset.hanzi === t.h) c.classList.add('correct');
+            else if (c.dataset.hanzi === picked) c.classList.add('wrong');
+          });
+
+          if (picked === t.h) {
+            addScore(15);
+            fb.className = 'feedback-bar show success';
+            fb.innerHTML = `Tai nghe cực thính! Đáp án là <strong class="hanzi">${t.h}</strong> (${t.p} — ${t.m}).`;
+          } else {
+            fb.className = 'feedback-bar show error';
+            fb.innerHTML = `Nhầm chút xíu rồi! Từ vừa đọc là <strong class="hanzi">${t.h}</strong> (${t.p} — ${t.m}).`;
+          }
+        });
+      });
+    }
+
+    // ================= 9. NAVIGATION & VOCAB MODAL =================
+    function switchGame(gameNum) {
+      currentGame = Number(gameNum);
+      document.querySelectorAll('.pocket-btn').forEach(btn => {
+        const isCurrent = Number(btn.dataset.game) === currentGame;
+        btn.classList.toggle('active', isCurrent);
+        const statusEl = btn.querySelector('.pocket-status');
+        if (statusEl) statusEl.textContent = isCurrent ? 'Đang mở' : 'Mở túi';
+      });
+
+      if (currentGame === 1) initGame1();
+      else if (currentGame === 2) initGame2();
+      else if (currentGame === 3) initGame3();
+      else if (currentGame === 4) initGame4();
+      else if (currentGame === 5) initGame5();
+    }
+
+    function populateTopics() {
+      const select = document.getElementById('topic-select');
+      const topics = Array.from(new Set(vocabList.map(w => w.t)));
+      select.innerHTML = `<option value="ALL">Tất cả chủ đề (${vocabList.length} từ)</option>`;
+      topics.forEach(t => {
+        const count = vocabList.filter(w => w.t === t).length;
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = `${t} (${count} từ)`;
+        select.appendChild(opt);
+      });
+      select.value = selectedTopic;
+    }
+
+    function renderVocabTable(filterText = '') {
+      const tbody = document.getElementById('vocab-tbody');
+      const q = filterText.trim().toLowerCase();
+      const rows = vocabList.filter(w =>
+        !q ||
+        w.h.includes(q) ||
+        w.p.toLowerCase().includes(q) ||
+        w.m.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = rows.map(w => `
+        <tr>
+          <td class="hanzi" style="font-size:1.25rem;color:var(--evergreen);">${w.h}</td>
+          <td>${w.p}</td>
+          <td>${w.m}</td>
+          <td style="font-size:0.78rem;color:var(--ink-muted);">${w.t}</td>
+          <td><button type="button" class="mini-speak" data-hz="${w.h}">Đọc</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.mini-speak').forEach(btn => {
+        btn.addEventListener('click', () => speakChinese(btn.dataset.hz));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateTopics();
+
+      // Topic change
+      document.getElementById('topic-select').addEventListener('change', (e) => {
+        selectedTopic = e.target.value;
+        const pool = getActivePool();
+        document.getElementById('active-pool-stat').textContent = `Đang dùng: ${pool.length} từ vựng`;
+        switchGame(currentGame);
+      });
+
+      // Pocket clicks
+      document.querySelectorAll('.pocket-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchGame(btn.dataset.game);
+          const stage = document.getElementById('game-stage');
+          if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      // Snow toggle
+      const btnSnow = document.getElementById('btn-toggle-snow');
+      btnSnow.addEventListener('click', () => {
+        snowEnabled = !snowEnabled;
+        btnSnow.classList.toggle('active', snowEnabled);
+        btnSnow.textContent = snowEnabled ? 'Tuyết rơi: Bật' : 'Tuyết rơi: Tắt';
+      });
+
+      // Sound toggle
+      const btnSound = document.getElementById('btn-toggle-sound');
+      btnSound.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        btnSound.classList.toggle('active', soundEnabled);
+        btnSound.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      });
+
+      // Vocab Modal
+      const modal = document.getElementById('vocab-modal');
+      document.getElementById('btn-open-vocab').addEventListener('click', () => {
+        renderVocabTable();
+        modal.classList.add('open');
+      });
+      document.getElementById('btn-close-vocab').addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      document.getElementById('search-vocab').addEventListener('input', (e) => {
+        renderVocabTable(e.target.value);
+      });
+
+      document.getElementById('btn-add-word').addEventListener('click', () => {
+        const h = document.getElementById('new-hanzi').value.trim();
+        const p = document.getElementById('new-pinyin').value.trim();
+        const m = document.getElementById('new-meaning').value.trim();
+        if (!h || !p || !m) return;
+        vocabList.unshift({
+          h,
+          p,
+          m,
+          t: 'Từ vựng tự thêm',
+          ex: h + '。',
+          ep: p,
+          ev: m
+        });
+        document.getElementById('new-hanzi').value = '';
+        document.getElementById('new-pinyin').value = '';
+        document.getElementById('new-meaning').value = '';
+        document.getElementById('btn-open-vocab').textContent = `Kho từ vựng (${vocabList.length})`;
+        populateTopics();
+        renderVocabTable();
+        switchGame(currentGame);
+      });
+
+      // Start Game 1
+      switchGame(1);
+    });
+  </script>
+
+  <style>
+    html.embedded #snow-canvas, html.embedded #btn-toggle-snow{display:none!important}
+    html.embedded body{background-attachment:scroll}
+  </style>
+  <script>
+  // ===== Bridge: chạy bên trong web Hán ngữ cùng Momo (iframe cùng nguồn) =====
+  (function(){
+    let M=null;try{if(window.parent!==window&&window.parent.MOMO)M=window.parent.MOMO}catch(e){}
+    if(!M)return;
+    document.documentElement.classList.add('embedded');
+    snowEnabled=false;
+    // 1) Giọng đọc: dùng file giọng AI của web (rơi về giọng máy nếu thiếu)
+    speakChinese=function(text,rate){if(!soundEnabled||!text)return;M.speak(String(text),rate!=null&&rate<0.85)};
+    // 2) Từ vựng 25 bài Hán ngữ 3 & 4 + từ tự thêm (đồng bộ Supabase)
+    const lessonWords=M.lessonWords();
+    const st=M.state();
+    const custom=(st.words||[]).filter(w=>w&&w.h&&w.p&&w.m);
+    const seen=new Set();
+    vocabList=[...custom,...lessonWords,...vocabList].filter(w=>{const k=w.h+'|'+w.t;if(seen.has(k))return false;seen.add(k);return true});
+    const cur=M.currentTopic();if(vocabList.some(w=>w.t===cur))selectedTopic=cur;
+    // 3) Điểm Hạt Dẻ Vàng lưu theo tài khoản
+    totalScore=st.score||0;
+    const _add=addScore;
+    addScore=function(p){_add(p);M.addScore(p,currentGame)};
+    // 4) Lưu từ tự thêm
+    const _pop=populateTopics;
+    populateTopics=function(){
+      _pop();
+      const sel=document.getElementById('topic-select');if(sel)sel.value=selectedTopic;
+      const mine=vocabList.filter(w=>w.t==='Từ vựng tự thêm');M.saveWords(mine);
+      const b=document.getElementById('btn-open-vocab');if(b)b.textContent='Kho từ vựng ('+vocabList.length+')';
+    };
+    document.addEventListener('DOMContentLoaded',()=>{
+      const el=document.getElementById('score-display');if(el)el.textContent='Hạt Dẻ Vàng: '+totalScore;
+      const ps=document.getElementById('active-pool-stat');if(ps)ps.textContent='Đang dùng: '+getActivePool().length+' từ vựng';
+    });
+    window.MOMO_GAME={setScore(n){totalScore=n;const el=document.getElementById('score-display');if(el)el.textContent='Hạt Dẻ Vàng: '+n}};
+  })();
+  </script>
+</body>
+</html>

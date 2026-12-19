@@ -403,7 +403,7 @@ const DRAWER=[{"h":"就 vs 才","s":"Bài 3 · sớm/nhanh ⇄ muộn/chậm","b
 const KEY='hsk3momo.v1';
 const DEF={view:'home',L:0,tTab:'vocab',pStep:{},xTab:'cards',rText:{},as:{},notes:{},mini:{},known:{},
   qz:{wrong:[],hist:[],best:{}},custom:[],trDone:{},trScope:'les',rdDone:{},pinyin:false,rate:1,hzSans:false,
-  pomo:{focus:25,brk:5},streak:0};
+  pomo:{focus:25,brk:5},streak:0,games:{score:0,rounds:{},words:[]}};
 let S=load();
 function load(){
   try{const raw=localStorage.getItem(KEY);if(!raw)return clone(DEF);const o=JSON.parse(raw);return merge(clone(DEF),o)}
@@ -439,6 +439,9 @@ function mergeState(loc,rem){
   out.qz=Object.assign({},older.qz||{},newer.qz||{});
   const best=Object.assign({},(older.qz||{}).best||{});Object.entries((newer.qz||{}).best||{}).forEach(([k,v])=>{best[k]=Math.max(best[k]||0,v)});out.qz.best=best;
   const hm=new Map();[...((older.qz||{}).hist||[]),...((newer.qz||{}).hist||[])].forEach(h=>hm.set(h.d+'|'+h.n,h));out.qz.hist=[...hm.values()].sort((a,b)=>a.d-b.d).slice(-60);
+  {const og=older.games||{},ng=newer.games||{};const rounds=Object.assign({},og.rounds||{});Object.entries(ng.rounds||{}).forEach(([k,v])=>{rounds[k]=Math.max(rounds[k]||0,v)});
+   const wm=new Map();[...(og.words||[]),...(ng.words||[])].forEach(w=>w&&w.h&&wm.set(w.h,w));
+   out.games={score:Math.max(og.score||0,ng.score||0),rounds,words:[...wm.values()]}}
   out._ts=Math.max(lt,rt);return out;
 }
 /* ---------- Supabase provider (works in the local / self-hosted file; blocked inside claude.ai) ---------- */
@@ -502,7 +505,7 @@ function applyState(next,msg){
   S=merge(clone(DEF),next);Object.assign(S,ui,keepC);saveLocal();
   if(pushJson()===before)return;// remote had nothing new for this screen: no re-render, no flicker
   clearTimeout(applyT);
-  const busy=()=>{const ae=document.activeElement;return ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||(Q&&!Q.done&&S.view==='quiz')||S.view==='practice'||fFlip||$('#drawer').classList.contains('open')};
+  const busy=()=>{const ae=document.activeElement;return ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||(Q&&!Q.done&&S.view==='quiz')||S.view==='practice'||S.view==='games'||fFlip||$('#drawer').classList.contains('open')};
   const run=()=>{if(busy()){updateBadge();applyT=setTimeout(run,1500);return}requestAnimationFrame(()=>render({soft:true}))};
   run();
   if(msg)toast(msg);
@@ -613,7 +616,31 @@ async function azureSpeak(text,btn,py){
   if(btn){btn.classList.add('playing');const off=()=>btn.classList.remove('playing');AZ_AUDIO.onended=off;AZ_AUDIO.onerror=off;AZ_AUDIO.onpause=off}
   await AZ_AUDIO.play();AZ_FAIL=0;
 }
+/* ---------- Giọng AI tạo sẵn (audio/*.mp3, có nhấn nhá & ngắt nghỉ) ---------- */
+const AUD={set:null,cur:null,tok:0,pool:null};
+const audKey=t=>String(t||'').replace(/[\s（()）]/g,'');
+function audHash(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.files)AUD.set=new Set(m.files)}).catch(()=>{});
+function audPool(){if(AUD.pool)return AUD.pool;const set=new Set();
+  LESSONS.forEach(l=>{l.texts.forEach(t=>t.lines.forEach(x=>set.add(audKey(x[1]))));[...l.notes,...l.grammar].forEach(g=>(g.ex||[]).forEach(e=>set.add(audKey(e[0]))));(l.tr||[]).forEach(t=>set.add(audKey(t.zh.replace(/\|/g,''))))});
+  return AUD.pool=[...set].filter(k=>k.length>=4&&AUD.set.has(audHash(k))).sort((a,b)=>b.length-a.length)}
+function audPlan(k){if(!AUD.set||!k)return null;const h=audHash(k);if(AUD.set.has(h))return [h];
+  const c=audPool().filter(x=>k.includes(x));if(!c.length)return null;const out=[];let i=0;
+  while(i<k.length){const m=c.find(x=>k.startsWith(x,i));if(m){out.push(audHash(m));i+=m.length}else if(/[，。！？、；：“”‘’…—\-,.!?;:"'·／/]/.test(k[i]))i++;else return null}
+  return out.length?out:null}
+function audStop(){AUD.tok++;if(AUD.cur){AUD.cur.pause();AUD.cur=null}$$('.spk.playing').forEach(b=>b.classList.remove('playing'))}
+function audPlay(plan,btn){
+  audStop();if('speechSynthesis' in window)speechSynthesis.cancel();if(typeof AZ_AUDIO!=='undefined'&&AZ_AUDIO)AZ_AUDIO.pause();
+  const tok=AUD.tok;if(btn)btn.classList.add('playing');
+  const done=()=>{if(tok===AUD.tok&&btn)btn.classList.remove('playing')};
+  const step=i=>{if(tok!==AUD.tok)return;if(i>=plan.length){done();return}
+    const a=new Audio('audio/'+plan[i]+'.mp3');a.preservesPitch=true;a.playbackRate=S.rate===1?1:.8;AUD.cur=a;
+    a.onended=()=>setTimeout(()=>step(i+1),i+1<plan.length?320:0);
+    a.onerror=()=>{if(tok===AUD.tok){done();AUD.set&&AUD.set.delete(plan[i]);}};
+    a.play().catch(()=>done())};
+  step(0);return true}
 function speak(text,btn,py){
+  const plan=audPlan(audKey(text));if(plan){audPlay(plan,btn);return}
   if(useAzure()){$$('.spk.playing').forEach(b=>b.classList.remove('playing'));if('speechSynthesis' in window)speechSynthesis.cancel();
     if(btn)btn.classList.add('playing');
     azureSpeak(text,btn,py).catch(err=>{if(btn)btn.classList.remove('playing');AZ_FAIL++;const m=String(err&&err.message||err);
@@ -622,7 +649,7 @@ function speak(text,btn,py){
   deviceSpeak(text,btn);
 }
 function deviceSpeak(text,btn){
-  if(AZ_AUDIO)AZ_AUDIO.pause();
+  if(AZ_AUDIO)AZ_AUDIO.pause();if(AUD.cur){AUD.tok++;AUD.cur.pause();AUD.cur=null}
   if(!('speechSynthesis' in window)){toast('Trình duyệt chưa hỗ trợ đọc tiếng Trung',1);return}
   speechSynthesis.cancel();$$('.spk.playing').forEach(b=>b.classList.remove('playing'));
   const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=S.rate||1;if(zhVoice)u.voice=zhVoice;
@@ -671,7 +698,7 @@ function openWordPop(el,w){
 /* ================== SHELL ================== */
 LESSONS.forEach(l=>{if(!l.book)l.book=l.n<=12?3:4});
 const BOOKS=[...new Set(LESSONS.map(l=>l.book))];
-const NAV=[['home','🏡','Trang chủ'],['theory','📖','Ôn lý thuyết'],['practice','✍️','Luyện dịch & Đọc'],['quiz','🎯','Trắc nghiệm'],['tools','🧰','Công cụ']];
+const NAV=[['home','🏡','Trang chủ'],['theory','📖','Ôn lý thuyết'],['practice','✍️','Luyện dịch & Đọc'],['quiz','🎯','Trắc nghiệm'],['games','🎮','Trò chơi'],['tools','🧰','Công cụ']];
 function renderShell(){
   const wrongN=S.qz.wrong.length;
   $('#side').innerHTML=`<div class="brand">${mascot()}<div><b>Hán ngữ cùng Momo</b><span>圣诞快乐 · 新年快乐</span></div></div>
@@ -997,6 +1024,20 @@ function quizSummary(){const pct=Math.round(Q.s/Q.list.length*100);
 }
 after.tools=()=>{const s=$('#ttsSel');if(s)s.onchange=e=>{S.ttsVoice=e.target.value;AZ_FAIL=0;save();toast(S.ttsVoice==='device'?'Dùng giọng của máy':'Đã chọn giọng Azure')}};
 after.quiz=()=>{const s=$('[data-qsel]');if(s)s.onchange=e=>{if(e.target.value!==''){QF.les=e.target.value;render()}};$$('.mascot.bounce').forEach(m=>{m.style.width='110px';m.style.height='110px'})};
+
+/* ---------- GAMES (games.html trong iframe cùng nguồn) ---------- */
+window.MOMO={
+  speak:(t,slow)=>{const r=S.rate;if(slow)S.rate=.75;try{speak(t)}finally{S.rate=r}},
+  state:()=>S.games||(S.games={score:0,rounds:{},words:[]}),
+  currentTopic:()=>`Bài ${L().n} · Hán ngữ ${L().book}`,
+  lessonWords:()=>LESSONS.flatMap(l=>l.vocab.map(w=>{const ex=findExample(w,LESSONS.indexOf(l));return {h:w[0].replace(/[（()）]/g,''),p:w[1],m:w[3],t:`Bài ${l.n} · Hán ngữ ${l.book}`,ex:ex?ex[1]:w[0].replace(/[（()）]/g,'')+'。',ep:ex?ex[3]||'':w[1],ev:ex?ex[2]:w[3]}})),
+  addScore(p,g){const st=MOMO.state();st.score=(st.score||0)+p;st.rounds[g]=(st.rounds[g]||0)+1;save();const b=$('#gameScore');if(b)b.textContent=st.score},
+  saveWords(ws){const st=MOMO.state();const nw=ws.map(w=>({h:w.h,p:w.p,m:w.m,t:'Từ vựng tự thêm',ex:w.ex,ep:w.ep,ev:w.ev}));if(JSON.stringify(nw)!==JSON.stringify(st.words||[])){st.words=nw;save()}}
+};
+VIEWS.games=()=>{const st=MOMO.state();
+  return `<div class="row between"><div><div class="title">Trò chơi</div><div class="sub">5 trò chơi ôn từ vựng 25 bài Hán ngữ 3 & 4. Điểm và từ tự thêm được lưu theo tài khoản.</div></div>
+   <span class="tag butter" style="font-size:14px;padding:6px 14px">Hạt Dẻ Vàng: <b id="gameScore">${st.score||0}</b></span></div>
+   <iframe id="gameFrame" src="games.html" title="Trò chơi" loading="lazy" style="display:block;width:100%;height:calc(100dvh - 190px);min-height:520px;border:0;border-radius:var(--r);margin-top:14px;background:#fff;box-shadow:var(--shadow)"></iframe>`};
 
 /* ---------- TOOLS ---------- */
 VIEWS.tools=()=>{
