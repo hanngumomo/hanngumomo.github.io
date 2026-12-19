@@ -596,24 +596,48 @@ function mergeState(loc,rem){
   out._ts=Math.max(lt,rt);return out;
 }
 /* ---------- Supabase provider (works in the local / self-hosted file; blocked inside claude.ai) ---------- */
-const SUPA_KEY='hsk3momo.supa';const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const SUPA_KEY='hsk3momo.supa';const SUPA_JS=['vendor/supabase-2.120.0.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'];const SB_AUTH_KEY='hsk3momo-sb-auth';
 const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
 const SUPA_DEFAULT={url:'https://sadjdajerahehpadnxbc.supabase.co',key:'sb_publishable_LYZEz6pAYZOouSgx76yRhA_5DqJxSEP',builtin:true};
 function supaStored(){try{return JSON.parse(localStorage.getItem(SUPA_KEY)||'null')}catch(e){return null}}
 function supaCfg(){return supaStored()||SUPA_DEFAULT}
 let SB=null,SBUSER=null,SBCHAN=null;
-function loadScript(src){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+function loadScript1(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window.supabase&&window.supabase.createClient?res():rej(new Error('no_lib'));sc.onerror=()=>{sc.remove();rej(new Error('load_fail'))};document.head.appendChild(sc)})}
+async function loadScript(srcs){if(window.supabase&&window.supabase.createClient)return;let last;for(const u of [].concat(srcs)){try{await loadScript1(u);return}catch(e){last=e}}throw last}
+/* lưu phiên ở localStorage + bản sao IndexedDB, để phiên không mất khi một nơi bị xóa */
+const AuthStore=(()=>{let dbp=null;const db=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('momo-auth',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const idb=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const tx=d.transaction('kv',mode);const st=tx.objectStore('kv');const rq=fn(st);tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)})).catch(()=>null);
+  return{async getItem(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v!=null)return v;v=await idb('readonly',st=>st.get(k));if(v!=null){try{localStorage.setItem(k,v)}catch(e){}}return v??null},
+   async setItem(k,v){try{localStorage.setItem(k,v)}catch(e){}await idb('readwrite',st=>st.put(v,k))},
+   async removeItem(k){try{localStorage.removeItem(k)}catch(e){}await idb('readwrite',st=>st.delete(k))}}})();
+async function hasStoredSession(){try{return !!(await AuthStore.getItem(SB_AUTH_KEY))}catch(e){return false}}
+let SB_RETRY=0,SB_RETRY_T=null;
 async function supaClient(){const c=supaCfg();if(!c||!c.url||!c.key)return null;if(SB)return SB;
-  try{await loadScript(SUPA_JS);SB=window.supabase.createClient(c.url.trim(),c.key.trim(),{auth:{persistSession:true,autoRefreshToken:true,storageKey:'hsk3momo-sb-auth'}});return SB}catch(e){toast('Không tải được thư viện Supabase (kiểm tra mạng)',1);return null}}
+  try{await loadScript(SUPA_JS);SB=window.supabase.createClient(c.url.trim(),c.key.trim(),{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:SB_AUTH_KEY,storage:AuthStore}});
+    SB.auth.onAuthStateChange((ev,session)=>{
+      if(ev==='SIGNED_OUT'){if(SBUSER){SBUSER=null;SYNC.pdoc=SYNC.cdoc=null;SYNC.provider='';setSync('login');render({soft:true})}return}
+      if(session&&session.user&&(!SBUSER||SBUSER.id!==session.user.id)&&(ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='INITIAL_SESSION')){setTimeout(()=>initSupabase().then(()=>render({soft:true})),0)}
+    });
+    return SB}catch(e){toast('Không tải được thư viện Supabase (kiểm tra mạng)',1);return null}}
 function supaSnap(row,which){const ok=row&&(which==='p'?row.p_json:row.c_json)!=null;return{exists:!!ok,metadata:{fromCache:false},data:()=>which==='p'?{ts:Number(row.p_ts)||0,json:row.p_json}:{ts:Number(row.c_ts)||0,json:row.c_json}}}
 function supaDoc(which,uid){const subs=[];return{
   onSnapshot(cb,err){subs.push(cb);SB.from('hanngu_progress').select('*').eq('user_id',uid).maybeSingle().then(({data,error})=>{if(error){err&&err(error);return}cb(supaSnap(data,which))});return()=>{}},
   _emit(row){subs.forEach(cb=>cb(supaSnap(row,which)))},
   async set(d){const row={user_id:uid};if(which==='p'){row.p_json=d.json;row.p_ts=d.ts}else{row.c_json=d.json;row.c_ts=d.ts}
     const {error}=await SB.from('hanngu_progress').upsert(row,{onConflict:'user_id'});if(error)throw error}}}
-async function initSupabase(){
+let SB_INIT=null;function initSupabase(){return SB_INIT||(SB_INIT=_initSupabase().finally(()=>{SB_INIT=null}))}
+async function _initSupabase(){
   const sb=await supaClient();if(!sb)return false;
-  const {data}=await sb.auth.getSession();SBUSER=data&&data.session?data.session.user:null;
+  if(SYNC.status!=='ok'&&await hasStoredSession())setSync('connecting');
+  let sess=null,err=null;try{const r=await sb.auth.getSession();sess=r.data&&r.data.session;err=r.error}catch(e){err=e}
+  if(!sess&&await hasStoredSession()){
+    /* phiên còn lưu nhưng chưa làm mới được (mất mạng, máy vừa mở lại): thử làm mới thay vì đăng xuất */
+    try{const r=await sb.auth.refreshSession();if(r.data&&r.data.session)sess=r.data.session;else err=r.error}catch(e){err=e}
+    if(!sess){const msg=String(err&&(err.message||err.code)||'');const dead=/invalid|not found|revoked|already used|refresh_token/i.test(msg)&&!/fetch|network|timeout|load/i.test(msg);
+      if(!dead&&SB_RETRY<8){setSync('error');clearTimeout(SB_RETRY_T);SB_RETRY_T=setTimeout(()=>initSupabase().then(()=>render({soft:true})),Math.min(60000,3000*Math.pow(2,SB_RETRY++)));return true}}
+  }
+  SB_RETRY=0;clearTimeout(SB_RETRY_T);
+  SBUSER=sess?sess.user:null;
   if(!SBUSER){setSync('login');return true}
   SYNC.provider='supabase';SYNC.uid=SBUSER.id;SYNC.pReady=false;SYNC.cReady=false;
   const pd=supaDoc('p',SBUSER.id),cd=supaDoc('c',SBUSER.id);SYNC.pdoc=pd;SYNC.cdoc=cd;
@@ -1373,8 +1397,9 @@ function accountCardHTML(){const c=IN_CLAUDE?null:supaCfg();
   if(c&&c.url){body=SBUSER?`<div class="row"><button class="btn ghost sm sp" data-act="sbOut">Đăng xuất</button></div>
     <div><div class="small muted" style="font-weight:700;margin-bottom:6px">🎙️ GIỌNG ĐỌC</div><select class="lessonsel" id="ttsSel" style="max-width:100%">${AZ_VOICES.map(([v,t])=>`<option value="${v}" ${(S.ttsVoice||'zh-CN-XiaoxiaoNeural')===v?'selected':''}>Azure · ${t}</option>`).join('')}<option value="device" ${S.ttsVoice==='device'?'selected':''}>Giọng có sẵn của máy</option></select></div>
     <div class="row"><button class="btn sky sm sp" data-act="ttsTest">🔊 Nghe thử</button></div>`:
-   `<input class="inp" id="sbEmail" type="email" placeholder="Email" autocomplete="email"><input class="inp" id="sbPw" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" autocomplete="current-password">
-    <div class="row"><button class="btn sp" data-act="sbIn">Đăng nhập</button><button class="btn lav sp" data-act="sbUp">Đăng ký</button></div>`}
+   `<form class="stack" id="sbForm" onsubmit="event.preventDefault();supaAuth('in')" autocomplete="on"><input class="inp" id="sbEmail" name="email" type="email" placeholder="Email" autocomplete="username email" autocapitalize="off"><input class="inp" id="sbPw" name="password" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" autocomplete="current-password">
+    <div class="row"><button class="btn sp" type="submit">Đăng nhập</button><button class="btn lav sp" type="button" data-act="sbUp">Đăng ký</button></div>
+    <div class="small muted">Đăng nhập một lần là web nhớ phiên trên máy này. Trên iPhone, nên thêm web vào Màn hình chính (Chia sẻ → Thêm vào MH chính) để Safari không tự xóa dữ liệu sau 7 ngày không mở.</div></form>`}
   return `<div class="card stack"><h3>👤 Tài khoản & đồng bộ</h3><div class="box use small" id="syncInfo">${syncInfoHTML()}</div>
    ${body}
    <div class="row" style="justify-content:flex-end"><button class="btn ghost sm sp" data-act="reset">🗑️ Đặt lại tiến độ</button></div></div>`}
@@ -1575,6 +1600,12 @@ if(S.snow==null&&matchMedia('(prefers-reduced-motion: reduce)').matches)S.snow=f
 
 render();
 initSync();
+/* khi quay lại tab / mở lại app trên điện thoại: làm mới phiên và kết nối lại */
+function sbWake(){if(!SB)return;try{SB.auth.startAutoRefresh()}catch(e){}
+  if(!SBUSER||SYNC.status==='error'){hasStoredSession().then(h=>{if(h)initSupabase().then(()=>render({soft:true}))})}
+  else SB.auth.getSession().catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbWake();else if(SB){try{SB.auth.stopAutoRefresh()}catch(e){}}});
+window.addEventListener('online',sbWake);window.addEventListener('pageshow',e=>{if(e.persisted)sbWake()});
 Snow.set(S.snow!==false);
 
 </script>
