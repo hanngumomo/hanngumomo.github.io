@@ -538,6 +538,29 @@ body.dark .wchart rect[opacity]{opacity:.12}body.dark .wchart text{fill:#cfdbe8}
 .lc .lctags{padding-right:30px}
 body.dark .lc{border-color:rgba(255,255,255,.06)}body.dark .lc.cur{background:linear-gradient(135deg,#1b2b3e,#22344a);border-color:#3d6694}
 body.dark .lring .tr{fill:#172536;stroke:#2b3f57}body.dark .lring .fg{stroke:#7fa9d6}body.dark .lring b{color:#e7eef6}body.dark .bkp{background:#22344a;color:#9cc3ea}
+
+.cnav{width:26px;height:26px;border-radius:8px;border:0;background:#d8eafa;color:#2f5f93;font-size:17px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.dcal .dch{gap:8px;justify-content:flex-start}
+.cgrid .cd{border:0;background:none;font:inherit;font-size:13px;font-weight:600;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:var(--ink);cursor:pointer;position:relative;padding:0;transition:transform .15s var(--spring)}
+.cgrid .cd:hover{background:rgba(127,169,214,.18)}
+.cgrid .cd.on{background:#fde3cf;color:#9a5a20}
+.cgrid .cd.now{background:#2f5f93;color:#fff;box-shadow:0 4px 10px rgba(47,95,147,.3)}
+.cgrid .cd.sel{outline:2px solid #2f5f93;outline-offset:1px}
+.cgrid .cd.has::after{content:'';position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#5b7fd1}
+.cgrid .cd.now.has::after{background:#fff}
+.cleg i.has{background:#5b7fd1}
+.cday{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.cday>b{font-size:14px}
+.ci{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:12px;padding:7px 8px}
+.cck{width:22px;height:22px;border-radius:50%;border:2px solid #7fa9d6;background:#fff;color:#fff;font-size:12px;font-weight:800;cursor:pointer;flex:none;display:grid;place-items:center;padding:0}
+.ci.done .cck{background:#3f9c7e;border-color:#3f9c7e}.ci.done .cix{text-decoration:line-through;color:var(--muted)}
+.cit{font-size:12px;font-weight:800;color:#2f5f93;flex:none}.cix{flex:1;min-width:0;font-size:13.5px;overflow-wrap:anywhere}
+.cdel{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}.cdel:hover{color:#b86e31}
+.cadd{display:flex;gap:6px;margin-top:4px}.cadd .inp{padding:7px 9px;font-size:13px;min-width:0}.cadd .calT{width:96px!important;flex:none}.cadd .calX{flex:1}
+.cup{margin-top:12px;display:flex;flex-direction:column;gap:4px}.cup>b{font-size:13px;color:var(--muted)}
+.cu{border:0;background:none;font:inherit;text-align:left;font-size:13px;padding:5px 0;cursor:pointer;color:var(--ink);display:flex;gap:8px}.cu span{font-weight:800;color:#b86e31;flex:none}
+.mcal .dcal{margin:0;border-radius:22px}.mcal .cgrid .cd{aspect-ratio:auto;height:36px;width:36px;justify-self:center}.mcal .cgrid{gap:2px}
+body.dark .cnav{background:#22344a;color:#9cc3ea}body.dark .cgrid .cd.on{background:#4a3520;color:#f6cfa8}body.dark .cgrid .cd.now{background:#4f80b6}body.dark .cck{background:#172536}
 /* ===== ice pastel theme ===== */
 :root{--bg:#c4e0f3;--ink:#1e3350;--muted:#5d7591;--line:#cfe3f3;--card:#e4f2fc;--card2:#eef7fe;
   --pink:#c9e0f3;--pink-l:#d8eafa;--pink-d:#2f5f93;--hzc:#24456b;
@@ -710,13 +733,14 @@ function mergeState(loc,rem){
   const lt=loc._ts||0,rt=rem._ts||0,newer=rt>=lt?rem:loc,older=rt>=lt?loc:rem;
   if((newer._resetAt||0)>(older._ts||0)){const o=clone(newer);o._ts=Math.max(lt,rt);return o}
   const out=clone(newer);
-  ['as','notes','mini','known','trDone','rdDone','pStep','rText','days','dw'].forEach(k=>{out[k]=Object.assign({},older[k]||{},newer[k]||{})});
+  ['as','notes','mini','known','trDone','rdDone','pStep','rText','days','dw','kt'].forEach(k=>{out[k]=Object.assign({},older[k]||{},newer[k]||{})});
   out.qz=Object.assign({},older.qz||{},newer.qz||{});
   const best=Object.assign({},(older.qz||{}).best||{});Object.entries((newer.qz||{}).best||{}).forEach(([k,v])=>{best[k]=Math.max(best[k]||0,v)});out.qz.best=best;
   const hm=new Map();[...((older.qz||{}).hist||[]),...((newer.qz||{}).hist||[])].forEach(h=>hm.set(h.d+'|'+h.n,h));out.qz.hist=[...hm.values()].sort((a,b)=>a.d-b.d).slice(-60);
   {const og=older.games||{},ng=newer.games||{};const rounds=Object.assign({},og.rounds||{});Object.entries(ng.rounds||{}).forEach(([k,v])=>{rounds[k]=Math.max(rounds[k]||0,v)});
    const wm=new Map();[...(og.words||[]),...(ng.words||[])].forEach(w=>w&&w.h&&wm.set(w.h,w));
    out.games={score:Math.max(og.score||0,ng.score||0),rounds,words:[...wm.values()]}}
+  {const oc=older.calx||{},nc=newer.calx||{},cx=Object.assign({},oc);Object.entries(nc).forEach(([k,v])=>{if(!cx[k]||(v&&(v.u||0)>=(cx[k].u||0)))cx[k]=v});out.calx=cx}
   out._ts=Math.max(lt,rt);return out;
 }
 /* ---------- Supabase provider (works in the local / self-hosted file; blocked inside claude.ai) ---------- */
@@ -1012,7 +1036,7 @@ function renderShell(){
   $('#top').innerHTML=`
    <select class="lessonsel" id="lessonSel" aria-label="Chọn bài">${BOOKS.map(b=>`<optgroup label="Hán ngữ ${b}">${LESSONS.map((l,i)=>l.book===b?`<option value="${i}" ${i===S.L?'selected':''}>Bài ${l.n} · ${l.zh}</option>`:'').join('')}</optgroup>`).join('')}</select>
    <span class="grow"></span>
-   <button class="chip sp hidem topstat" data-act="go" data-v="home" title="Từ thuộc hôm nay"><svg><use href="#i-target"/></svg>Hôm nay ${(S.dk&&S.dk.d===dayKey())?S.dk.n:0}/${S.goal||10} từ</button>
+   <button class="chip sp hidem topstat" data-act="go" data-v="home" title="Từ thuộc hôm nay"><svg><use href="#i-target"/></svg>Hôm nay ${dayCount(dayKey())}/${S.goal||10} từ</button>
    <button class="chip sp hidem topstat" data-act="go" data-v="games" title="Hạt Dẻ Vàng"><svg><use href="#i-nut"/></svg>${(S.games&&S.games.score)||0}</button>
    <span class="switch sp ${S.pinyin?'on':''}" data-act="pinyin" title="Bật/tắt Pinyin toàn cục"><i></i><span class="pylabel">Pinyin</span><span class="hz mob">拼</span></span>
    <button class="chip sp" data-act="rate" data-r="${S.rate===1?'1x':'.75x'}" title="Tốc độ đọc">Tốc độ ${S.rate===1?'1.0x':'0.75x'}</button>
@@ -1044,8 +1068,11 @@ const after={};
 const VIEWS={};
 
 /* ---------- HOME ---------- */
+/* số từ đánh dấu "đã thuộc" trong một ngày: tính từ ngày đánh dấu của từng từ (đồng bộ được giữa các máy) */
+function dayCount(date){let n=0;const kt=S.kt||{};for(const k in kt)if(kt[k]===date&&S.known[k])n++;
+  const legacy=(S.dk&&S.dk.d===date)?S.dk.n:0;return Math.max(n,legacy)}
 function homeStats(){
-  const td=dayKey(),goal=S.goal||10,done=(S.dk&&S.dk.d===td)?S.dk.n:0;
+  const td=dayKey(),goal=S.goal||10,done=dayCount(td);
   const days=S.days||{};let st=0;{let t=new Date();if(!days[dayKey(t)])t.setDate(t.getDate()-1);while(days[dayKey(t)]){st++;t.setDate(t.getDate()-1)}}
   const les=L(),li=S.L,vk=les.vocab.filter((_,j)=>S.known[li+'-'+j]).length/Math.max(1,les.vocab.length);
   const trN=(les.tr||[]).length,trD=new Set(Object.keys(S.trDone||{}).filter(k=>S.trDone[k]&&new RegExp('^[ct]'+li+'-').test(k)).map(k=>k.split('-')[1])).size;
@@ -1062,9 +1089,28 @@ function sideHTML(){const h=homeStats();const nm=SBUSER&&SBUSER.email?SBUSER.ema
    <span class="switch sp snowsw ${S.snow!==false?'on':''}" data-act="snow" title="Bật/tắt tuyết rơi"><i></i><span>Tuyết rơi</span></span>
    <div class="prof">${mascot()}<div class="pt"><b>${esc(nm)}</b><span>${h.nDays} ngày học · chuỗi ${h.st}</span></div>
     <div class="pb"><button class="sp" data-act="theme" title="${THEME==='dark'?'Chuyển nền sáng':'Chuyển nền tối'}"><svg><use href="#${THEME==='dark'?'i-sun':'i-moon'}"/></svg><span>${THEME==='dark'?'Nền sáng':'Nền tối'}</span></button>${SBUSER?`<button class="sp" data-act="sbOut" title="Đăng xuất"><svg><use href="#i-out"/></svg><span>Đăng xuất</span></button>`:`<button class="sp" data-act="go" data-v="tools" title="Đăng nhập để đồng bộ"><svg><use href="#i-tool"/></svg><span>Đăng nhập</span></button>`}</div></div>`}
+let CALSEL=null,CALM=0;
+function calItems(){const o=S.calx||{};return Object.entries(o).filter(([k,v])=>v&&!v.del).map(([k,v])=>({id:k,...v}))}
+function calCard(){const td=dayKey(),days=S.days||{};if(!CALSEL)CALSEL=td;
+  const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+CALM);const y=base.getFullYear(),m=base.getMonth();
+  const off=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();const items=calItems();const by={};items.forEach(it=>{(by[it.d]=by[it.d]||[]).push(it)});
+  let cal='';for(let i=0;i<off;i++)cal+='<span></span>';
+  for(let d=1;d<=nd;d++){const k=dayKey(new Date(y,m,d));const n=(by[k]||[]).filter(x=>!x.done).length;cal+=`<button class="cd sp ${days[k]?'on':''} ${k===td?'now':''} ${k===CALSEL?'sel':''} ${n?'has':''}" data-act="calDay" data-d="${k}" title="${n?n+' lịch':''}">${d}</button>`}
+  const sel=(by[CALSEL]||[]).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));const [sy,sm,sd]=CALSEL.split('-');
+  const up=items.filter(x=>!x.done&&x.d>=td&&x.d!==CALSEL).sort((a,b)=>(a.d+(a.t||'99')).localeCompare(b.d+(b.t||'99'))).slice(0,3);
+  const row=it=>`<div class="ci ${it.done?'done':''}"><button class="cck sp" data-act="calDone" data-id="${it.id}" title="Đánh dấu xong">${it.done?'✓':''}</button><span class="cit">${esc(it.t||'Cả ngày')}</span><span class="cix">${esc(it.x)}</span><button class="cdel sp" data-act="calDel" data-id="${it.id}" title="Xóa">×</button></div>`;
+  return `<div class="card dcal"><div class="dch"><button class="cnav sp" data-act="calMon" data-n="-1" aria-label="Tháng trước">‹</button><b>Tháng ${m+1}/${y}</b><button class="cnav sp" data-act="calMon" data-n="1" aria-label="Tháng sau">›</button><span class="small muted" style="margin-left:auto">${Object.keys(days).length} ngày đã học</span></div>
+    <div class="cgrid"><em>T2</em><em>T3</em><em>T4</em><em>T5</em><em>T6</em><em>T7</em><em>CN</em>${cal}</div>
+    <div class="cleg"><span><i class="on"></i>Ngày có học</span><span><i class="now"></i>Hôm nay</span><span><i class="has"></i>Có lịch</span></div>
+    <div class="cday"><b>Lịch ngày ${+sd}/${+sm}${CALSEL===td?' · hôm nay':''}</b>${sel.length?sel.map(row).join(''):'<div class="small muted">Chưa có lịch. Thêm ghi chú bên dưới nhé.</div>'}
+     <form class="cadd" onsubmit="event.preventDefault();calAdd(this)"><input class="inp calT" name="t" type="time" aria-label="Giờ"><input class="inp calX" name="x" placeholder="Ví dụ: Ôn bài 3, thi HSK..." maxlength="80" autocomplete="off"><button class="btn sm sp" type="submit">Thêm</button></form></div>
+    ${up.length?`<div class="cup"><b>Sắp tới</b>${up.map(it=>{const [,mm,dd]=it.d.split('-');return `<button class="cu sp" data-act="calDay" data-d="${it.d}"><span>${+dd}/${+mm}${it.t?' · '+esc(it.t):''}</span>${esc(it.x)}</button>`}).join('')}</div>`:''}
+  </div>`}
+function calAdd(f){const x=(f.x.value||'').trim(),t=f.t.value||'';if(!x){toast('Nhập nội dung lịch nhé',1);return}
+  S.calx=S.calx||{};S.calx[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={d:CALSEL||dayKey(),t,x,done:false,u:Date.now()};save();render({soft:true});toast('Đã thêm vào lịch')}
 function deskHome(){const h=hs0||homeStats();
   const wd=['CN','T2','T3','T4','T5','T6','T7'],now=new Date(),sun=new Date(now);sun.setDate(now.getDate()-now.getDay());
-  const wkv=wd.map((n,i)=>{const x=new Date(sun);x.setDate(sun.getDate()+i);const k=dayKey(x);return{n,v:(S.dw||{})[k]||0,on:!!h.days[k],now:i===now.getDay()}});
+  const wkv=wd.map((n,i)=>{const x=new Date(sun);x.setDate(sun.getDate()+i);const k=dayKey(x);return{n,v:dayCount(k),on:!!h.days[k],now:i===now.getDay()}});
   const mx=Math.max(h.goal,...wkv.map(x=>x.v)),wsum=wkv.reduce((a,x)=>a+x.v,0);
   const cols=['#d7ecf8','#e4e0f8','#fbe3ea','#fdf0cf','#fde3cf','#e9e1f7','#dcf1e7'];
   const chart=`<svg class="wchart" viewBox="0 0 700 190" preserveAspectRatio="none">${wkv.map((x,i)=>{const bh=x.v?Math.max(8,x.v/mx*120):0;return `<rect x="${i*100}" y="0" width="100" height="150" fill="${cols[i]}" opacity=".75"/><line x1="0" x2="700" y1="${150-h.goal/mx*120}" y2="${150-h.goal/mx*120}" stroke="#2f5f93" stroke-dasharray="5 6" stroke-width="1.5" opacity=".45"/>${bh?`<rect x="${i*100+32}" y="${150-bh}" width="36" height="${bh}" rx="10" fill="${x.now?'#2f5f93':'#7fa9d6'}"/><text x="${i*100+50}" y="${142-bh}" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3350">${x.v}</text>`:''}<text x="${i*100+50}" y="178" text-anchor="middle" font-size="15" font-weight="${x.now?800:600}" fill="${x.now?'#1e3350':'#5d7591'}">${x.n}</text>${x.on?`<circle cx="${i*100+50}" cy="14" r="5" fill="#e8a96b"/>`:''}`}).join('')}</svg>`;
@@ -1090,16 +1136,14 @@ function deskHome(){const h=hs0||homeStats();
    </div>
   </div>
   <div class="dside">
-   <div class="card dcal"><div class="dch"><b>Tháng ${m+1}/${y}</b><span class="small muted">${h.nDays} ngày đã học</span></div>
-    <div class="cgrid"><em>T2</em><em>T3</em><em>T4</em><em>T5</em><em>T6</em><em>T7</em><em>CN</em>${cal}</div>
-    <div class="cleg"><span><i class="on"></i>Ngày có học</span><span><i class="now"></i>Hôm nay</span></div></div>
+   ${calCard()}
    <div class="card drev"><div class="dch"><b>Từ cần ôn · Bài ${les.n}</b><button class="lnk sp" data-act="go" data-v="theory" data-tab="vocab">Xem tất cả</button></div>
     ${rev.length?rev.map(([w,i])=>`<div class="rw">${spk(w[0].replace(/[（()）]/g,''),'',w[1])}<span class="hz hzc">${esc(w[0])}</span><span class="rpy">${esc(w[1])}</span><span class="rvi">${esc(w[3])}</span><button class="chip sp" data-act="known" data-i="${i}" data-f="1" title="Đánh dấu đã thuộc">✓</button></div>`).join(''):'<div class="muted small">Bạn đã thuộc hết từ của bài này!</div>'}
     ${S.qz.wrong.length?`<button class="btn sm sp" data-act="go" data-v="quiz" style="margin-top:6px">Ôn ${S.qz.wrong.length} câu trắc nghiệm sai</button>`:''}</div>
   </div></div>`}
 let hs0=null;
 function mobileHome(){
-  const td=dayKey(),goal=S.goal||10,done=(S.dk&&S.dk.d===td)?S.dk.n:0,ok=done>=goal;
+  const td=dayKey(),goal=S.goal||10,done=dayCount(td),ok=done>=goal;
   const days=S.days||{};let st=0;{let t=new Date();if(!days[dayKey(t)])t.setDate(t.getDate()-1);while(days[dayKey(t)]){st++;t.setDate(t.getDate()-1)}}
   const now=new Date(),sun=new Date(now);sun.setDate(now.getDate()-now.getDay());
   const wk=['CN','T2','T3','T4','T5','T6','T7'].map((n,i)=>{const x=new Date(sun);x.setDate(sun.getDate()+i);return `<span class="${days[dayKey(x)]?'on':''} ${i===now.getDay()?'now':''}"><i></i>${n}</span>`}).join('');
@@ -1121,6 +1165,7 @@ function mobileHome(){
     <div class="msr"><span class="mfi red"><svg><use href="#i-flame"/></svg></span><b>Chuỗi học</b><span class="msn"><em>${st}</em> ngày liên tiếp</span></div>
     <div class="msub">${nx?`Còn ${nx} ngày nữa là lên ${st>=7?'Tinh anh':'Chăm chỉ'}`:'Bạn là Tinh anh của Momo!'}</div>
     <div class="mweek">${wk}</div></div>
+   <div class="mcal">${calCard()}</div>
    <div class="mc mquick"><span class="mfi blue"><svg><use href="#i-bolt"/></svg></span><div><b>Ôn nhanh</b><span>Trò chơi từ vựng Bài ${les.n}, khoảng 1 phút</span></div><button class="sp" data-act="go" data-v="games"><svg><use href="#i-play"/></svg>Chơi</button></div>
    <div class="m2">
     ${feat('theory','i-layers','Lý thuyết','Từ vựng, bài khóa, ngữ pháp','gold','vocab')}
@@ -1643,6 +1688,10 @@ document.addEventListener('click',e=>{
   switch(a){
     case 'goal':{const G=[5,10,15,20,30];S.goal=G[(G.indexOf(S.goal||10)+1)%G.length];save();render({soft:true});break}
     case 'sideMini':{const on=!document.body.classList.contains('side-mini');document.body.classList.toggle('side-mini',on);try{localStorage.setItem('momo.side',on?'mini':'')}catch(e){}break}
+    case 'calDay':CALSEL=d.d;{const a=new Date(),b=new Date(d.d+'T00:00');CALM=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()}render({soft:true});break;
+    case 'calMon':CALM+=+d.n;{const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+CALM);CALSEL=dayKey(b.getMonth()===new Date().getMonth()&&b.getFullYear()===new Date().getFullYear()?new Date():b)}render({soft:true});break;
+    case 'calDone':{const it=S.calx&&S.calx[d.id];if(it){it.done=!it.done;it.u=Date.now();save();render({soft:true})}break}
+    case 'calDel':{const it=S.calx&&S.calx[d.id];if(it){it.del=true;it.u=Date.now();save();render({soft:true});toast('Đã xóa lịch')}break}
     case 'go':S.view=d.v;if(d.tab)S.tTab=d.tab;if(d.v!=='quiz'&&Q&&Q.done)Q=null;save();render();window.scrollTo({top:0,behavior:'smooth'});break;
     case 'openL':S.L=+d.i;trI=0;tyI=0;trBank=[];trAns=[];trCache=null;S.view='theory';save();render();window.scrollTo({top:0});break;
     case 'speak':speak(d.t,t,d.py);break;
@@ -1656,7 +1705,7 @@ document.addEventListener('click',e=>{
     case 'word':{const li=+d.l;const w=VIDX[li]&&VIDX[li].get(d.k);if(!w)break;if(popWord===t){closePop();break}openWordPop(t,w);break}
     case 'tTab':S.tTab=d.k;fFlip=false;save();render();break;
     case 'vReveal':vReveal=!vReveal;render();break;
-    case 'known':{const k=S.L+'-'+d.i;S.known[k]=!S.known[k];{const td=dayKey();if(!S.dk||S.dk.d!==td)S.dk={d:td,n:0};if(S.known[k])S.dk.n++;S.dw=S.dw||{};S.dw[td]=(S.dw[td]||0)+1}save();if(S.known[k]){mood('happy',true)}if(d.f){render()}else{t.classList.toggle('on',S.known[k]);t.textContent=S.known[k]?'✓ Đã thuộc':'Đánh dấu'}break}
+    case 'known':{const k=S.L+'-'+d.i;S.known[k]=!S.known[k];{S.kt=S.kt||{};if(S.known[k])S.kt[k]=dayKey();else delete S.kt[k]}save();if(S.known[k]){mood('happy',true)}if(d.f){render()}else{t.classList.toggle('on',S.known[k]);t.textContent=S.known[k]?'✓ Đã thuộc':'Đánh dấu'}break}
     case 'flip':fFlip=!fFlip;t.classList.toggle('flipped',fFlip);if(fFlip){const w=L().vocab[fOrder[fIdx]];speak(w[0].replace(/[（()）]/g,''),null,w[1])}break;
     case 'fNav':{const n=L().vocab.length;fIdx=(fIdx+ +d.d+n)%n;const was=fFlip;fFlip=false;if(was){$('#flip').classList.remove('flipped');setTimeout(()=>{$('#tbody').innerHTML=flashTab()},380)}else $('#tbody').innerHTML=flashTab();break}
     case 'fShuffle':fOrder=shuffle(fOrder);fOrder.L=S.L;fIdx=0;fFlip=false;$('#tbody').innerHTML=flashTab();toast('Đã xáo trộn thẻ');break;
