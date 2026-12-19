@@ -1074,7 +1074,7 @@ function deskHome(){const h=hs0||homeStats();
   const stat=(ic,col,lab,val,sub,act)=>`<button class="dstat sp" ${act}><span class="mfi ${col}"><svg><use href="#${ic}"/></svg></span><span class="dl">${lab}</span><b>${val}</b><span class="ds">${sub}</span></button>`;
   return `<div class="dash">
   <div class="dmain">
-   <div class="card dhello"><div><div class="dh1">Chào ${esc(SBUSER&&SBUSER.email?SBUSER.email.split('@')[0]:'bạn')}!</div><div class="dh2">Hôm nay mình học gì nhỉ? <span class="hz">圣诞快乐</span></div>
+   <div class="card dhello"><div><div class="dh1">Chào ${esc(SBUSER&&SBUSER.email?SBUSER.email.split('@')[0]:'bạn')}!</div><div class="dh2">Hôm nay mình học gì nhỉ? <span class="hz">好好学习吧</span></div>
      <div class="dlinks"><button class="sp" data-act="go" data-v="theory" data-tab="vocab"><i></i>Tiếp tục Bài ${les.n}</button><button class="sp" data-act="go" data-v="theory" data-tab="flash"><i></i>Ôn thẻ lật</button><button class="sp" data-act="go" data-v="quiz"><i></i>Làm trắc nghiệm</button><button class="sp" data-act="go" data-v="games"><i></i>Chơi trò chơi</button></div></div>
      ${mascot('bounce dbig')}</div>
    <div class="dstats">
