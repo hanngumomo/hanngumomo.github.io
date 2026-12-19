@@ -4,7 +4,7 @@
 
 - Chạy hoàn toàn trong một file `index.html`, không cần cài đặt.
 - Đồng bộ tiến độ giữa các máy bằng Supabase (đăng nhập trong mục **Công cụ**).
-- Giọng đọc AI tạo sẵn (Kokoro v1.1, 2 giọng nữ + 2 giọng nam theo nhân vật) cho từ vựng, bài khóa, ví dụ ngữ pháp và câu luyện dịch trong `audio/`. Câu không có file sẵn sẽ dùng Azure (nếu đã cấu hình) hoặc giọng của máy.
+- Giọng đọc AI tạo sẵn (từ mới: Matcha zh-baker giọng chuẩn; câu: MeloTTS tiếng Trung) cho từ vựng, bài khóa, ví dụ ngữ pháp và câu luyện dịch trong `audio/`. Câu không có file sẵn sẽ dùng Azure (nếu đã cấu hình) hoặc giọng của máy.
 - Mục **Trò chơi**: 5 trò chơi (`games.html`) dùng từ vựng 25 bài; điểm Hạt Dẻ Vàng và từ tự thêm đồng bộ qua Supabase.
 
 ## Cấu trúc
