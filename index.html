@@ -1817,7 +1817,7 @@ const Snow=(()=>{let cv,cx,fl=[],raf=0,on=false,W=0,H=0,dpr=1,last=0;
   function size(){dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr|0;cv.height=H*dpr|0;cx.setTransform(dpr,0,0,dpr,0,0);
     const n=N();while(fl.length<n)fl.push(mk(true));fl.length=n}
   function mk(any){const r=Math.random()*2.4+.8;return {x:Math.random()*W,y:any?Math.random()*H:-6,r,vy:.25+r*.22,vx:(Math.random()-.5)*.25,ph:Math.random()*6.28,a:.45+Math.random()*.45}}
-  function frame(t){raf=requestAnimationFrame(frame);const dt=Math.min(3,(t-(last||t))/16.7);last=t;cx.clearRect(0,0,W,H);
+  function frame(t){raf=requestAnimationFrame(frame);const dt=Math.min(3,(t-(last||t))/16.7);last=t;cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
     for(const f of fl){f.ph+=.012*dt;f.y+=f.vy*dt;f.x+=(f.vx+Math.sin(f.ph)*.35)*dt;if(f.y>H+6){Object.assign(f,mk(false))}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
       cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.2832);cx.fill()}}
   function start(){if(raf||!on||document.hidden)return;last=0;raf=requestAnimationFrame(frame)}
