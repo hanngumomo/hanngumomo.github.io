@@ -354,6 +354,27 @@ pre.sample{background:var(--card2);border:1.5px dashed var(--line);border-radius
   .rline .who{grid-column:1/-1;justify-self:start}
 }
 @media (min-width:901px){.bottomnav{display:none!important}}
+/* ===== dark theme ===== */
+body.dark{--bg:#0f1714;--ink:#e7e4dd;--muted:#9aa39e;--line:#26322c;--card:#17211d;--card2:#1b2621;
+  --pink:#5a2a26;--pink-l:#33201e;--pink-d:#e8574b;--mint:#24442f;--mint-l:#16301f;--mint-d:#45b57f;
+  --lav:#2b3d49;--lav-l:#1a2830;--lav-d:#91b8d3;--butter:#4d3d16;--butter-l:#2e2711;--butter-d:#e3b552;
+  --sky:#24404f;--sky-l:#152835;--sky-d:#83bce4;--hzc:#f39486;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.28);--shadow-h:0 2px 4px rgba(0,0,0,.3),0 14px 30px rgba(0,0,0,.4);color-scheme:dark}
+body.dark .btn.ghost,body.dark .chip,body.dark .iconbtn,body.dark .seg,body.dark .bubble,body.dark .lcard,body.dark .vtable td,body.dark .step,
+body.dark .assess button,body.dark .opt,body.dark .tok,body.dark .pop,body.dark .pop::after,body.dark .dsec,body.dark .dsec>button,body.dark .pomo,
+body.dark .dlgbox,body.dark .lessonsel{background-color:var(--card)}
+body.dark .hero .bubble{background:#fff;color:#24322c}body.dark .hero .bubble *{color:inherit}
+body.dark .top{background:rgba(15,23,20,.88)}
+body.dark .bottomnav{background:rgba(23,33,29,.95)!important}
+body.dark .pbar{background:#25302b}body.dark .switch i{background:#33403a}body.dark .kbd{background:#25302b}body.dark .ring .bg{stroke:#25302b}
+body.dark .face.front{background:linear-gradient(150deg,var(--card),var(--pink-l))}body.dark .face.back{background:linear-gradient(150deg,var(--card),var(--mint-l))}
+body.dark .btn.lav{color:#d3e3ee}body.dark .btn.sky{color:#d3e6f3}body.dark .btn.butter{color:#f4e2b4}
+body.dark .card{border-color:var(--line)}body.dark .hintbox[style*="background:#fff"]{background:var(--card)!important}
+body.dark .chip:hover{border-color:#3a4740}
+html.dark-boot,body.dark{background-color:#0f1714}
+/* ===== correct-answer celebration ===== */
+.cfx{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:95;will-change:transform,opacity}
+.cfx-pts{position:fixed;z-index:96;pointer-events:none;font-weight:800;font-size:20px;color:var(--butter-d);text-shadow:0 2px 8px rgba(0,0,0,.18);will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){#snow{display:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -363,6 +384,8 @@ pre.sample{background:var(--card2);border:1.5px dashed var(--line);border-radius
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M8 7h7M8 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="m-panda" viewBox="0 0 120 120">
     <defs>
@@ -561,6 +584,11 @@ function ask(msg,okText='Đồng ý',cancelText='Hủy'){return new Promise(res=
   w.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b||e.target===w){w.remove();res(!!(b&&b.dataset.x==='1'))}});
   document.body.appendChild(w);w.querySelector('[data-x="1"]').focus()})}
 
+/* ================== THEME (sáng/tối, lưu riêng từng máy) ================== */
+let THEME=(()=>{try{const t=localStorage.getItem('momo.theme');if(t)return t}catch(e){}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
+function applyTheme(){document.body.classList.toggle('dark',THEME==='dark');const h=document.getElementById('gameHost');if(h)h.classList.toggle('dark',THEME==='dark')}
+applyTheme();
+
 /* ================== NO-EMOJI (clean, professional UI) ================== */
 const EMOJI_RE=/(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])[\uFE0F\u200D\u20E3]*(?:\p{Extended_Pictographic}[\uFE0F]*)*[ \u00A0]?/gu;
 function noEmoji(s){return typeof s==='string'?s.replace(/✅/g,'✓').replace(/❌/g,'✗').replace(/✔️?/g,'✓').replace(EMOJI_RE,''):s}
@@ -720,7 +748,8 @@ function renderShell(){
      <button class="sp" data-act="pomo" title="${P.run?'Tạm dừng':'Bắt đầu'}"><svg><use href="#${P.run?'i-pause':'i-play'}"/></svg></button>
      <button class="sp" data-act="pomoReset" title="Đặt lại"><svg><use href="#i-reset"/></svg></button></div>
    <button class="chip sp sync" id="syncChip" data-act="syncInfo" data-st="${SYNC.status}" title="${SYNCTXT[SYNC.status][1]}">${SYNCTXT[SYNC.status][0]}</button>
-   <button class="btn lav sm sp" data-act="drawer" title="Ngăn tra cứu nhanh"><svg width="16" height="16"><use href="#i-book"/></svg><span class="hidem">Tra nhanh</span></button>`;
+   <button class="btn lav sm sp" data-act="drawer" title="Ngăn tra cứu nhanh"><svg width="16" height="16"><use href="#i-book"/></svg><span class="hidem">Tra nhanh</span></button>
+   <button class="iconbtn sp" data-act="theme" title="${THEME==='dark'?'Chuyển nền sáng':'Chuyển nền tối'}" aria-label="Đổi nền sáng/tối"><svg><use href="#${THEME==='dark'?'i-sun':'i-moon'}"/></svg></button>`;
   $('#lessonSel').onchange=e=>{S.L=+e.target.value;trI=0;tyI=0;trBank=[];trAns=[];trCache=null;save();render()};
   document.body.classList.toggle('py-on',!!S.pinyin);
   document.body.classList.toggle('hz-sans',!!S.hzSans);
@@ -1030,17 +1059,34 @@ function quizSummary(){const pct=Math.round(Q.s/Q.list.length*100);
 after.tools=()=>{const s=$('#ttsSel');if(s)s.onchange=e=>{S.ttsVoice=e.target.value;AZ_FAIL=0;save();toast(S.ttsVoice==='device'?'Dùng giọng của máy':'Đã chọn giọng Azure')}};
 after.quiz=()=>{const s=$('[data-qsel]');if(s)s.onchange=e=>{if(e.target.value!==''){QF.les=e.target.value;render()}};$$('.mascot.bounce').forEach(m=>{m.style.width='110px';m.style.height='110px'})};
 
+/* ---------- Hiệu ứng trả lời đúng ---------- */
+let lastPt=null;document.addEventListener('pointerdown',e=>{lastPt={x:e.clientX,y:e.clientY,t:Date.now()}},{capture:true,passive:true});
+function chime(){try{const ac=chime.ac||(chime.ac=new (window.AudioContext||window.webkitAudioContext)());const t=ac.currentTime;
+  [[784,0],[1175,.09]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.12,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.35);o.start(t+d);o.stop(t+d+.4)})}catch(e){}}
+function celebrate(pts){
+  const p=lastPt&&Date.now()-lastPt.t<1500?lastPt:{x:innerWidth/2,y:innerHeight*.45};
+  mood('happy',true);chime();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=['#c8312b','#1d6b47','#d4a43a','#ffffff','#e8574b','#45b57f'];
+  for(let i=0;i<22;i++){const d=document.createElement('i');d.className='cfx';d.style.background=cols[i%cols.length];if(i%3===0)d.style.borderRadius='50%';
+    document.body.appendChild(d);const ang=Math.random()*Math.PI*2,dist=50+Math.random()*90,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-40,rot=(Math.random()-.5)*540;
+    d.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.6) rotate(0)`,opacity:1},{transform:`translate(${p.x+dx}px,${p.y+dy}px) scale(1) rotate(${rot/2}deg)`,opacity:1,offset:.55},{transform:`translate(${p.x+dx*1.15}px,${p.y+dy+60}px) scale(.8) rotate(${rot}deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>d.remove()}
+  if(pts){const t=document.createElement('div');t.className='cfx-pts';t.textContent='+'+pts;document.body.appendChild(t);
+    t.animate([{transform:`translate(${p.x-14}px,${p.y-10}px) scale(.7)`,opacity:0},{transform:`translate(${p.x-14}px,${p.y-40}px) scale(1.1)`,opacity:1,offset:.3},{transform:`translate(${p.x-14}px,${p.y-80}px) scale(1)`,opacity:0}],{duration:1000,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>t.remove()}
+}
+
 /* ---------- GAMES (games.html trong iframe cùng nguồn) ---------- */
 window.MOMO={
   speak:(t,slow)=>{const r=S.rate;if(slow)S.rate=.75;try{speak(t)}finally{S.rate=r}},
   state:()=>S.games||(S.games={score:0,rounds:{},words:[]}),
   currentTopic:()=>`Bài ${L().n} · Hán ngữ ${L().book}`,
   lessonWords:()=>LESSONS.flatMap(l=>l.vocab.map(w=>{const ex=findExample(w,LESSONS.indexOf(l));return {h:w[0].replace(/[（()）]/g,''),p:w[1],m:w[3],t:`Bài ${l.n} · Hán ngữ ${l.book}`,ex:ex?ex[1]:w[0].replace(/[（()）]/g,'')+'。',ep:ex?ex[3]||'':w[1],ev:ex?ex[2]:w[3]}})),
-  addScore(p,g){const st=MOMO.state();st.score=(st.score||0)+p;st.rounds[g]=(st.rounds[g]||0)+1;save();const b=$('#gameScore');if(b)b.textContent=st.score},
+  addScore(p,g){const st=MOMO.state();st.score=(st.score||0)+p;st.rounds[g]=(st.rounds[g]||0)+1;save();const b=$('#gameScore');if(b){b.textContent=st.score;b.parentElement.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})}celebrate(p)},
   saveWords(ws){const st=MOMO.state();const nw=ws.map(w=>({h:w.h,p:w.p,m:w.m,t:'Từ vựng tự thêm',ex:w.ex,ep:w.ep,ev:w.ev}));if(JSON.stringify(nw)!==JSON.stringify(st.words||[])){st.words=nw;save()}}
 };
 VIEWS.games=()=>{const st=MOMO.state();
-  return `<div class="row between"><div><div class="title">Trò chơi</div><div class="sub">5 trò chơi ôn từ vựng 25 bài Hán ngữ 3 & 4 · nhấn <span class="kbd">Enter</span> để kiểm tra / chuyển câu.</div></div>
+  return `<div class="row between"><div><div class="title">Trò chơi</div><div class="sub">3 trò chơi ôn từ vựng 25 bài Hán ngữ 3 & 4 · nhấn <span class="kbd">Enter</span> để chuyển câu.</div></div>
    <span class="tag butter" style="font-size:14px;padding:6px 14px">Hạt Dẻ Vàng: <b id="gameScore">${st.score||0}</b></span></div>
    <div id="gameHost" style="margin-top:14px;min-height:420px"></div>`};
 const GAME={src:null,api:null};
@@ -1053,6 +1099,13 @@ const GAME_CSS=`:host{display:block}
 .postcard-frame{max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 .postcard-inner{background:none!important;padding:0!important}
 .game-stage{animation:gfade .25s cubic-bezier(.22,1,.36,1)}
+.pocket-btn[data-game="3"],.pocket-btn[data-game="4"]{display:none!important}
+.advent-grid{grid-template-columns:repeat(3,1fr)!important}
+@media (max-width:560px){.advent-grid{grid-template-columns:1fr!important}}
+:host(.dark){--cream:#17211d;--cream-dark:#22302a;--cream-card:#1b2621;--ink:#e7e4dd;--ink-muted:#a3aba6;--border-soft:rgba(255,255,255,.13);color:#e7e4dd}
+:host(.dark) .pill-btn{background:#22302a!important;color:#e7e4dd!important;border-color:rgba(255,255,255,.18)!important}
+:host(.dark) h1,:host(.dark) h2,:host(.dark) h3,:host(.dark) .pocket-name,:host(.dark) .advent-title,:host(.dark) .stage-title-wrap h2,:host(.dark) .stage-title-wrap *{color:#e7e4dd!important}
+:host(.dark) .btn-primary,:host(.dark) button.primary,:host(.dark) [id$="-next"],:host(.dark) [id$="-new"],:host(.dark) [id$="-check"]{background:#c8a24a!important;color:#17211d!important;border-color:#c8a24a!important}
 @keyframes gfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`;
 async function mountGames(){
   const host=$('#gameHost');if(!host)return;
@@ -1062,7 +1115,7 @@ async function mountGames(){
       const scripts=[...doc.querySelectorAll('script')].map(x=>x.textContent);doc.querySelectorAll('script,style,canvas').forEach(x=>x.remove());
       GAME.src={css,html:doc.body.innerHTML,js:scripts[0]}}
     if(!$('#gameHost'))return;
-    const root=host.shadowRoot||host.attachShadow({mode:'open'});
+    const root=host.shadowRoot||host.attachShadow({mode:'open'});host.classList.toggle('dark',THEME==='dark');
     root.innerHTML=`<style>${GAME.src.css}\n${GAME_CSS}</style><div class="gbody">${GAME.src.html}</div>`;
     const GDOC={getElementById:id=>root.getElementById(id),querySelector:q=>root.querySelector(q),querySelectorAll:q=>root.querySelectorAll(q),
       createElement:t=>document.createElement(t),addEventListener:(ev,fn,o)=>{if(ev==='DOMContentLoaded')GDOC._ready.push(fn);else document.addEventListener(ev,fn,o)},_ready:[],body:root,documentElement:host};
@@ -1077,10 +1130,8 @@ async function mountGames(){
       document.addEventListener('DOMContentLoaded',()=>{const ps=document.getElementById('active-pool-stat');if(ps)ps.textContent='Đang dùng: '+getActivePool().length+' từ vựng'});
       return {enter(){const g=currentGame,$=id=>document.getElementById(id),cl=id=>{const b=$(id);if(b){b.click();return true}return false};
         if(document.getElementById('vocab-modal').classList.contains('open'))return false;
-        if(g===1)return bakeState.matchedPairs.length===bakeState.pairs.length?cl('g1-new'):false;
+        if(g===1)return cl('g1-new');
         if(g===2)return cl('g2-next');
-        if(g===3)return false;
-        if(g===4){const fb=$('g4-feedback');return fb&&fb.classList.contains('success')?cl('g4-next'):cl('g4-check')}
         if(g===5)return cl('g5-next');return false}};
     })()`;
     GAME.api=new Function('document',GAME.src.js+'\nreturn '+BRIDGE.slice(1)+';')(GDOC);
@@ -1284,6 +1335,7 @@ document.addEventListener('click',e=>{
       saveLocal();doPush();saveCustom();render();toast('Đã đặt lại tiến độ')});break;
     case 'pomo':P.run=!P.run;clearInterval(P.t);if(P.run){P.t=setInterval(pomoTick,1000);toast(P.mode==='focus'?'🍅 Bắt đầu tập trung!':'☕ Bắt đầu nghỉ')}renderShell();if(S.view==='tools')render();break;
     case 'pomoReset':clearInterval(P.t);P.run=false;P.mode='focus';P.left=S.pomo.focus*60;document.title='Hán ngữ cùng Momo';renderShell();if(S.view==='tools')render();break;
+    case 'theme':THEME=THEME==='dark'?'light':'dark';try{localStorage.setItem('momo.theme',THEME)}catch(e){}applyTheme();t.title=THEME==='dark'?'Chuyển nền sáng':'Chuyển nền tối';t.innerHTML=`<svg><use href="#${THEME==='dark'?'i-sun':'i-moon'}"/></svg>`;break;
     case 'snow':S.snow=S.snow===false;save();$$('[data-act="snow"]').forEach(x=>x.classList.toggle('on',S.snow!==false));Snow.set(S.snow!==false);break;
     case 'hzFont':S.hzSans=d.v==='1';save();render();break;
     case 'gotoPoint':{const m=d.id.match(/^([ng])(\d+)-(\d+)$/);const li=+m[2];S.L=li;S.view='theory';S.tTab='gram';S.pStep[li]=points(li).findIndex(p=>p.id===d.id);save();render();break}
