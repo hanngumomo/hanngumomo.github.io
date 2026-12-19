@@ -516,6 +516,28 @@ body.dark .dhello{background:linear-gradient(120deg,#1b2b3e,#22344a)}body.dark .
 body.dark .dstat b{color:#e7eef6}body.dark .dstat{border-color:rgba(255,255,255,.08)}body.dark .cgrid span.on{background:#4a3520;color:#f6cfa8}body.dark .cgrid span.now{background:#4f80b6;color:#fff}.top .btn{white-space:nowrap}body.dark .pill{background:#3b3018;color:#f2d27a}
 body.dark .wchart rect[opacity]{opacity:.12}body.dark .wchart text{fill:#cfdbe8}
 
+
+.bkh{display:flex;align-items:center;gap:12px;margin:26px 2px 12px}
+.bki{width:36px;height:36px;border-radius:11px;background:#2f5f93;color:#fff;display:grid;place-items:center;flex:none}.bki svg{width:18px;height:18px}
+.bkh b{display:block;font-size:16px}.bkh div span{font-size:12.5px;color:var(--muted)}
+.bkp{margin-left:auto;font-size:12px;font-weight:700;color:#2f5f93;background:#d8eafa;border-radius:99px;padding:5px 12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{position:relative;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid rgba(255,255,255,.85);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);transition:transform .2s var(--spring),box-shadow .2s}
+.lc:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.lc.cur{border-color:#7fa9d6;background:linear-gradient(135deg,#f2f9fe,#dcebf8)}
+.lring{position:relative;width:46px;height:46px;flex:none}.lring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.lring .tr{fill:#fff;stroke:#d3e6f5;stroke-width:4}.lring .fg{fill:none;stroke:#2f5f93;stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .6s var(--spring)}
+.lring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#1e3350}
+.lct{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lcz{font-size:16px;color:var(--hzc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcv{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lctags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.lctags em{font-style:normal;font-size:10.5px;font-weight:700;color:#5d7591;background:rgba(127,169,214,.16);border-radius:6px;padding:1px 6px}
+.lctags em.q{color:#9a5a20;background:#fde3cf}
+.lcnow{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:800;letter-spacing:.04em;background:#e8a96b;color:#fff;border-radius:99px;padding:2px 8px}
+.lcp{position:absolute;right:12px;bottom:9px;font-size:11px;font-weight:700;color:var(--muted)}
+.lc .lctags{padding-right:30px}
+body.dark .lc{border-color:rgba(255,255,255,.06)}body.dark .lc.cur{background:linear-gradient(135deg,#1b2b3e,#22344a);border-color:#3d6694}
+body.dark .lring .tr{fill:#172536;stroke:#2b3f57}body.dark .lring .fg{stroke:#7fa9d6}body.dark .lring b{color:#e7eef6}body.dark .bkp{background:#22344a;color:#9cc3ea}
 /* ===== ice pastel theme ===== */
 :root{--bg:#c4e0f3;--ink:#1e3350;--muted:#5d7591;--line:#cfe3f3;--card:#e4f2fc;--card2:#eef7fe;
   --pink:#c9e0f3;--pink-l:#d8eafa;--pink-d:#2f5f93;--hzc:#24456b;
@@ -1118,10 +1140,14 @@ VIEWS.home=()=>{
     <div class="card stat"><b>${S.qz.wrong.length}</b><span class="muted small">câu sai cần ôn lại</span></div>
     <div class="card stat"><b>${last?`${last.s}/${last.t}`:'—'}</b><span class="muted small">lần trắc nghiệm gần nhất</span></div>
    </div></div>
-   ${BOOKS.map(bk=>`<h3 style="margin:22px 0 10px">📘 Hán ngữ ${bk} <span class="small muted">· ${bk===3?'Tập 2 quyển thượng':'Tập 2 quyển hạ'}</span></h3>
-   <div class="grid g3">${LESSONS.map((l,i)=>{if(l.book!==bk)return '';const p=Math.round(lessonProg(i)*100);const b=S.qz.best[i];
-     return `<button class="lcard sp lift" data-act="openL" data-i="${i}"><span class="n">BÀI ${l.n}${i===S.L?' · đang học':''}</span><span class="zh hz hzc">${esc(l.zh)}</span><span class="muted small">${esc(l.vi)}</span>
-      <div class="pbar thin"><i data-w="${p}"></i></div><span class="small muted">Nắm bài ${p}%${b!=null?` · Trắc nghiệm tốt nhất ${b}%`:''}</span></button>`}).join('')}</div>`).join('')}</div>`;
+   ${BOOKS.map(bk=>{const ls=LESSONS.map((l,i)=>[l,i]).filter(([l])=>l.book===bk);const avg=Math.round(ls.reduce((a,[l,i])=>a+lessonProg(i),0)/ls.length*100);const dn=ls.filter(([l,i])=>lessonProg(i)>=.8).length;
+   return `<div class="bkh"><span class="bki"><svg><use href="#i-book"/></svg></span><div><b>Hán ngữ ${bk}</b><span>${bk===3?'Tập 2 quyển thượng':'Tập 2 quyển hạ'} · ${ls.length} bài</span></div><span class="bkp">${dn}/${ls.length} bài hoàn thành · ${avg}%</span></div>
+   <div class="lgrid">${ls.map(([l,i])=>{const p=Math.round(lessonProg(i)*100);const b=S.qz.best[i];const C=2*Math.PI*19;
+     return `<button class="lc sp ${i===S.L?'cur':''}" data-act="openL" data-i="${i}" title="Bài ${l.n} · ${esc(l.zh)}">
+      <span class="lring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" class="tr"/><circle cx="23" cy="23" r="19" class="fg" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${l.n}</b></span>
+      <span class="lct"><span class="lcz hz">${esc(l.zh)}</span><span class="lcv">${esc(l.vi)}</span>
+       <span class="lctags"><em>${l.vocab.length} từ</em><em>${(l.grammar||[]).length} ngữ pháp</em>${b!=null?`<em class="q">Quiz ${b}%</em>`:''}</span></span>
+      ${i===S.L?'<span class="lcnow">Đang học</span>':''}<span class="lcp">${p}%</span></button>`}).join('')}</div>`}).join('')}</div>`;
 };
 
 /* ---------- THEORY ---------- */
@@ -1699,7 +1725,7 @@ document.addEventListener('click',e=>{
       saveLocal();doPush();saveCustom();render();toast('Đã đặt lại tiến độ')});break;
     case 'pomo':P.run=!P.run;clearInterval(P.t);if(P.run){P.t=setInterval(pomoTick,1000);toast(P.mode==='focus'?'🍅 Bắt đầu tập trung!':'☕ Bắt đầu nghỉ')}renderShell();if(S.view==='tools')render();break;
     case 'pomoReset':clearInterval(P.t);P.run=false;P.mode='focus';P.left=S.pomo.focus*60;document.title='Hán ngữ cùng Momo';renderShell();if(S.view==='tools')render();break;
-    case 'theme':THEME=THEME==='dark'?'light':'dark';try{localStorage.setItem('momo.theme',THEME)}catch(e){}applyTheme();t.title=THEME==='dark'?'Chuyển nền sáng':'Chuyển nền tối';t.innerHTML=`<svg><use href="#${THEME==='dark'?'i-sun':'i-moon'}"/></svg>`;break;
+    case 'theme':THEME=THEME==='dark'?'light':'dark';try{localStorage.setItem('momo.theme',THEME)}catch(e){}applyTheme();t.title=THEME==='dark'?'Chuyển nền sáng':'Chuyển nền tối';t.innerHTML=`<svg><use href="#${THEME==='dark'?'i-sun':'i-moon'}"/></svg>`+(t.closest('.prof')?`<span>${THEME==='dark'?'Nền sáng':'Nền tối'}</span>`:'');break;
     case 'snow':S.snow=S.snow===false;save();$$('[data-act="snow"]').forEach(x=>x.classList.toggle('on',S.snow!==false));Snow.set(S.snow!==false);break;
     case 'hzFont':S.hzSans=d.v==='1';save();render();break;
     case 'gotoPoint':{const m=d.id.match(/^([ng])(\d+)-(\d+)$/);const li=+m[2];S.L=li;S.view='theory';S.tTab='gram';S.pStep[li]=points(li).findIndex(p=>p.id===d.id);save();render();break}
