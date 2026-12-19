@@ -364,6 +364,13 @@ body.dark .btn.ghost,body.dark .chip,body.dark .iconbtn,body.dark .seg,body.dark
 body.dark .assess button,body.dark .opt,body.dark .tok,body.dark .pop,body.dark .pop::after,body.dark .dsec,body.dark .dsec>button,body.dark .pomo,
 body.dark .dlgbox,body.dark .lessonsel{background-color:var(--card)}
 body.dark .hero .bubble{background:#fff;color:#24322c}body.dark .hero .bubble *{color:inherit}
+body.dark .formula code{color:#d6c9ff;background:#231f38;border-color:#5b4f8f}
+body.dark .btn.lav,body.dark .btn.sky{color:#e7eef3}
+body.dark .blur{opacity:.9;filter:blur(3px) brightness(1.5)}body.dark .blur:hover{opacity:1}
+body.dark .ex .vi{color:#b9c2bd}
+body.dark .top{background:rgba(15,23,20,.97)}
+body.dark .top::after{background-color:rgba(15,23,20,.97)}
+#tbody,#gameHost,.tabs,.card{scroll-margin-top:96px}
 body.dark .top{background:rgba(15,23,20,.88)}
 body.dark .bottomnav{background:rgba(23,33,29,.95)!important}
 body.dark .pbar{background:#25302b}body.dark .switch i{background:#33403a}body.dark .kbd{background:#25302b}body.dark .ring .bg{stroke:#25302b}
@@ -1103,6 +1110,27 @@ const GAME_CSS=`:host{display:block}
 .advent-grid{grid-template-columns:repeat(3,1fr)!important}
 @media (max-width:560px){.advent-grid{grid-template-columns:1fr!important}}
 :host(.dark){--cream:#17211d;--cream-dark:#22302a;--cream-card:#1b2621;--ink:#e7e4dd;--ink-muted:#a3aba6;--border-soft:rgba(255,255,255,.13);color:#e7e4dd}
+:host(.dark) .brand-tag,:host(.dark) .postage-stamp,:host(.dark) .stamp-hanzi,:host(.dark) .pocket-btn,:host(.dark) .chain-node,:host(.dark) .train-meaning,:host(.dark) .train-car.placed,:host(.dark) .listen-card.correct .hz,:host(.dark) .listen-card.correct .reveal,:host(.dark) .listen-card.wrong .hz,:host(.dark) .listen-card.wrong .reveal,:host(.dark) .modal-head,:host(.dark) .mini-speak,:host(.dark) .char-tile.matched,:host(.dark) .ornament-btn.correct,:host(.dark) .ornament-btn.wrong{color:#fff!important}
+:host(.dark) .ornament-btn{background:#1b2621;color:#e7e4dd;border-color:#3d6b54}
+:host(.dark) .ornament-btn:hover{background:#2c5a44;color:#fff;border-color:#c8a24a}
+:host(.dark) .ornament-btn.correct{background:#2f7a55;color:#fff}
+:host(.dark) .ornament-btn.wrong{background:#b8322a;color:#fff}
+:host(.dark) .prompt-hanzi{color:#f1ede4!important}
+:host(.dark) .prompt-meaning{color:#f39486}
+:host(.dark) .btn-cranberry{color:#fff!important}
+:host(.dark) .btn-gold{color:#17211d!important}
+:host(.dark) .btn-outline{background:#22302a;color:#e7e4dd;border-color:rgba(255,255,255,.2)}
+:host(.dark) .char-tile{background:#1b2621;color:#f1ede4}
+:host(.dark) .char-tile.selected{background:#c8a24a;color:#17211d}
+:host(.dark) .char-tile.matched{background:#2f7a55;color:#fff}
+:host(.dark) .listen-card{background:#1b2621;border-color:rgba(255,255,255,.14)}
+:host(.dark) .listen-card:hover{background:#26382f;border-color:#c8a24a}
+:host(.dark) .listen-card .hz{color:#f1ede4}
+:host(.dark) .listen-card .reveal{color:#b9c2bd}
+:host(.dark) .listen-card.correct,:host(.dark) .listen-card.right{background:#2f7a55}
+:host(.dark) .listen-card.wrong{background:#6e2520}
+:host(.dark) .filter-label{color:#c9d1cc!important}
+:host(.dark) .topic-select{background:#22302a;color:#e7e4dd}
 :host(.dark) .pill-btn{background:#22302a!important;color:#e7e4dd!important;border-color:rgba(255,255,255,.18)!important}
 :host(.dark) h1,:host(.dark) h2,:host(.dark) h3,:host(.dark) .pocket-name,:host(.dark) .advent-title,:host(.dark) .stage-title-wrap h2,:host(.dark) .stage-title-wrap *{color:#e7e4dd!important}
 :host(.dark) .btn-primary,:host(.dark) button.primary,:host(.dark) [id$="-next"],:host(.dark) [id$="-new"],:host(.dark) [id$="-check"]{background:#c8a24a!important;color:#17211d!important;border-color:#c8a24a!important}
