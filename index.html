@@ -490,6 +490,39 @@ body.dark .mbar,body.dark .mweek i{background:rgba(255,255,255,.1)}
 .ds{font-size:12px;color:var(--muted)}
 .dch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.dch b{font-size:16px}
 .pill{font-size:12px;font-weight:700;background:#fdf0cf;color:#9a6a12;border-radius:99px;padding:4px 10px}
+.dsrs .ssub{margin:-4px 0 12px}
+.srow{display:grid;grid-template-columns:1fr 230px;gap:16px;align-items:stretch}
+.sbox{background:rgba(255,255,255,.55);border:2px solid #fff;border-radius:18px;padding:14px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.sq{display:flex;justify-content:space-between;align-items:center}
+.slv{display:flex;gap:4px}.slv i{width:16px;height:6px;border-radius:4px;background:#d4e4f2}.slv i.on{background:#2f5f93}
+.shz{font-size:46px;line-height:1.15;color:var(--ink)}
+.sans{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.spy{font-weight:700;color:#2f5f93}.svi{color:var(--muted)}
+.sbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sbtns button{border:0;border-radius:14px;padding:9px 6px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .15s,filter .15s}
+.sbtns button:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.sbtns small{font-weight:500;font-size:11px;opacity:.8}
+.sg0{background:#fbe3ea;color:#8a3d55}.sg1{background:#d7ecf8;color:#1e4a78}.sg2{background:#dcf1e7;color:#24664a}
+.sshow{align-self:center}
+.scol{display:flex;flex-direction:column;min-width:0}.scol .sbox{flex:1}
+.snext{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.snext::before{content:'Tiếp theo';font-size:12px;color:var(--muted);margin-right:2px}
+.snext span{background:rgba(255,255,255,.6);border:1.5px solid #fff;border-radius:10px;padding:3px 9px;font-size:15px}
+.snext .more{font-size:12px;color:var(--muted);align-self:center;background:none;border:0}
+.sempty{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.55);border:2px solid #fff;border-radius:18px;padding:14px}
+.sempty b{display:block}.sempty span{font-size:13px;color:var(--muted)}
+.sempty .mascot{width:54px;height:54px;flex:none}
+.sfc{display:flex;flex-direction:column}.sfh{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sfs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:1}
+.sfd{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sfb{flex:1;min-height:70px;width:100%;max-width:24px;background:rgba(255,255,255,.55);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.sfb i{display:block;width:100%;background:#9cc2e6;border-radius:8px}
+.sfd.now .sfb i{background:#2f5f93}
+.sfd b{font-size:12.5px}.sfd em{font-style:normal;font-size:11px;color:var(--muted)}
+body.dark .sbox,body.dark .sempty,body.dark .snext span,body.dark .sfb{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+body.dark .slv i{background:#34496a}body.dark .slv i.on{background:#7fb0e3}body.dark .sfb i{background:#4f79a8}
+body.dark .sg0{background:#4a2c3a;color:#f6c6d4}body.dark .sg1{background:#24405f;color:#cfe4f8}body.dark .sg2{background:#22453a;color:#c9eedb}
+@media (max-width:900px){.srow{grid-template-columns:1fr}.sfs{height:90px}.shz{font-size:40px}.msrs .dsrs{margin:0}}
 .wchart{width:100%;height:190px;display:block;border-radius:14px;overflow:hidden}
 .d2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .dstep{position:relative;text-align:left;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:140px;background:linear-gradient(140deg,#4f80b6,#2f5f93)!important;border:0!important}
@@ -741,6 +774,7 @@ function mergeState(loc,rem){
    const wm=new Map();[...(og.words||[]),...(ng.words||[])].forEach(w=>w&&w.h&&wm.set(w.h,w));
    out.games={score:Math.max(og.score||0,ng.score||0),rounds,words:[...wm.values()]}}
   {const oc=older.calx||{},nc=newer.calx||{},cx=Object.assign({},oc);Object.entries(nc).forEach(([k,v])=>{if(!cx[k]||(v&&(v.u||0)>=(cx[k].u||0)))cx[k]=v});out.calx=cx}
+{const os=older.srs||{},ns=newer.srs||{},sx=Object.assign({},os);Object.entries(ns).forEach(([k,v])=>{if(!sx[k]||(v&&(v.u||0)>=(sx[k].u||0)))sx[k]=v});out.srs=sx}
   out._ts=Math.max(lt,rt);return out;
 }
 /* ---------- Supabase provider (works in the local / self-hosted file; blocked inside claude.ai) ---------- */
@@ -1108,6 +1142,33 @@ function calCard(){const td=dayKey(),days=S.days||{};if(!CALSEL)CALSEL=td;
   </div>`}
 function calAdd(f){const x=(f.x.value||'').trim(),t=f.t.value||'';if(!x){toast('Nhập nội dung lịch nhé',1);return}
   S.calx=S.calx||{};S.calx[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={d:CALSEL||dayKey(),t,x,done:false,u:Date.now()};save();render({soft:true});toast('Đã thêm vào lịch')}
+/* Ôn tập ngắt quãng: hộp 0..5, khoảng cách 1,2,4,7,15,30 ngày */
+const SRS_IV=[1,2,4,7,15,30];
+function addDays(k,n){const [y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d+n))}
+function srsOf(k){S.srs=S.srs||{};let r=S.srs[k];if(!r){const base=(S.kt&&S.kt[k])||null;r={b:0,due:base?addDays(base,1):dayKey(),u:0}}return r}
+function srsWord(k){const [li,i]=k.split('-').map(Number);const l=LESSONS[li];return l&&l.vocab[i]?{li,i,w:l.vocab[i],n:l.n}:null}
+function srsDue(){const td=dayKey(),out=[];for(const k in S.known){if(!S.known[k]||!srsWord(k))continue;const r=srsOf(k);if(r.due<=td)out.push([k,r])}
+  return out.sort((a,b)=>a[1].due.localeCompare(b[1].due)||a[1].b-b[1].b).map(x=>x[0])}
+function srsForecast(){const td=dayKey(),f=Array(7).fill(0);for(const k in S.known){if(!S.known[k]||!srsWord(k))continue;const r=srsOf(k);
+  let d=0;if(r.due>td){d=Math.round((new Date(r.due)-new Date(td))/864e5)}if(d<7)f[d]++}return f}
+let SRSREV=false;
+function srsGrade(k,g){const r=srsOf(k);let b=g===0?0:Math.min(5,r.b+(g===2?2:1));const iv=g===0?1:SRS_IV[b];
+  S.srs[k]={b,due:addDays(dayKey(),iv),u:Date.now()};S.srsLog=S.srsLog&&S.srsLog.d===dayKey()?S.srsLog:{d:dayKey(),n:0};S.srsLog.n++;SRSREV=false;save();render({soft:true})}
+function srsCard(){const due=srsDue(),fc=srsForecast(),td=new Date(),wd=['CN','T2','T3','T4','T5','T6','T7'];const mx=Math.max(1,...fc);
+  const done=S.srsLog&&S.srsLog.d===dayKey()?S.srsLog.n:0;
+  const strip=fc.map((n,i)=>{const x=new Date(td);x.setDate(td.getDate()+i);return `<div class="sfd ${i===0?'now':''}"><span class="sfb"><i style="height:${n?Math.max(10,n/mx*100):0}%"></i></span><b>${n}</b><em>${i===0?'Nay':wd[x.getDay()]}</em></div>`}).join('');
+  let body;
+  if(!due.length){body=`<div class="sempty">${mascot('mini')}<div><b>${done?'Xong lượt ôn hôm nay!':'Hôm nay chưa có từ đến hạn'}</b><span>${done?`Bạn đã ôn ${done} từ. Momo sẽ nhắc lại đúng lúc sắp quên.`:'Đánh dấu "đã thuộc" ở tab Từ vựng, Momo sẽ hẹn ngày ôn cho từng từ.'}</span></div></div>`}
+  else{const k=due[0],o=srsWord(k),w=o.w,r=srsOf(k);
+    body=`<div class="scol"><div class="sbox"><div class="sq"><span class="slv" title="Hộp ${r.b+1}/6">${[0,1,2,3,4,5].map(j=>`<i class="${j<=r.b?'on':''}"></i>`).join('')}</span><span class="small muted">Bài ${o.n}</span></div>
+     <div class="shz hz">${esc(w[0])}</div>
+     ${SRSREV?`<div class="sans">${spk(w[0].replace(/[（()）]/g,''),'',w[1])}<span class="spy">${esc(w[1])}</span><span class="svi">${esc(w[3])}</span></div>
+     <div class="sbtns"><button class="sp sg0" data-act="srsG" data-k="${k}" data-g="0">Quên<small>mai ôn lại</small></button><button class="sp sg1" data-act="srsG" data-k="${k}" data-g="1">Nhớ<small>${SRS_IV[Math.min(5,r.b+1)]} ngày</small></button><button class="sp sg2" data-act="srsG" data-k="${k}" data-g="2">Dễ<small>${SRS_IV[Math.min(5,r.b+2)]} ngày</small></button></div>`
+     :`<button class="btn sp sshow" data-act="srsShow">Hiện pinyin và nghĩa</button>`}</div>
+     ${due.length>1?`<div class="snext">${due.slice(1,9).map(x=>`<span class="hz">${esc(srsWord(x).w[0])}</span>`).join('')}${due.length>9?`<span class="more">+${due.length-9}</span>`:''}</div>`:''}</div>`}
+  return `<div class="card dsrs"><div class="dch"><b>Từ cần ôn hôm nay</b><span class="pill">${due.length?due.length+' từ đến hạn':'Đã ôn xong'}${done?' · đã ôn '+done:''}</span></div>
+   <div class="ssub small muted">Ôn theo lặp lại ngắt quãng: nhớ càng chắc, lần ôn sau càng xa (1, 2, 4, 7, 15, 30 ngày).</div>
+   <div class="srow">${body}<div class="sfc"><div class="sfh">7 ngày tới</div><div class="sfs">${strip}</div></div></div></div>`}
 function deskHome(){const h=hs0||homeStats();
   const wd=['CN','T2','T3','T4','T5','T6','T7'],now=new Date(),sun=new Date(now);sun.setDate(now.getDate()-now.getDay());
   const wkv=wd.map((n,i)=>{const x=new Date(sun);x.setDate(sun.getDate()+i);const k=dayKey(x);return{n,v:dayCount(k),on:!!h.days[k],now:i===now.getDay()}});
@@ -1129,7 +1190,7 @@ function deskHome(){const h=hs0||homeStats();
     ${stat('i-layers','blue','Từ đã thuộc',`${h.known}<small>/${h.words}</small>`,'Toàn bộ 25 bài','data-act="go" data-v="theory" data-tab="vocab"')}
     ${stat('i-nut','gold','Hạt Dẻ Vàng',h.score,'Điểm từ trò chơi','data-act="go" data-v="games"')}
    </div>
-   <div class="card dchart"><div class="dch"><b>Từ đã thuộc trong tuần</b><span class="pill">${wsum} từ · mục tiêu ${h.goal}/ngày</span></div>${chart}</div>
+   ${srsCard()}
    <div class="d2">
     <button class="card dstep sp" data-act="go" data-v="${h.stp[2]}"${h.stp[3]?` data-tab="${h.stp[3]}"`:''}><span class="msl">BƯỚC ${Math.min(h.si+1,4)}/4 · BÀI ${les.n}</span><b>${h.si>3?'Hoàn thành bài! Ôn lại trắc nghiệm':h.stp[0]}</b><span>${h.stp[1]}</span>${mascot('mini')}</button>
     <div class="card dquick"><span class="mfi blue"><svg><use href="#i-bolt"/></svg></span><div><b>Ôn nhanh</b><span>Trò chơi từ vựng Bài ${les.n}, khoảng 1 phút</span></div><button class="sp" data-act="go" data-v="games"><svg><use href="#i-play"/></svg>Chơi</button></div>
@@ -1165,6 +1226,7 @@ function mobileHome(){
     <div class="msr"><span class="mfi red"><svg><use href="#i-flame"/></svg></span><b>Chuỗi học</b><span class="msn"><em>${st}</em> ngày liên tiếp</span></div>
     <div class="msub">${nx?`Còn ${nx} ngày nữa là lên ${st>=7?'Tinh anh':'Chăm chỉ'}`:'Bạn là Tinh anh của Momo!'}</div>
     <div class="mweek">${wk}</div></div>
+   <div class="msrs">${srsCard()}</div>
    <div class="mcal">${calCard()}</div>
    <div class="mc mquick"><span class="mfi blue"><svg><use href="#i-bolt"/></svg></span><div><b>Ôn nhanh</b><span>Trò chơi từ vựng Bài ${les.n}, khoảng 1 phút</span></div><button class="sp" data-act="go" data-v="games"><svg><use href="#i-play"/></svg>Chơi</button></div>
    <div class="m2">
@@ -1705,7 +1767,9 @@ document.addEventListener('click',e=>{
     case 'word':{const li=+d.l;const w=VIDX[li]&&VIDX[li].get(d.k);if(!w)break;if(popWord===t){closePop();break}openWordPop(t,w);break}
     case 'tTab':S.tTab=d.k;fFlip=false;save();render();break;
     case 'vReveal':vReveal=!vReveal;render();break;
-    case 'known':{const k=S.L+'-'+d.i;S.known[k]=!S.known[k];{S.kt=S.kt||{};if(S.known[k])S.kt[k]=dayKey();else delete S.kt[k]}save();if(S.known[k]){mood('happy',true)}if(d.f){render()}else{t.classList.toggle('on',S.known[k]);t.textContent=S.known[k]?'✓ Đã thuộc':'Đánh dấu'}break}
+    case 'srsShow':{SRSREV=true;render({soft:true});break}
+    case 'srsG':{srsGrade(d.k,+d.g);break}
+    case 'known':{const k=S.L+'-'+d.i;S.known[k]=!S.known[k];{S.kt=S.kt||{};if(S.known[k])S.kt[k]=dayKey();else delete S.kt[k];S.srs=S.srs||{};if(S.known[k]&&!S.srs[k])S.srs[k]={b:0,due:addDays(dayKey(),1),u:Date.now()}}save();if(S.known[k]){mood('happy',true)}if(d.f){render()}else{t.classList.toggle('on',S.known[k]);t.textContent=S.known[k]?'✓ Đã thuộc':'Đánh dấu'}break}
     case 'flip':fFlip=!fFlip;t.classList.toggle('flipped',fFlip);if(fFlip){const w=L().vocab[fOrder[fIdx]];speak(w[0].replace(/[（()）]/g,''),null,w[1])}break;
     case 'fNav':{const n=L().vocab.length;fIdx=(fIdx+ +d.d+n)%n;const was=fFlip;fFlip=false;if(was){$('#flip').classList.remove('flipped');setTimeout(()=>{$('#tbody').innerHTML=flashTab()},380)}else $('#tbody').innerHTML=flashTab();break}
     case 'fShuffle':fOrder=shuffle(fOrder);fOrder.L=S.L;fIdx=0;fFlip=false;$('#tbody').innerHTML=flashTab();toast('Đã xáo trộn thẻ');break;
