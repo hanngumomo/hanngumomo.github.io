@@ -563,6 +563,68 @@ body.pxfocus .content{max-width:none;padding:24px}
 body.pxfocus .pxres{max-width:760px;margin:40px auto}
 @media (min-width:901px){body.pxfocus .pxstage{height:calc(100vh - 48px)}body.pxfocus .pxlay{height:min(100%,560px)}}
 @media (max-width:900px){body.pxfocus .content{padding:14px 12px 24px}}
+/* trang làm bài: thẻ trắng viền đậm, nút pastel */
+.pxfhead{width:100%;max-width:1028px;margin:0 auto}
+.pxfrow{display:flex;align-items:center;gap:14px}
+.pxback{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;border:2px solid #2b3a55;background:#fff;color:#2b3a55;cursor:pointer;box-shadow:0 3px 0 #2b3a55;transition:transform .12s,box-shadow .12s}
+.pxback:hover{transform:translateY(1px);box-shadow:0 2px 0 #2b3a55}
+.pxftt{display:flex;align-items:baseline;gap:10px;min-width:0}.pxftt .hz{font-size:24px;font-weight:700;color:#2b3a55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pxftt b{font-size:14px;color:var(--muted);white-space:nowrap}
+.pxprog{height:9px;border-radius:9px;background:#d5e3f1;margin:14px 0 6px;overflow:hidden}.pxprog i{display:block;height:100%;background:#2b3a55;border-radius:9px;transition:width .35s var(--spring)}
+.pxmeta{font-size:12.5px;color:var(--muted)}
+.pxchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.pxchip{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;border:2px solid #2b3a55;background:#fff;color:#2b3a55;cursor:pointer}
+.pxchip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.pxchip.on{background:#2b3a55;color:#fff}.pxchip:disabled{opacity:.4;cursor:default}
+body.pxfocus .pxq,body.pxfocus .pxside{background:#fffdf9;border:2px solid #2b3a55!important;box-shadow:0 5px 0 rgba(43,58,85,.14);backdrop-filter:none}
+.pxtag{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:#eef1f5;color:#4a5670}
+.pxtag.t0{background:#f9dcd8;color:#9b4a44}.pxtag.t1{background:#fdecc0;color:#8a6417}.pxtag.t2{background:#dcefc6;color:#4c6b22}.pxtag.t3{background:#d4ecfb;color:#2d5f8a}
+body.pxfocus .pxtop{gap:6px;flex-wrap:wrap}
+body.pxfocus .pxopts .opt{border:0;box-shadow:0 4px 0 rgba(43,58,85,.13);border-radius:22px;font-weight:700;color:#2b3a55;transition:transform .12s,box-shadow .12s,opacity .2s}
+body.pxfocus .pxopts .opt:nth-child(1){background:#f9dcd8}body.pxfocus .pxopts .opt:nth-child(2){background:#fdecc0}
+body.pxfocus .pxopts .opt:nth-child(3){background:#e2efc6}body.pxfocus .pxopts .opt:nth-child(4){background:#d4f0de}
+body.pxfocus .pxopts .opt .L{background:rgba(255,255,255,.75);color:#2b3a55}
+body.pxfocus .pxopts .opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 rgba(43,58,85,.15)}
+body.pxfocus .pxopts .opt.sel{outline:2.5px solid #2b3a55;outline-offset:2px}
+body.pxfocus .pxopts .opt.right{background:#bfe8cf;outline:2.5px solid #3f9a6b;outline-offset:2px}body.pxfocus .pxopts .opt.right .L{background:#3f9a6b;color:#fff}
+body.pxfocus .pxopts .opt.wrong{background:#f7c9d3;outline:2.5px solid #d06684;outline-offset:2px}body.pxfocus .pxopts .opt.wrong .L{background:#d06684;color:#fff}
+body.pxfocus .pxopts .opt.dim{opacity:.38}
+body.pxfocus .pxslot{background:#fbf6ee;border-color:#d9cdb9}
+body.pxfocus .pxslot.ok{background:#e4f5ea;border-color:#7cc9a3}body.pxfocus .pxslot.no{background:#fdecef;border-color:#e48aa3}
+body.pxfocus .pxtile{border:2px solid #2b3a55;box-shadow:0 3px 0 #2b3a55;background:#fff;border-radius:14px}
+body.pxfocus .pxbank .pxtile:nth-child(4n+1){background:#fdeeea}body.pxfocus .pxbank .pxtile:nth-child(4n+2){background:#fef5dc}
+body.pxfocus .pxbank .pxtile:nth-child(4n+3){background:#eef6e2}body.pxfocus .pxbank .pxtile:nth-child(4n+4){background:#e6f3fc}
+body.pxfocus .pxtile.used{opacity:.22;box-shadow:none}body.pxfocus .pxtile.on{background:#2b3a55!important;color:#fff}
+body.pxfocus .pxtile.right{background:#bfe8cf!important}
+body.pxfocus .pxvi{background:#f6efe3;border:0;color:#2b3a55}
+body.pxfocus .pxta{background:#fff;border:2px solid #2b3a55;border-radius:16px}
+body.pxfocus .pxblank{border-color:#2b3a55}body.pxfocus .pxblank.on{background:#fdecc0;border-radius:8px 8px 0 0}
+body.pxfocus .pxfb{background:#f6efe3;color:#5a4a33}body.pxfocus .pxfb.ok{background:#dff3e6;color:#1f5a41}body.pxfocus .pxfb.no{background:#fbe3e8;color:#8a3550}
+body.pxfocus .pxact .btn{border:2px solid #2b3a55!important;background:#2b3a55!important;color:#fff;box-shadow:0 3px 0 rgba(43,58,85,.35)}
+body.pxfocus .pxact .btn.ghost{background:#fff!important;color:#2b3a55}
+body.pxfocus .pxact{border-top-color:#e6dccb}
+body.pxfocus .pxsh{color:#2b3a55}
+body.pxfocus .pxgrid span{background:#f3eee6;color:#7b7262}body.pxfocus .pxgrid span.cur{background:#fff;border-color:#2b3a55;color:#2b3a55}
+body.pxfocus .pxgrid span.ok{background:#d4f0de;color:#2c7a55}body.pxfocus .pxgrid span.no{background:#f9dcd8;color:#a8475b}
+body.pxfocus .pxst div:nth-child(1){background:#d4f0de}body.pxfocus .pxst div:nth-child(2){background:#f9dcd8}body.pxfocus .pxst div:nth-child(3){background:#fdecc0}
+body.pxfocus .pxtip{background:#e6f3fc}
+@media (min-width:901px){body.pxfocus .pxstage{flex-direction:column;justify-content:center}body.pxfocus .pxlay{height:min(calc(100% - 150px),520px)}}
+@media (max-width:900px){body.pxfocus .pxtop .pxtag:nth-child(2){display:none}.pxftt .hz{font-size:19px}.pxftt b{display:none}.pxchips{flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px}.pxchip{white-space:nowrap}}
+body.dark .pxback,body.dark .pxchip{background:#1d2b40;color:#dbe8f6;border-color:#8fb3d9;box-shadow:0 3px 0 #0e1726}
+body.dark .pxchip.on{background:#8fb3d9;color:#13203a}body.dark .pxftt .hz{color:#e3eefb}body.dark .pxprog{background:#2a3d55}body.dark .pxprog i{background:#8fb3d9}
+body.dark.pxfocus .pxq,body.dark.pxfocus .pxside{background:#1a2638;border-color:#4d6688;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+body.dark .pxtag{background:#2a3a52;color:#c8d6e8}body.dark .pxtag.t0{background:#4a2f33;color:#f4c9c4}body.dark .pxtag.t1{background:#4a3d22;color:#f6dc9c}body.dark .pxtag.t2{background:#30442a;color:#cfe8b4}body.dark .pxtag.t3{background:#24405f;color:#cfe4f8}
+body.dark.pxfocus .pxopts .opt{color:#e9f0f8}
+body.dark.pxfocus .pxopts .opt:nth-child(1){background:#4a2f33}body.dark.pxfocus .pxopts .opt:nth-child(2){background:#4a3d22}body.dark.pxfocus .pxopts .opt:nth-child(3){background:#30442a}body.dark.pxfocus .pxopts .opt:nth-child(4){background:#22453a}
+body.dark.pxfocus .pxopts .opt .L{background:rgba(255,255,255,.14);color:#fff}
+body.dark.pxfocus .pxopts .opt.right{background:#24573e}body.dark.pxfocus .pxopts .opt.wrong{background:#5b2c3b}
+body.dark.pxfocus .pxtile{background:#24344b!important;color:#e9f0f8;border-color:#8fb3d9;box-shadow:0 3px 0 #0e1726}
+body.dark.pxfocus .pxtile.on{background:#8fb3d9!important;color:#13203a}
+body.dark.pxfocus .pxslot,body.dark.pxfocus .pxvi,body.dark.pxfocus .pxfb{background:#22314a;color:#dbe8f6;border-color:#4d6688}
+body.dark.pxfocus .pxfb.ok{background:#22453a;color:#c9eedb}body.dark.pxfocus .pxfb.no{background:#4a2c3a;color:#f6c6d4}
+body.dark.pxfocus .pxta{background:#1d2b40;border-color:#8fb3d9;color:#e9f0f8}
+body.dark.pxfocus .pxact .btn{background:#8fb3d9;color:#13203a;border-color:#8fb3d9}body.dark.pxfocus .pxact .btn.ghost{background:transparent;color:#dbe8f6}
+body.dark.pxfocus .pxgrid span,body.dark.pxfocus .pxst div,body.dark.pxfocus .pxtip{background:rgba(255,255,255,.06)!important;color:#c8d6e8}
+body.dark.pxfocus .pxgrid span.ok{background:#22453a!important;color:#c9eedb}body.dark.pxfocus .pxgrid span.no{background:#4a2c3a!important;color:#f6c6d4}body.dark.pxfocus .pxsh{color:#9cc4ee}
 .pxls{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin}
 .pxl{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:118px;max-width:150px;padding:8px 12px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.6);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .15s,background .15s}
 .pxl:hover{transform:translateY(-1px)}
@@ -2866,9 +2928,15 @@ function pxQ(){const {x,it}=pxCur(),st=PX.st,les=LESSONS[PX.li],pi=PXP.findIndex
     <div class="pxst"><div><b>${okN}</b><span>Đúng</span></div><div><b>${noN}</b><span>Sai</span></div><div><b>${pq.length-okN-noN}</b><span>Còn lại</span></div></div>
     <div class="pxmo">${mascot(done&&st.ok?'mini bounce':'mini')}<p>${say}</p></div>
     <div class="pxtip"><b>Mẹo</b>${tip}<br><kbd>Enter</kbd> ${done?'sang câu sau':'kiểm tra'}</div></aside>`;
-  return `<div class="pxwrap pxstage"><div class="pxlay"><div class="card pxq">
-   <div class="pxtop"><button class="iconbtn sp" data-act="pxQuit" title="Thoát" aria-label="Thoát">×</button><div class="pxtt"><b>Bài ${les.n} · Phần ${pi+1}: ${P[1]}</b><span>Câu ${PX.k+1}/${PX.q.length}</span></div><span class="pxok">${Object.values(PX.res).filter(v=>v).length} đúng</span></div>
-   <div class="pxdots">${dots}</div>
+  const parts=[...new Set(PX.q.map(y=>y.p))],tot=PX.q.length,dn=Object.keys(PX.res).length;
+  const chips=PXP.map(([p,t,ic,col],k)=>`<button class="pxchip sp ${p===x.p?'on':''} c${k}" data-act="pxPart" data-p="${p}" ${pxItems(PX.li,p).length?'':'disabled'}><svg><use href="#${ic}"/></svg>${t}</button>`).join('');
+  return `<div class="pxwrap pxstage">
+  <div class="pxfhead"><div class="pxfrow"><button class="pxback sp" data-act="pxQuit">← Luyện tập</button><div class="pxftt"><span class="hz">${esc(les.zh||'')}</span><b>Bài ${les.n} · ${parts.length>1?'Cả đề':P[1]}</b></div></div>
+   <div class="pxprog"><i style="width:${(dn/tot*100).toFixed(1)}%"></i></div>
+   <div class="pxmeta">Câu ${PX.k+1}/${tot} · đúng ${Object.values(PX.res).filter(v=>v).length} · tự lưu sau mỗi câu</div>
+   <div class="pxchips">${chips}</div></div>
+  <div class="pxlay"><div class="card pxq">
+   <div class="pxtop"><span class="pxtag t${pi}">Phần ${pi+1}</span><span class="pxtag">${P[1]}</span><span class="pxtag">Câu ${PX.k+1}/${tot}</span><span style="flex:1"></span><span class="pxok">${Object.values(PX.res).filter(v=>v).length} đúng</span></div>
    <div class="pxscroll"><div class="pxbody">${main}</div>
    ${fb?`<div class="pxfb ${st.ok===true?'ok':st.ok==='?'?'mid':st.ok?'ok':'no'}">${fb}</div>`:''}</div>
    <div class="pxact">${x.p==='order'&&!done&&st.pick.length?'<button class="btn ghost sp" data-act="pxClr">Xóa hết</button>':''}<span class="small muted pxkb">Enter để ${done?'sang câu sau':'kiểm tra'}</span>
