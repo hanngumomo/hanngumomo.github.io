@@ -525,18 +525,44 @@ body.dark .sg0{background:#4a2c3a;color:#f6c6d4}body.dark .sg1{background:#24405
 @media (max-width:900px){.srow{grid-template-columns:1fr}.sfs{height:70px}.shz{font-size:30px}.dsrs .ssub{display:none}.msrs .dsrs{margin:0}}
 .pxwrap{max-width:1040px}
 @media (min-width:901px){
- .pxstage{max-width:none;height:calc(100vh - 140px);min-height:520px;display:flex;align-items:center;justify-content:center}
- .pxstage .pxq{width:100%;max-width:1000px;height:min(100%,740px);margin:0;display:flex;flex-direction:column;padding:26px 36px 22px}
- .pxstage .pxscroll{flex:1;min-height:0;overflow-y:auto;padding:4px 4px 8px;margin:0 -4px}
- .pxstage .pxact{margin-top:12px;padding-top:14px;border-top:1px dashed var(--line)}
- .pxstage .pxtt b{font-size:17px}.pxstage .pxdots{margin:16px 0 8px}.pxstage .pxdots i{height:7px}
- .pxstage .pxqt{font-size:22px;margin:10px 0 20px}.pxstage .pxqt .hz{font-size:25px}
- .pxstage .pxopts{gap:14px}.pxstage .pxopts .opt{padding:16px 18px;font-size:18px}.pxstage .pxopts .opt .hz{font-size:21px}
- .pxstage .pxslot{min-height:84px;padding:14px 16px;gap:10px}.pxstage .pxtile{font-size:25px;padding:9px 18px}.pxstage .pxbank{gap:12px;margin-top:22px}
- .pxstage .pxwb .pxtile{font-size:20px;padding:7px 15px}.pxstage .pxfs{font-size:30px;padding:26px 0}
- .pxstage .pxvi{font-size:23px;padding:18px 20px}.pxstage .pxta{font-size:26px;min-height:96px}
- .pxstage .pxfb{font-size:16px;padding:14px 18px}.pxstage .pxfb .hz{font-size:19px}.pxstage .pxcmp .hz{font-size:22px}
- .pxstage .pxact .btn{padding:11px 26px;font-size:16px}}
+ .pxstage{max-width:none;height:calc(100vh - 140px);min-height:500px;display:flex;align-items:center;justify-content:center}
+ .pxlay{display:grid;grid-template-columns:minmax(0,760px) 250px;gap:18px;width:100%;max-width:1028px;height:min(100%,540px);justify-content:center}
+ .pxstage .pxq{margin:0;height:100%;display:flex;flex-direction:column;padding:22px 28px 18px;min-width:0}
+ .pxstage .pxscroll{flex:1;min-height:0;overflow-y:auto;padding:4px 4px 8px;margin:0 -4px;display:flex;flex-direction:column}
+ .pxstage .pxscroll>:first-child{margin-top:auto}.pxstage .pxscroll>:last-child{margin-bottom:auto}
+ .pxstage .pxact{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+ .pxstage .pxtt b{font-size:15.5px}.pxstage .pxdots{margin:14px 0 6px}
+ .pxstage .pxqt{font-size:19px;margin:8px 0 16px}.pxstage .pxqt .hz{font-size:21px}
+ .pxstage .pxopts{gap:11px}.pxstage .pxopts .opt{padding:13px 15px;font-size:16px}.pxstage .pxopts .opt .hz{font-size:18px}
+ .pxstage .pxslot{min-height:70px;padding:12px 14px;gap:8px}.pxstage .pxtile{font-size:21px;padding:7px 15px}.pxstage .pxbank{gap:10px;margin-top:18px}
+ .pxstage .pxwb .pxtile{font-size:18px;padding:6px 13px}.pxstage .pxfs{font-size:25px;padding:20px 0}
+ .pxstage .pxvi{font-size:19px;padding:14px 18px}.pxstage .pxta{font-size:22px;min-height:80px}
+ .pxstage .pxfb{font-size:14.5px;padding:12px 16px}.pxstage .pxfb .hz{font-size:17px}.pxstage .pxcmp .hz{font-size:19px}
+ .pxstage .pxact .btn{padding:10px 22px;font-size:15px}
+ .pxside{margin:0;height:100%;display:flex;flex-direction:column;gap:14px;padding:18px 16px;min-width:0}
+ .pxsh{font-weight:800;font-size:13px;color:#2f5f93}
+ .pxgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+ .pxgrid span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:13px;font-weight:700;background:#eef5fb;color:#6d86a3;border:1.5px solid transparent}
+ .pxgrid span.cur{border-color:#2f5f93;color:#2f5f93;background:#fff}
+ .pxgrid span.ok{background:#dff3e8;color:#2c7a55}.pxgrid span.no{background:#fde4ea;color:#b5476a}
+ .pxst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+ .pxst div{background:#f2f8fd;border-radius:12px;padding:8px 2px}.pxst b{display:block;font-size:18px}.pxst span{font-size:11px;color:var(--muted)}
+ .pxmo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:0}
+ .pxmo .mascot{width:84px;height:84px}.pxmo p{margin:0;font-size:13px;font-weight:600;background:#fff5ec;color:#9a5a33;padding:7px 12px;border-radius:14px}
+ .pxtip{font-size:12px;line-height:1.55;color:var(--muted);background:#f2f8fd;border-radius:12px;padding:10px 12px}
+ .pxtip b{display:block;color:#2f5f93;font-size:12px;margin-bottom:2px}
+ .pxtip kbd{font:inherit;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px}
+ body.dark .pxgrid span,body.dark .pxst div,body.dark .pxtip{background:rgba(255,255,255,.06);color:#a9bdd6}
+ body.dark .pxgrid span.cur{background:transparent;border-color:#7fb0e3;color:#cfe4f8}body.dark .pxsh,body.dark .pxtip b{color:#9cc4ee}
+ body.dark .pxgrid span.ok{background:#22453a;color:#c9eedb}body.dark .pxgrid span.no{background:#4a2c3a;color:#f6c6d4}
+ body.dark .pxmo p{background:#3a2f2a;color:#f3cfb3}body.dark .pxtip kbd{background:transparent}}
+@media (max-width:900px){.pxside{display:none}}
+body.pxfocus .side,body.pxfocus .top,body.pxfocus #bnav{display:none!important}
+body.pxfocus .app{grid-template-columns:1fr!important}body.pxfocus .main{margin-left:0!important}
+body.pxfocus .content{max-width:none;padding:24px}
+body.pxfocus .pxres{max-width:760px;margin:40px auto}
+@media (min-width:901px){body.pxfocus .pxstage{height:calc(100vh - 48px)}body.pxfocus .pxlay{height:min(100%,560px)}}
+@media (max-width:900px){body.pxfocus .content{padding:14px 12px 24px}}
 .pxls{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin}
 .pxl{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:118px;max-width:150px;padding:8px 12px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.6);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .15s,background .15s}
 .pxl:hover{transform:translateY(-1px)}
@@ -1194,6 +1220,7 @@ function render(opt){
   const v=S.view,key=v+'|'+S.L;const enter=key!==lastRenderKey&&!(opt&&opt.soft);lastRenderKey=key;
   const y=window.scrollY;
   c.innerHTML=`<div class="view${enter?' enter':''}">${(VIEWS[v]||VIEWS.home)()}</div>`;
+  document.body.classList.toggle('pxfocus',!!c.querySelector('.pxstage,.pxres'));
   after[v]&&after[v]();
   if(opt&&opt.soft){window.scrollTo(0,y);$$('.pbar>i[data-w]').forEach(i=>{i.style.transition='none';i.style.width=i.dataset.w+'%';void i.offsetWidth;i.style.transition=''})}
   else animateBars();
@@ -2830,14 +2857,23 @@ function pxQ(){const {x,it}=pxCur(),st=PX.st,les=LESSONS[PX.li],pi=PXP.findIndex
       <div class="pxfs hz">${esc(parts[0])}<span class="pxblank ${done?(st.ok?'ok':'no'):st.pick?'on':''}">${st.pick?esc(st.pick):'\u00a0'}</span>${esc(parts[1]||'')}</div>`;
     if(done)fb=(st.ok?'Chính xác! ':`Đáp án: <b class="hz">${esc(it.a)}</b>. `)+esc(it.e)}
   const can=x.p==='mc'||x.p==='fill'?st.pick!=null:x.p==='order'?st.pick.length>0:true;
-  return `<div class="pxwrap pxstage"><div class="card pxq">
+  const pq=PX.q.map((y,k)=>[y,k]).filter(([y])=>y.p===x.p),okN=pq.filter(([y])=>PX.res[y.p+':'+y.i]===1).length,noN=pq.filter(([y])=>PX.res[y.p+':'+y.i]===0).length;
+  const grid=pq.map(([y,k],n)=>{const v=PX.res[y.p+':'+y.i];return `<span class="${k===PX.k?'cur':''} ${v===1?'ok':v===0?'no':''}">${n+1}</span>`}).join('');
+  const tip={mc:'Chọn đáp án bằng chuột hoặc phím 1–4.',order:'Chạm thẻ để ghép, chạm lại để gỡ ra.',tr:'Gõ tiếng Trung. Chấp nhận nhiều cách viết đúng.',fill:'Chọn một từ trong ngân hàng từ để điền.'}[x.p];
+  const say=done?(st.ok?'Giỏi quá! 加油！':'Không sao, xem lại giải thích nhé.'):'Từ từ suy nghĩ nha~';
+  const side=`<aside class="card pxside"><div class="pxsh">Phần ${pi+1} · ${P[1]}</div>
+    <div class="pxgrid">${grid}</div>
+    <div class="pxst"><div><b>${okN}</b><span>Đúng</span></div><div><b>${noN}</b><span>Sai</span></div><div><b>${pq.length-okN-noN}</b><span>Còn lại</span></div></div>
+    <div class="pxmo">${mascot(done&&st.ok?'mini bounce':'mini')}<p>${say}</p></div>
+    <div class="pxtip"><b>Mẹo</b>${tip}<br><kbd>Enter</kbd> ${done?'sang câu sau':'kiểm tra'}</div></aside>`;
+  return `<div class="pxwrap pxstage"><div class="pxlay"><div class="card pxq">
    <div class="pxtop"><button class="iconbtn sp" data-act="pxQuit" title="Thoát" aria-label="Thoát">×</button><div class="pxtt"><b>Bài ${les.n} · Phần ${pi+1}: ${P[1]}</b><span>Câu ${PX.k+1}/${PX.q.length}</span></div><span class="pxok">${Object.values(PX.res).filter(v=>v).length} đúng</span></div>
    <div class="pxdots">${dots}</div>
    <div class="pxscroll"><div class="pxbody">${main}</div>
    ${fb?`<div class="pxfb ${st.ok===true?'ok':st.ok==='?'?'mid':st.ok?'ok':'no'}">${fb}</div>`:''}</div>
    <div class="pxact">${x.p==='order'&&!done&&st.pick.length?'<button class="btn ghost sp" data-act="pxClr">Xóa hết</button>':''}<span class="small muted pxkb">Enter để ${done?'sang câu sau':'kiểm tra'}</span>
     ${st.ok==='?'?'':`<button class="btn sp" data-act="pxCheck" ${can?'':'disabled'}>${done?(PX.k+1<PX.q.length?'Câu tiếp':'Xem kết quả'):'Kiểm tra'}</button>`}</div>
-  </div></div>`}
+  </div>${side}</div></div>`}
 function pxSum(){const li=PX.li,les=LESSONS[li],n=PX.q.length,ok=PX.q.filter(x=>PX.res[x.p+':'+x.i]).length,pct=Math.round(ok/n*100);
   const rows=PXP.map(([p,t,ic,col],k)=>{const ks=PX.q.filter(x=>x.p===p);if(!ks.length)return'';const g=ks.filter(x=>PX.res[x.p+':'+x.i]).length;
     return `<div class="pxsr"><span class="mfi ${col}"><svg><use href="#${ic}"/></svg></span><b>Phần ${k+1} · ${t}</b><span class="pxbar"><i style="width:${g/ks.length*100}%"></i></span><em>${g}/${ks.length}</em></div>`}).join('');
@@ -2856,7 +2892,8 @@ const PXACT={pxL:d=>{PXL=+d.i;render({soft:true})},pxAll:()=>pxStart(PXL!=null?P
   pxPick:d=>{PX.st.pick=+d.i;render({soft:true})},pxFill:d=>{PX.st.pick=d.w;render({soft:true})},
   pxTake:d=>{PX.st.pick.push(+d.j);render({soft:true})},pxUn:d=>{PX.st.pick.splice(+d.k,1);render({soft:true})},pxClr:()=>{PX.st.pick=[];render({soft:true})}};
 after.quiz=()=>{const on=$('.pxl.on');if(on){const bx=on.parentElement;bx.scrollLeft=on.offsetLeft-bx.offsetLeft-(bx.clientWidth-on.offsetWidth)/2}const t=$('#pxTxt');if(t&&!t.readOnly){t.oninput=()=>{PX.st.txt=t.value};setTimeout(()=>t.focus({preventScroll:true}),30)}};
-document.addEventListener('keydown',e=>{if(S.view!=='quiz'||!PX||PX.done||e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+document.addEventListener('keydown',e=>{if(S.view==='quiz'&&PX&&!PX.done&&/^[1-4]$/.test(e.key)&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){const b=$(`.pxopts [data-act=pxPick][data-i="${+e.key-1}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}return}
+  if(S.view!=='quiz'||!PX||PX.done||e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
   const ae=document.activeElement;if(ae&&ae.tagName==='TEXTAREA'&&e.shiftKey)return;if(ae&&/INPUT|SELECT/.test(ae.tagName))return;
   if(ae&&ae.tagName==='TEXTAREA')e.preventDefault();if(PX.st.ok==='?')return;e.preventDefault();pxCheck()});
 
