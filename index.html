@@ -524,6 +524,19 @@ body.dark .slv i{background:#34496a}body.dark .slv i.on{background:#7fb0e3}body.
 body.dark .sg0{background:#4a2c3a;color:#f6c6d4}body.dark .sg1{background:#24405f;color:#cfe4f8}body.dark .sg2{background:#22453a;color:#c9eedb}
 @media (max-width:900px){.srow{grid-template-columns:1fr}.sfs{height:70px}.shz{font-size:30px}.dsrs .ssub{display:none}.msrs .dsrs{margin:0}}
 .pxwrap{max-width:1040px}
+@media (min-width:901px){
+ .pxstage{max-width:none;height:calc(100vh - 140px);min-height:520px;display:flex;align-items:center;justify-content:center}
+ .pxstage .pxq{width:100%;max-width:1000px;height:min(100%,740px);margin:0;display:flex;flex-direction:column;padding:26px 36px 22px}
+ .pxstage .pxscroll{flex:1;min-height:0;overflow-y:auto;padding:4px 4px 8px;margin:0 -4px}
+ .pxstage .pxact{margin-top:12px;padding-top:14px;border-top:1px dashed var(--line)}
+ .pxstage .pxtt b{font-size:17px}.pxstage .pxdots{margin:16px 0 8px}.pxstage .pxdots i{height:7px}
+ .pxstage .pxqt{font-size:22px;margin:10px 0 20px}.pxstage .pxqt .hz{font-size:25px}
+ .pxstage .pxopts{gap:14px}.pxstage .pxopts .opt{padding:16px 18px;font-size:18px}.pxstage .pxopts .opt .hz{font-size:21px}
+ .pxstage .pxslot{min-height:84px;padding:14px 16px;gap:10px}.pxstage .pxtile{font-size:25px;padding:9px 18px}.pxstage .pxbank{gap:12px;margin-top:22px}
+ .pxstage .pxwb .pxtile{font-size:20px;padding:7px 15px}.pxstage .pxfs{font-size:30px;padding:26px 0}
+ .pxstage .pxvi{font-size:23px;padding:18px 20px}.pxstage .pxta{font-size:26px;min-height:96px}
+ .pxstage .pxfb{font-size:16px;padding:14px 18px}.pxstage .pxfb .hz{font-size:19px}.pxstage .pxcmp .hz{font-size:22px}
+ .pxstage .pxact .btn{padding:11px 26px;font-size:16px}}
 .pxls{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin}
 .pxl{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:118px;max-width:150px;padding:8px 12px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.6);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .15s,background .15s}
 .pxl:hover{transform:translateY(-1px)}
@@ -1667,6 +1680,188 @@ const PRAC={
    {s:'这条裤子 ___ 两百块钱。',a:'差不多',e:'差不多 đứng trước số lượng, giá tiền.'},
    {s:'我在北京住了 ___ 年，很喜欢这里的天气。',a:'几',e:'住了几年: ở được mấy năm.'}]}}
 };
+Object.assign(PRAC,{
+ 0:{title:'Trợ từ ngữ khí 了, phân biệt 再 và 又',tags:['Câu + 了','没(有) + V','还没……呢','再 / 又'],
+  mc:[
+   {q:'Trong câu 「田芳去中学了。」, 了 biểu thị điều gì?',o:['Sự việc đã xảy ra','Hành động đang diễn ra','Hành động sắp xảy ra','Tần suất của hành động'],a:0,e:'了 cuối câu khẳng định sự việc đã xảy ra.'},
+   {q:'Dạng phủ định đúng của 「我昨天去商店了。」 là:',o:['我昨天不去商店了。','我昨天没去商店了。','我昨天没去商店。','我昨天没有去了商店。'],a:2,e:'Đã phủ định bằng 没 thì bỏ 了 cuối câu.'},
+   {q:'Câu hỏi chính phản nào đúng?',o:['你吃饭了没有？','你吃饭没了？','你没吃饭了吗？','你吃饭了不没有？'],a:0,e:'Mẫu câu hỏi: …了没有？'},
+   {q:'Điền vào chỗ trống: 「他还没回来___。」',o:['了','呢','吗','吧'],a:1,e:'Chưa xảy ra: 还没(有) + V + 呢.'},
+   {q:'「这个电影很好看，我想___看一次。」',o:['又','再','也','还是'],a:1,e:'Lặp lại chưa xảy ra dùng 再.'},
+   {q:'「他昨天来了，今天___来了。」',o:['再','又','才','就'],a:1,e:'Lặp lại đã xảy ra dùng 又 + V + 了.'},
+   {q:'Câu nào SAI?',o:['明天你再来吧。','他又迟到了。','明天你又来吧。','我想再听一遍。'],a:2,e:'明天 là chưa xảy ra, phải dùng 再: 明天你再来吧。'},
+   {q:'「我打电话的时候，她的手机___了，所以没接。」',o:['开机','关机','响','赢'],a:1,e:'关机: tắt máy, nên không nghe được.'},
+   {q:'「我们队___了，三比一！」—「祝贺你们！」',o:['输','赢','踢','比'],a:1,e:'Được chúc mừng nên là 赢 (thắng).'},
+   {q:'Chữ 了 trong 「田芳去哪儿了？」 là:',o:['Trợ từ ngữ khí ở cuối câu','Trợ từ động thái sau động từ','Trợ từ chỉ tương lai','Không phải trợ từ'],a:0,e:'了 đứng cuối câu, là trợ từ ngữ khí.'}],
+  order:[
+   {t:['了','出国','她','已经'],a:['她已经出国了']},
+   {t:['没有','吃饭','你','了'],a:['你吃饭了没有']},
+   {t:['呢','还','他','没','回来'],a:['他还没回来呢']},
+   {t:['又','了','手机','响','他的'],a:['他的手机又响了']},
+   {t:['再','明天','吧','你','来'],a:['明天你再来吧','你明天再来吧']},
+   {t:['我','忘','了','开机'],a:['我忘了开机','我忘开机了']},
+   {t:['了','踢','足球','去','他们'],a:['他们去踢足球了']},
+   {t:['陪','妈妈','我','去','医院','了'],a:['我陪妈妈去医院了']},
+   {t:['托福','考','已经','了','她'],a:['她已经考托福了']},
+   {t:['不','了','去','我','今天'],a:['我今天不去了','今天我不去了']}],
+  tr:[
+   {vi:'Cô ấy đi đâu rồi?',a:['她去哪儿了','她到哪儿去了'],n:'Chấp nhận 到哪儿去了.'},
+   {vi:'Tôi gọi điện cho anh ấy nhưng anh ấy tắt máy rồi.',a:['我给他打电话但是他关机了','我给他打电话了但是他关机了','我给他打电话可是他关机了','我给他打电话他关机了'],n:'Chấp nhận 可是 thay cho 但是.'},
+   {vi:'Hôm qua tôi không đi xem trận đấu.',a:['我昨天没去看比赛','昨天我没去看比赛','我昨天没有去看比赛','昨天我没有去看比赛'],n:'Phủ định quá khứ dùng 没, không có 了.'},
+   {vi:'Anh ấy lại quên mang điện thoại rồi.',a:['他又忘带手机了','他又忘了带手机','他又忘带电话了'],n:'Lặp lại đã xảy ra dùng 又 … 了.'},
+   {vi:'Ngày mai bạn lại đến nhé.',a:['你明天再来吧','明天你再来吧'],n:'Chưa xảy ra dùng 再.'},
+   {vi:'Đội các bạn thắng rồi, chúc mừng các bạn!',a:['你们队赢了祝贺你们','你们队赢了祝贺你'],n:'Chấp nhận 祝贺你.'},
+   {vi:'Bạn đã ăn cơm chưa?',a:['你吃饭了没有','你吃饭了吗','你吃了饭没有'],n:'Chấp nhận …了吗.'},
+   {vi:'Cô ấy đã đi nước ngoài rồi.',a:['她已经出国了'],n:''},
+   {vi:'Mẹ tôi vẫn chưa về.',a:['我妈妈还没回来呢','我妈妈还没回来','妈妈还没回来呢','我妈妈还没有回来呢','我妈还没回来呢'],n:'Chấp nhận bỏ 呢, 没有 thay cho 没.'},
+   {vi:'Tôi đói rồi, chúng ta đi ăn cơm đi.',a:['我饿了我们去吃饭吧','我饿了咱们去吃饭吧'],n:'Chấp nhận 咱们.'}],
+  fill:{bank:['了','呢','又','再','已经','关机','祝贺','陪','接','没'],qs:[
+   {s:'她的手机 ___ 了，打不通。',a:'关机',e:'关机: tắt máy nên gọi không được.'},
+   {s:'我昨天 ___ 去上课。',a:'没',e:'Phủ định quá khứ dùng 没.'},
+   {s:'他还没起床 ___。',a:'呢',e:'还没……呢: vẫn chưa.'},
+   {s:'他昨天迟到了，今天 ___ 迟到了。',a:'又',e:'Lặp lại đã xảy ra: 又 … 了.'},
+   {s:'这本书很好看，我想 ___ 看一遍。',a:'再',e:'Lặp lại chưa xảy ra: 再.'},
+   {s:'天冷 ___，多穿点儿衣服。',a:'了',e:'了 cuối câu báo trạng thái thay đổi.'},
+   {s:'他 ___ 考完托福了。',a:'已经',e:'已经 … 了: đã … rồi.'},
+   {s:'你们赢了！___ 你们！',a:'祝贺',e:'祝贺: chúc mừng.'},
+   {s:'明天我 ___ 妈妈去医院。',a:'陪',e:'陪: đi cùng.'},
+   {s:'电话响了，你快去 ___ 一下。',a:'接',e:'接电话: nghe điện thoại.'}]}},
+ 1:{title:'Động từ + 了 (hoàn thành), 因为……所以……',tags:['V + 了 + O','V₁了O₁就V₂','没(有) + V','因为……所以……'],
+  mc:[
+   {q:'Chữ 了 trong 「我买了三本书。」 là:',o:['了₁, trợ từ động thái chỉ hoàn thành','了₂, trợ từ ngữ khí','Cả 了₁ và 了₂','Không phải trợ từ'],a:0,e:'了 đứng ngay sau động từ 买: hành động đã hoàn thành.'},
+   {q:'Câu nào trọn vẹn, tự nhiên nhất?',o:['我吃了饭。','我吃了两个包子。','我吃饭了两个。','我了吃两个包子。'],a:1,e:'V + 了 + O thường cần số lượng hoặc định ngữ trước tân ngữ.'},
+   {q:'Dạng phủ định đúng của 「他吃了药。」 là:',o:['他不吃了药。','他没吃了药。','他没吃药。','他没有吃药了。'],a:2,e:'没(有) + V, bỏ 了.'},
+   {q:'Câu hỏi nào đúng?',o:['你检查了没有？','你检查没了？','你没检查了吗？','你检查了不？'],a:0,e:'V + 了 + 没有？'},
+   {q:'「我下了课 ___ 去医院。」',o:['才','就','又','再'],a:1,e:'V₁ + 了 + O₁ + 就 + V₂: làm xong việc trước thì làm ngay việc sau.'},
+   {q:'「___ 他病了，___ 今天没来上课。」',o:['因为 … 所以','虽然 … 但是','要是 … 就','因为 … 但是'],a:0,e:'Quan hệ nhân quả: 因为……所以…….'},
+   {q:'「医生给我 ___ 了一些药。」',o:['打','开','化验','拉'],a:1,e:'开药: kê thuốc.'},
+   {q:'「我拉肚子拉得很厉害。」 nghĩa là:',o:['Tôi đau đầu rất nặng','Tôi bị tiêu chảy rất nặng','Tôi ăn rất nhiều','Tôi bị cảm rất nặng'],a:1,e:'拉肚子: tiêu chảy; 厉害: dữ dội.'},
+   {q:'Trong 「检查结果出来了，他得了肠炎。」, 了 sau 得 là:',o:['了₁','了₂','Không phải trợ từ','Bổ ngữ'],a:0,e:'了 đứng sau động từ 得 (mắc bệnh): 了₁.'},
+   {q:'Câu nào SAI?',o:['你别难过了。','玛丽昨天哭了。','他昨天没去了舞会。','我看了一个电影。'],a:2,e:'Phủ định bằng 没 thì bỏ 了: 他昨天没去舞会。'}],
+  order:[
+   {t:['了','一','片','药','吃','我'],a:['我吃了一片药']},
+   {t:['就','下了课','去','我','医院'],a:['我下了课就去医院','下了课我就去医院']},
+   {t:['很','肚子','疼','我','的'],a:['我的肚子很疼']},
+   {t:['因为','他','病了','所以','没来','上课'],a:['因为他病了所以没来上课','他因为病了所以没来上课']},
+   {t:['了','结果','出来','检查'],a:['检查结果出来了']},
+   {t:['别','了','难过','你'],a:['你别难过了']},
+   {t:['一些','医生','开','给我','了','药'],a:['医生给我开了一些药']},
+   {t:['了','没有','你','化验','大便'],a:['你化验大便了没有']},
+   {t:['跳舞','去','我们','礼堂','吧'],a:['我们去礼堂跳舞吧']},
+   {t:['寂寞','很','她','一个人','觉得'],a:['她一个人觉得很寂寞']}],
+  tr:[
+   {vi:'Tôi đã uống hai viên thuốc.',a:['我吃了两片药'],n:'Uống thuốc trong tiếng Trung là 吃药.'},
+   {vi:'Hôm qua tôi bị tiêu chảy rất nặng.',a:['我昨天拉肚子拉得很厉害','昨天我拉肚子拉得很厉害','我昨天拉肚子很厉害','昨天我拉肚子很厉害'],n:'Chấp nhận 拉肚子很厉害.'},
+   {vi:'Bác sĩ kê cho tôi một ít thuốc.',a:['医生给我开了一些药','医生给我开了一点儿药','医生给我开了一点药'],n:'Chấp nhận 一点儿.'},
+   {vi:'Tan học xong tôi sẽ đi bệnh viện ngay.',a:['我下了课就去医院','下了课我就去医院'],n:'Mẫu V₁了O₁就V₂.'},
+   {vi:'Vì trời mưa nên chúng tôi không đi khiêu vũ.',a:['因为下雨所以我们没去跳舞','因为下雨了所以我们没去跳舞','因为下雨我们没去跳舞'],n:'Chấp nhận 下雨了, bỏ 所以.'},
+   {vi:'Kết quả xét nghiệm đã có rồi.',a:['化验结果出来了','化验的结果出来了'],n:''},
+   {vi:'Bạn đừng buồn nữa.',a:['你别难过了','别难过了','你不要难过了'],n:'Chấp nhận 不要.'},
+   {vi:'Bạn đã khám chưa?',a:['你检查了没有','你检查了吗'],n:''},
+   {vi:'Hôm qua cô ấy không tiêm.',a:['她昨天没打针','昨天她没打针','她昨天没有打针','昨天她没有打针'],n:'Phủ định quá khứ dùng 没, không có 了.'},
+   {vi:'Mary khóc rồi, vì cô ấy rất cô đơn.',a:['玛丽哭了因为她很寂寞'],n:''}],
+  fill:{bank:['了','没','就','所以','因为','别','开','打针','厉害','结果'],qs:[
+   {s:'我吃 ___ 两片药。',a:'了',e:'V + 了 + số lượng + O.'},
+   {s:'他昨天 ___ 去医院。',a:'没',e:'Phủ định quá khứ dùng 没.'},
+   {s:'我吃了饭 ___ 去上课。',a:'就',e:'V₁了O₁就V₂.'},
+   {s:'___ 天气不好，我们没去公园。',a:'因为',e:'Vế nguyên nhân dùng 因为.'},
+   {s:'他病了，___ 没来上课。',a:'所以',e:'Vế kết quả dùng 所以.'},
+   {s:'你 ___ 哭了，我们去跳舞吧。',a:'别',e:'别 … 了: đừng … nữa.'},
+   {s:'医生给他 ___ 了一些药。',a:'开',e:'开药: kê thuốc.'},
+   {s:'他不想 ___，因为怕疼。',a:'打针',e:'打针: tiêm.'},
+   {s:'我的肚子疼得很 ___。',a:'厉害',e:'厉害: dữ dội.'},
+   {s:'检查 ___ 出来了吗？',a:'结果',e:'检查结果: kết quả khám.'}]}},
+ 2:{title:'Phân biệt 就 và 才, 要是……就……, 虽然……但是……',tags:['就 / 才','要是……就……','虽然……但是……','Nhà ở, giao thông'],
+  mc:[
+   {q:'「他七点 ___ 来了，我九点 ___ 来。」',o:['就 / 才','才 / 就','就 / 就','才 / 才'],a:0,e:'Sớm dùng 就 … 了; muộn dùng 才, không có 了.'},
+   {q:'Câu nào đúng?',o:['我十点才起床了。','我十点才起床。','我才十点起床了。','我十点起床才。'],a:1,e:'才 không đi với 了 cuối câu.'},
+   {q:'「路上堵车，我八点半 ___ 到公司。」',o:['就','才','再','又'],a:1,e:'Tắc đường nên đến muộn: 才.'},
+   {q:'「___ 明天下雨，我们 ___ 不去了。」',o:['要是 … 就','虽然 … 但是','因为 … 就','虽然 … 就'],a:0,e:'Giả thiết: 要是……就…….'},
+   {q:'「这套房子 ___ 贵了点儿，___ 环境很好。」',o:['虽然 … 但是','要是 … 就','因为 … 所以','虽然 … 所以'],a:0,e:'Chuyển ý: 虽然……但是…….'},
+   {q:'Câu nào SAI?',o:['虽然房租很贵，但是交通很方便。','要是你不满意，就别租了。','虽然他很忙，所以没来。','他吃了早饭就来了。'],a:2,e:'虽然 đi với 但是, không đi với 所以.'},
+   {q:'「我家附近有地铁站，交通很 ___。」',o:['满意','方便','乱','赶'],a:1,e:'交通很方便: giao thông thuận tiện.'},
+   {q:'「这套房子的 ___ 有八十平米。」',o:['面积','层','阳光','周围'],a:0,e:'面积: diện tích.'},
+   {q:'「他坐地铁，二十分钟 ___ 到了。」 (nhanh)',o:['才','就','还','又'],a:1,e:'Nhanh, sớm dùng 就.'},
+   {q:'「妻子觉得这套房子很好，她很 ___。」',o:['满意','方便','寂寞','糟糕'],a:0,e:'满意: hài lòng.'}],
+  order:[
+   {t:['就','了','吃了早饭','我','来'],a:['我吃了早饭就来了']},
+   {t:['才','他','十点','到','公司'],a:['他十点才到公司']},
+   {t:['就','要是','下雨','我们','不去了'],a:['要是下雨我们就不去了']},
+   {t:['虽然','房子','很贵','但是','环境','很好'],a:['虽然房子很贵但是环境很好','房子虽然很贵但是环境很好']},
+   {t:['方便','交通','很','这儿','的'],a:['这儿的交通很方便']},
+   {t:['卧室','阳光','很好','的','这个'],a:['这个卧室的阳光很好']},
+   {t:['因为','堵车','路上','他','来晚了'],a:['因为路上堵车他来晚了','他因为路上堵车来晚了']},
+   {t:['租','想','房子','一套','我'],a:['我想租一套房子']},
+   {t:['附近','地铁站','学校','有','一个'],a:['学校附近有一个地铁站']},
+   {t:['才','房租','一千块','一个月'],a:['一个月房租才一千块','房租一个月才一千块']}],
+  tr:[
+   {vi:'Anh ấy 6 giờ đã dậy rồi.',a:['他六点就起床了','他六点就起来了'],n:'Sớm dùng 就 … 了.'},
+   {vi:'Tôi 11 giờ mới đi ngủ.',a:['我十一点才睡觉','我十一点才去睡觉'],n:'Muộn dùng 才, không có 了.'},
+   {vi:'Nếu bạn không hài lòng thì đừng thuê nữa.',a:['要是你不满意就别租了','你要是不满意就别租了','要是你不满意就不要租了'],n:'Chấp nhận 不要.'},
+   {vi:'Tuy căn nhà này hơi nhỏ nhưng giao thông rất thuận tiện.',a:['虽然这套房子有点儿小但是交通很方便','这套房子虽然有点儿小但是交通很方便','虽然这套房子有点小但是交通很方便','虽然这个房子有点儿小但是交通很方便'],n:'Chấp nhận 有点, 这个房子.'},
+   {vi:'Trên đường bị tắc nên tôi đến muộn.',a:['路上堵车所以我来晚了','因为路上堵车所以我来晚了','路上堵车我来晚了'],n:'Chấp nhận thêm 因为.'},
+   {vi:'Bên cạnh nhà tôi có một trạm xe buýt.',a:['我家旁边有一个公共汽车站','我家旁边有个公共汽车站','我家旁边有一个车站'],n:''},
+   {vi:'Diện tích phòng khách là 30 mét vuông.',a:['客厅的面积是三十平米','客厅面积三十平米','客厅的面积是三十平方米','客厅的面积有三十平米'],n:'Chấp nhận 平方米, 有 thay cho 是.'},
+   {vi:'Vợ anh ấy rất hài lòng.',a:['他妻子很满意','他的妻子很满意'],n:''},
+   {vi:'Môi trường xung quanh rất tốt.',a:['周围的环境很好','周围环境很好'],n:''},
+   {vi:'Tiền thuê nhà một tháng bao nhiêu?',a:['房租一个月多少钱','一个月房租多少钱','一个月的房租是多少钱'],n:''}],
+  fill:{bank:['就','才','要是','虽然','但是','满意','方便','面积','堵车','附近'],qs:[
+   {s:'我七点 ___ 到了，他八点才到。',a:'就',e:'Sớm dùng 就 … 了.'},
+   {s:'昨天晚上我十二点 ___ 睡觉。',a:'才',e:'Muộn dùng 才.'},
+   {s:'___ 你有时间，就来我家玩儿吧。',a:'要是',e:'要是……就……: nếu … thì ….'},
+   {s:'___ 房租很贵，但是这儿很安静。',a:'虽然',e:'虽然……但是…….'},
+   {s:'这个房子不大，___ 阳光很好。',a:'但是',e:'Chuyển ý: 但是.'},
+   {s:'你对这套房子 ___ 吗？',a:'满意',e:'对……满意: hài lòng với ….'},
+   {s:'这儿离地铁站很近，交通很 ___。',a:'方便',e:'交通很方便.'},
+   {s:'这套房子的 ___ 是一百平米。',a:'面积',e:'面积: diện tích.'},
+   {s:'路上 ___ 了，我来晚了。',a:'堵车',e:'堵车: tắc đường.'},
+   {s:'学校 ___ 有一个大超市。',a:'附近',e:'附近: gần đây, lân cận.'}]}},
+ 3:{title:'Bổ ngữ kết quả, 上 / 成 / 到, cụm chủ-vị làm định ngữ',tags:['V + 完 / 对 / 见','V + 上 / 成 / 到','没 + V + BNKQ','Chủ-vị + 的 + N'],
+  mc:[
+   {q:'Trong 「我都做对了。」, 对 là:',o:['Bổ ngữ kết quả','Động từ chính','Trợ từ','Bổ ngữ xu hướng'],a:0,e:'对 đứng sau động từ 做, chỉ kết quả của hành động.'},
+   {q:'Dạng phủ định đúng của 「我看见他了。」 là:',o:['我不看见他了。','我没看见他了。','我没看见他。','我没看不见他。'],a:2,e:'没(有) + V + BNKQ, bỏ 了.'},
+   {q:'Câu hỏi nào đúng?',o:['作业你做完了没有？','作业你做没完了？','作业你没做完了吗？','作业你做了完没有？'],a:0,e:'V + BNKQ + 了没有？'},
+   {q:'「请大家合 ___ 书。」',o:['上','成','到','完'],a:0,e:'合上: gập lại, khép lại.'},
+   {q:'「他写错了，把 “大” 写 ___ 了 “太”。」',o:['上','成','到','完'],a:1,e:'V + 成: biến A thành B.'},
+   {q:'「我们学 ___ 第十课了。」',o:['上','成','到','对'],a:2,e:'V + 到: tới (mốc, nơi).'},
+   {q:'Trong 「这是我昨天买的书。」, phần 「我昨天买」 là:',o:['Cụm chủ-vị làm định ngữ','Trạng ngữ','Bổ ngữ','Tân ngữ'],a:0,e:'Chủ ngữ + V + 的 + danh từ.'},
+   {q:'Câu nào đúng?',o:['这是妈妈做菜。','这是妈妈做的菜。','这是做妈妈的菜。','这是的妈妈做菜。'],a:1,e:'Cụm chủ-vị làm định ngữ cần 的 trước danh từ.'},
+   {q:'「糟糕！这个词我写 ___ 了。」',o:['错','完','上','见'],a:0,e:'写错: viết sai.'},
+   {q:'「这些题我都答 ___ 了，老师说我考得很好。」',o:['对','上','成','见'],a:0,e:'答对: trả lời đúng.'}],
+  order:[
+   {t:['做','我','对','都','了'],a:['我都做对了']},
+   {t:['完','作业','了','做','我'],a:['我做完作业了','作业我做完了']},
+   {t:['看见','没','我','他'],a:['我没看见他']},
+   {t:['了','没有','听见','你'],a:['你听见了没有']},
+   {t:['到','学','第五课','我们','了'],a:['我们学到第五课了']},
+   {t:['书','合上','请','你的'],a:['请合上你的书']},
+   {t:['的','书','这','是','我','买'],a:['这是我买的书']},
+   {t:['他','考试','成绩','很好','的'],a:['他的考试成绩很好']},
+   {t:['故事','有意思','讲','他','的','很'],a:['他讲的故事很有意思']},
+   {t:['回信','收到','你的','我','了'],a:['我收到你的回信了','我收到了你的回信']}],
+  tr:[
+   {vi:'Tôi làm đúng hết rồi.',a:['我都做对了','我全做对了','我全都做对了'],n:'Chấp nhận 全, 全都.'},
+   {vi:'Bạn làm xong bài tập chưa?',a:['你做完作业了没有','你作业做完了吗','你做完作业了吗','作业你做完了没有','你作业做完了没有'],n:'Chấp nhận …了吗.'},
+   {vi:'Tôi không nhìn thấy anh ấy.',a:['我没看见他','我没有看见他'],n:'没 + V + BNKQ.'},
+   {vi:'Bạn có nghe thấy không?',a:['你听见了没有','你听见了吗'],n:''},
+   {vi:'Chúng ta học đến bài 4 rồi.',a:['我们学到第四课了','咱们学到第四课了'],n:''},
+   {vi:'Đây là cuốn sách bạn tôi tặng tôi.',a:['这是我朋友送给我的书','这是朋友送我的书','这是我朋友送我的书','这是朋友送给我的书'],n:'Chấp nhận 送我, 送给我.'},
+   {vi:'Câu chuyện anh ấy kể rất hay.',a:['他讲的故事很有意思'],n:''},
+   {vi:'Điểm nghe của tôi không tốt.',a:['我的听力成绩不好','我听力考试的成绩不好','我的听力考试成绩不好','我听力成绩不好'],n:''},
+   {vi:'Mời các bạn gập sách lại.',a:['请大家合上书','请合上书','请大家把书合上','请你们合上书'],n:'Chấp nhận 把书合上.'},
+   {vi:'Chết rồi, tôi viết sai chữ này rồi.',a:['糟糕这个字我写错了','糟糕我写错这个字了','糟糕我把这个字写错了','糟糕我写错了这个字'],n:''}],
+  fill:{bank:['完','对','见','上','成','到','错','的','没','熟'],qs:[
+   {s:'老师说我的答案都对，这些题我都做 ___ 了。',a:'对',e:'做对: làm đúng.'},
+   {s:'我的作业已经做 ___ 了，可以去玩儿了。',a:'完',e:'做完: làm xong.'},
+   {s:'你听 ___ 了吗？外边有人叫你。',a:'见',e:'听见: nghe thấy.'},
+   {s:'请合 ___ 书，我们听写。',a:'上',e:'合上: gập lại.'},
+   {s:'他把 “大” 写 ___ 了 “太”。',a:'成',e:'写成: viết thành.'},
+   {s:'我们已经学 ___ 第十课了。',a:'到',e:'学到: học tới.'},
+   {s:'糟糕，这个字我写 ___ 了！',a:'错',e:'写错: viết sai.'},
+   {s:'这是妈妈做 ___ 菜，很好吃。',a:'的',e:'Chủ-vị + 的 + danh từ.'},
+   {s:'我昨天 ___ 看见她。',a:'没',e:'没 + V + BNKQ.'},
+   {s:'这篇课文我念了很多遍，已经念 ___ 了。',a:'熟',e:'念熟: đọc thuộc.'}]}}
+});
 const PXP=[['mc','Trắc nghiệm ngữ pháp','i-target','blue','Chọn đáp án đúng'],['order','Sắp xếp thành câu','i-layers','green','Chạm thẻ từ theo thứ tự'],['tr','Dịch Việt → Trung','i-pen','gold','Gõ câu tiếng Trung'],['fill','Điền từ cho sẵn','i-bolt','red','Chọn từ điền vào chỗ trống']];
 let PX=null,PXL=null;
 const pxNorm=t=>String(t||'').replace(/[\s，。,.!！?？、；;：:“”"'「」（）()…\-—]/g,'');
@@ -1729,11 +1924,11 @@ function pxQ(){const {x,it}=pxCur(),st=PX.st,les=LESSONS[PX.li],pi=PXP.findIndex
       <div class="pxfs hz">${esc(parts[0])}<span class="pxblank ${done?(st.ok?'ok':'no'):st.pick?'on':''}">${st.pick?esc(st.pick):'\u00a0'}</span>${esc(parts[1]||'')}</div>`;
     if(done)fb=(st.ok?'Chính xác! ':`Đáp án: <b class="hz">${esc(it.a)}</b>. `)+esc(it.e)}
   const can=x.p==='mc'||x.p==='fill'?st.pick!=null:x.p==='order'?st.pick.length>0:true;
-  return `<div class="pxwrap"><div class="card pxq">
+  return `<div class="pxwrap pxstage"><div class="card pxq">
    <div class="pxtop"><button class="iconbtn sp" data-act="pxQuit" title="Thoát" aria-label="Thoát">×</button><div class="pxtt"><b>Bài ${les.n} · Phần ${pi+1}: ${P[1]}</b><span>Câu ${PX.k+1}/${PX.q.length}</span></div><span class="pxok">${Object.values(PX.res).filter(v=>v).length} đúng</span></div>
    <div class="pxdots">${dots}</div>
-   <div class="pxbody">${main}</div>
-   ${fb?`<div class="pxfb ${st.ok===true?'ok':st.ok==='?'?'mid':st.ok?'ok':'no'}">${fb}</div>`:''}
+   <div class="pxscroll"><div class="pxbody">${main}</div>
+   ${fb?`<div class="pxfb ${st.ok===true?'ok':st.ok==='?'?'mid':st.ok?'ok':'no'}">${fb}</div>`:''}</div>
    <div class="pxact">${x.p==='order'&&!done&&st.pick.length?'<button class="btn ghost sp" data-act="pxClr">Xóa hết</button>':''}<span class="small muted pxkb">Enter để ${done?'sang câu sau':'kiểm tra'}</span>
     ${st.ok==='?'?'':`<button class="btn sp" data-act="pxCheck" ${can?'':'disabled'}>${done?(PX.k+1<PX.q.length?'Câu tiếp':'Xem kết quả'):'Kiểm tra'}</button>`}</div>
   </div></div>`}
