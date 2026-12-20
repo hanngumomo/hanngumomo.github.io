@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // Hán ngữ cùng Momo · Azure Speech proxy
 // Secrets (Supabase → Edge Functions → Secrets): AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (vd: southeastasia)
@@ -56,6 +57,14 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
+  // Chỉ người đã đăng nhập thật (không nhận anon key) + giới hạn mỗi người mỗi ngày
+  const SB_URL = Deno.env.get("SUPABASE_URL")!;
+  const SB_SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const admin = createClient(SB_URL, SB_SRV, { auth: { persistSession: false } });
+  const { data: u, error: ue } = await admin.auth.getUser(tok);
+  if (ue || !u?.user) return json({ error: "login_required" }, 401);
+
   const key = Deno.env.get("AZURE_SPEECH_KEY");
   const regionRaw = (Deno.env.get("AZURE_SPEECH_REGION") || "southeastasia").trim().toLowerCase();
   if (!key) return json({ error: "missing_key" }, 500);
@@ -68,8 +77,13 @@ Deno.serve(async (req: Request) => {
     return json({ error: "bad_json" }, 400);
   }
 
-  const text = String(body.text ?? "").trim().slice(0, 800);
+  const text = String(body.text ?? "").trim().slice(0, 300);
   if (!text) return json({ error: "empty_text" }, 400);
+  const { data: allowed, error: qe } = await admin.rpc("hanngu_tts_take", {
+    p_uid: u.user.id, p_chars: text.length, p_char_limit: 15000, p_call_limit: 800,
+  });
+  if (qe) return json({ error: "quota_error" }, 500);
+  if (!allowed) return json({ error: "daily_limit" }, 429);
   const voice = VOICES.has(String(body.voice)) ? String(body.voice) : "zh-CN-XiaoxiaoNeural";
   const rate = Math.max(-50, Math.min(30, Math.round(Number(body.rate) || 0)));
   // Optional pinyin hint for single characters, e.g. "le 5"

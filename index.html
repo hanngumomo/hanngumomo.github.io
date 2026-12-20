@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hán ngữ cùng Momo · Ôn tập HSK 3</title>
 <meta name="claude:search" content="Ứng dụng ôn tập tiếng Trung theo Giáo trình Hán ngữ 3 và 4 (25 bài), trình độ HSK 3. Người học xem từ vựng, thẻ lật, bài khóa, ngữ pháp từng bước, luyện dịch Việt–Trung bằng ghép thẻ hoặc gõ câu, đọc hiểu và làm trắc nghiệm. Giao diện Giáng sinh với tuyết rơi và linh vật gấu trúc, có Pinyin, phát âm, Pomodoro và sổ tay. Còn gọi là Chinese study app, HSK flashcards, Hanyu Jiaocheng.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c4e0f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hán ngữ Momo">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -557,6 +564,11 @@ body.dark .sg0{background:#4a2c3a;color:#f6c6d4}body.dark .sg1{background:#24405
  body.dark .pxgrid span.ok{background:#22453a;color:#c9eedb}body.dark .pxgrid span.no{background:#4a2c3a;color:#f6c6d4}
  body.dark .pxmo p{background:#3a2f2a;color:#f3cfb3}body.dark .pxtip kbd{background:transparent}}
 @media (max-width:900px){.pxside{display:none}}
+.pwa{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 0}.pwa img{border-radius:12px;flex:none;box-shadow:0 2px 6px rgba(47,95,147,.2)}
+.pwt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pwt b{font-size:14.5px}.pwt span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.pwa .btn{flex:none;padding:8px 16px}.pwx{flex:none;border:0;background:transparent;font-size:20px;color:var(--muted);cursor:pointer;padding:2px 6px}
+.pwsh{display:inline-block;vertical-align:-2px;color:#2f5f93}
+.mhome .pwa{margin:0;padding:10px 12px}.mhome .pwa img{width:40px;height:40px}
 body.pxfocus .side,body.pxfocus .top,body.pxfocus #bnav{display:none!important}
 body.pxfocus .app{grid-template-columns:1fr!important}body.pxfocus .main{margin-left:0!important}
 body.pxfocus .content{max-width:none;padding:24px}
@@ -1393,6 +1405,17 @@ function deskHome(){const h=hs0||homeStats();
     ${S.qz.wrong.length?`<button class="btn sm sp" data-act="go" data-v="quiz" style="margin-top:6px">Ôn ${S.qz.wrong.length} câu trắc nghiệm sai</button>`:''}</div>
   </div></div>`}
 let hs0=null;
+/* ---------- Cài như app (PWA) ---------- */
+let PWA_EVT=null;
+const PWA_STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const PWA_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA_EVT=e;if(S.view==='home'||S.view==='tools')render({soft:true})});
+window.addEventListener('appinstalled',()=>{PWA_EVT=null;toast('Đã cài Hán ngữ Momo vào máy');render({soft:true})});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!IN_CLAUDE)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function pwaCard(compact){if(PWA_STANDALONE()||IN_CLAUDE)return '';if(compact&&localStorage.getItem('momo.pwaHide'))return '';
+  const how=PWA_EVT?'':PWA_IOS?'Bấm nút <b>Chia sẻ</b> <svg class="pwsh" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg> trong Safari, rồi chọn <b>Thêm vào MH chính</b>.':'Mở menu trình duyệt (⋮), chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.';
+  return `<div class="card pwa ${compact?'pwc':''}"><img src="icons/icon-192.png" alt="" width="46" height="46"><div class="pwt"><b>Cài Hán ngữ Momo như app</b><span>${how||'Mở nhanh từ màn hình chính, vẫn xem bài và nghe khi mất mạng.'}</span></div>
+   ${PWA_EVT?'<button class="btn sp" data-act="pwaInstall">Cài đặt</button>':''}${compact?'<button class="pwx sp" data-act="pwaHide" aria-label="Ẩn">×</button>':''}</div>`}
 function mobileHome(){
   const td=dayKey(),goal=S.goal||10,done=dayCount(td),ok=done>=goal;
   const days=S.days||{};let st=0;{let t=new Date();if(!days[dayKey(t)])t.setDate(t.getDate()-1);while(days[dayKey(t)]){st++;t.setDate(t.getDate()-1)}}
@@ -1407,6 +1430,7 @@ function mobileHome(){
   const feat=(v,ic,t,sub,col,tab,extra)=>`<button class="mf sp" data-act="${v==='drawer'?'drawer':'go'}" data-v="${v}"${tab?` data-tab="${tab}"`:''}><span class="mfi ${col}"><svg><use href="#${ic}"/></svg></span><b>${t}</b><span>${sub}</span>${extra||''}</button>`;
   return `<div class="mhome">
    <div class="mhi">${mascot('bounce')}<div><b>圣诞快乐!</b><span>Hôm nay mình ôn Bài ${les.n} · ${esc(les.zh)} nhé</span></div></div>
+   ${pwaCard(true)}
    <div class="m2">
     <button class="mc mgoal sp" data-act="goal" title="Chạm để đổi mục tiêu"><span class="mgl">Mục tiêu: <u>${goal}</u> từ</span><span class="mgn"><b>${done}</b>/${goal} từ</span>
      <span class="mbar"><i style="width:${Math.min(100,done/goal*100)}%"></i></span><span class="mgs">${ok?'Đủ mục tiêu':'Đánh dấu từ đã thuộc'}</span>${ok?'<span class="stamp">HÔM NAY<br>XONG</span>':''}</button>
@@ -2953,7 +2977,8 @@ function pxSum(){const li=PX.li,les=LESSONS[li],n=PX.q.length,ok=PX.q.filter(x=>
     <div class="card"><h3>Câu cần xem lại</h3>${wrong||'<div class="muted">Không sai câu nào!</div>'}</div></div>
    <div class="pxact" style="justify-content:center"><button class="btn ghost sp" data-act="pxQuit">Về danh sách bài</button>${ok<n?'<button class="btn sp" data-act="pxRedo">Làm lại câu sai</button>':''}</div></div>`}
 VIEWS.quiz=()=>!PX?pxHome():PX.done?pxSum():pxQ();
-const PXACT={pxL:d=>{PXL=+d.i;render({soft:true})},pxAll:()=>pxStart(PXL!=null?PXL:S.L,PXP.map(p=>p[0])),pxPart:d=>pxStart(PXL!=null?PXL:S.L,[d.p]),
+const PXACT={pwaInstall:async()=>{if(!PWA_EVT)return;PWA_EVT.prompt();try{await PWA_EVT.userChoice}catch(e){}PWA_EVT=null;render({soft:true})},pwaHide:()=>{localStorage.setItem('momo.pwaHide','1');render({soft:true})},
+pxL:d=>{PXL=+d.i;render({soft:true})},pxAll:()=>pxStart(PXL!=null?PXL:S.L,PXP.map(p=>p[0])),pxPart:d=>pxStart(PXL!=null?PXL:S.L,[d.p]),
   pxWrong:()=>{const li=PXL!=null?PXL:S.L;pxStart(li,PXP.map(p=>p[0]),Object.keys(((S.px||{})[li]||{}).wrong||{}))},
   pxRedo:()=>{const li=PX.li,w=PX.q.filter(x=>!PX.res[x.p+':'+x.i]).map(x=>x.p+':'+x.i);pxStart(li,PXP.map(p=>p[0]),w)},
   pxQuit:()=>{PX=null;render()},pxCheck:()=>pxCheck(),pxSelf:d=>pxSelf(d.v==='1'),
@@ -3082,7 +3107,7 @@ after.games=()=>{mountGames()};
 VIEWS.tools=()=>{
   const sets=[...new Set(S.custom.map(q=>q.set))];
   const notes=Object.entries(S.notes).filter(([,v])=>v&&v.trim());
-  return `<div class="title">Công cụ học tập</div>
+  return `<div class="title">Công cụ học tập</div>${pwaCard(false)}
   <div class="grid g2" style="margin-top:16px;align-items:start">
    <div class="card stack"><h3>📥 Nhập nhanh đề từ Word / Excel</h3>
     <div class="small muted">Dán danh sách câu hỏi. Mỗi câu cách nhau 1 dòng trống, đặt dấu <span class="kbd">*</span> trước đáp án đúng. Dòng “Giải thích:” là tùy chọn.</div>

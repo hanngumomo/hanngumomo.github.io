@@ -1,0 +1,17 @@
+{
+  "name": "Hán ngữ cùng Momo · Ôn tập HSK 3",
+  "short_name": "Hán ngữ Momo",
+  "description": "Ôn tập tiếng Trung theo Giáo trình Hán ngữ 3 và 4, trình độ HSK 3.",
+  "lang": "vi",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#c4e0f3",
+  "theme_color": "#c4e0f3",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
