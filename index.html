@@ -904,6 +904,9 @@ html.dark-boot,body.dark{background-color:#0f1a26}
 .cfx{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:95;will-change:transform,opacity}
 .cfx-pts{position:fixed;z-index:96;pointer-events:none;font-weight:800;font-size:20px;color:var(--butter-d);text-shadow:0 2px 8px rgba(0,0,0,.18);will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){#snow{display:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* chữ Hán xen trong câu tiếng Việt: cùng cỡ chữ, cùng đường cơ sở */
+.pxqt .hz,.pxstage .pxqt .hz,.opt .hz,.pxstage .opt .hz,.pxside .hz{font-size:1.04em;line-height:1;vertical-align:baseline}
+.opt>span:not(.L){line-height:1.45}
 </style>
 </head>
 <body>
@@ -1626,7 +1629,8 @@ function miniHTML(id,m){const done=S.mini[id];
   return `<div data-mini="${id}"><div style="font-weight:700;margin-bottom:8px">${hzify(m.q)}</div><div class="opts">${m.o.map((o,i)=>`<button class="opt sp" data-act="mini" data-id="${id}" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span class="hz">${esc(o)}</span></button>`).join('')}</div>
    <div class="acc"><div><div class="hintbox" style="margin-top:10px"></div></div></div>${done!=null?`<div class="small muted" style="margin-top:6px">Lần trước: ${done?'✅ đúng':'❌ sai'}</div>`:''}</div>`;
 }
-function hzify(s){return esc(s).replace(/([\u4e00-\u9fff…“”，。？！、（）＿_]+)/g,'<span class="hz">$1</span>')}
+function hzify(s){return esc(s).replace(/([\u4e00-\u9fff…“”「」『』《》【】，。？！、：；～（）＿_₁₂₃]+)/g,'<span class="hz">$1</span>')}
+function hzOpt(o){return /[A-Za-zÀ-ỹ]/.test(o)?hzify(o):(/[\u4e00-\u9fff]/.test(o)?`<span class="hz">${esc(o)}</span>`:esc(o))}
 
 /* ---------- PRACTICE ---------- */
 VIEWS.practice=()=>{
@@ -2985,7 +2989,7 @@ function pxQ(){const {x,it}=pxCur(),st=PX.st,les=LESSONS[PX.li],pi=PXP.findIndex
   const dots=PX.q.map((y,k)=>{const v=PX.res[y.p+':'+y.i];return `<i class="${k===PX.k?'cur':''} ${v===1?'ok':v===0?'no':''}"></i>`}).join('');
   const done=st.ok!=null&&st.ok!=='?';let main='',fb='';
   if(x.p==='mc'){main=`<div class="pxqt">${hzify(it.q)}</div><div class="opts pxopts">${it.o.map((o,i)=>{let c='';if(done){c=i===it.a?'right':i===st.pick?'wrong':'dim'}else if(st.pick===i)c='sel';
-      return `<button class="opt sp ${c}" data-act="pxPick" data-i="${i}" ${done?'disabled':''}><span class="L">${'ABCD'[i]}</span><span class="${/[\u4e00-\u9fff]/.test(o)?'hz':''}">${esc(o)}</span></button>`}).join('')}</div>`;
+      return `<button class="opt sp ${c}" data-act="pxPick" data-i="${i}" ${done?'disabled':''}><span class="L">${'ABCD'[i]}</span><span>${hzOpt(o)}</span></button>`}).join('')}</div>`;
     if(done)fb=(st.ok?'Chính xác! ':`Đáp án đúng: <b>${'ABCD'[it.a]}</b>. `)+hzify(it.e)}
   else if(x.p==='order'){main=`<div class="pxqt">Sắp xếp các từ sau thành câu hoàn chỉnh</div>
       <div class="pxslot ${done?(st.ok?'ok':'no'):''}">${st.pick.length?st.pick.map((j,k)=>`<button class="pxtile hz sp" data-act="pxUn" data-k="${k}" ${done?'disabled':''}>${esc(it.t[j])}</button>`).join(''):'<span class="pxph0">Chạm vào thẻ từ bên dưới để ghép câu</span>'}<span class="pxend">。</span></div>
@@ -2997,7 +3001,8 @@ function pxQ(){const {x,it}=pxCur(),st=PX.st,les=LESSONS[PX.li],pi=PXP.findIndex
       fb=`${st.ok===true?'Chính xác!':st.ok==='?'?'Câu của bạn hơi khác đáp án mẫu. So sánh rồi tự chấm nhé:':st.ok?'Bạn chấm là đúng.':'Bạn chấm là chưa đúng.'}
        ${(()=>{const L=pxLcs(pxNorm(st.txt),pxNorm(best));return `<div class="pxcmp"><div><em>Bạn viết</em><span class="hz">${st.ok===true?esc(st.txt):L.a}</span></div><div><em>Đáp án gần nhất</em><span class="hz">${st.ok===true?esc(best):L.b}。</span></div></div>`})()}<div class="small muted">${esc(it.n)}</div>
        ${st.ok==='?'?`<div class="pxself"><button class="sp sg2" data-act="pxSelf" data-v="1">Mình đúng</button><button class="sp sg0" data-act="pxSelf" data-v="0">Mình sai</button></div>`:''}`}}
-  else{const bank=PRAC[PX.li].fill.bank;const parts=it.s.split('___');
+  else{const fl=PRAC[PX.li].fill,usedN={},seenN={};fl.qs.forEach((q,i)=>{if(PX.res['fill:'+i]===1)usedN[q.a]=(usedN[q.a]||0)+1});
+    const bank=fl.bank.filter(w=>{seenN[w]=(seenN[w]||0)+1;return seenN[w]>(usedN[w]||0)});const parts=it.s.split('___');
     main=`<div class="pxbank pxwb">${bank.map(w=>`<button class="pxtile hz sp ${st.pick===w?'on':''} ${done&&w===it.a?'right':''}" data-act="pxFill" data-w="${esc(w)}" ${done?'disabled':''}>${esc(w)}</button>`).join('')}</div>
       <div class="pxfs hz">${esc(parts[0])}<span class="pxblank ${done?(st.ok?'ok':'no'):st.pick?'on':''}">${st.pick?esc(st.pick):'\u00a0'}</span>${esc(parts[1]||'')}</div>`;
     if(done)fb=(st.ok?'Chính xác! ':`Đáp án: <b class="hz">${esc(it.a)}</b>. `)+esc(it.e)}
