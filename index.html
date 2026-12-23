@@ -948,6 +948,10 @@ body.wm-lock{overflow:hidden}
 .wm-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
 .wm-nav button{border:2.5px solid #2b3a55;background:#fff;border-radius:99px;font-weight:700;font-size:15px;padding:8px 16px;cursor:pointer;color:#1e3a66;font-family:inherit;box-shadow:0 3px 0 rgba(43,58,85,.2)}
 .wm-nav span{font-weight:700;color:#4d6f9c;font-size:14px}
+.wm-tabs{display:none;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.wm-tab{border:2.5px solid #2b3a55;background:#fff;border-radius:14px;font-size:24px;line-height:1;padding:6px 14px;cursor:pointer;color:#1f4e6b;box-shadow:0 3px 0 rgba(43,58,85,.2)}
+.wm-tab.on{background:#dff0fb;box-shadow:none;transform:translateY(2px)}
+body.dark .wm-tab{background:#1b2b3e;border-color:#8cc7e8;color:#8cc7e8}body.dark .wm-tab.on{background:#24404f}
 .wm-src{margin-top:12px;text-align:center;font-size:11px;color:#8da0b8}
 .wm-load{padding:36px 0;color:#6f8bb0;font-weight:600;font-size:14px}
 body.dark .wm{background:#172536;border-color:#8cc7e8;color:#e7e4dd;box-shadow:0 10px 0 rgba(0,0,0,.35)}
@@ -960,8 +964,8 @@ body.dark .wm-dr{stroke:#8cc7e8}body.dark .wm-re{background:#24404f;border-color
 body.dark .wm-h,body.dark .wm-meta,body.dark .wm-ex .vi,body.dark .wm-nav span{color:#9ab8d6}
 @media (max-width:640px){
  .wm-back{align-items:flex-end;padding:0}
- .wm{border-radius:28px 28px 0 0;border-bottom:0;max-height:92vh;animation:wmSheet .26s var(--spring)}.wm-in{padding:20px 16px 18px}.wm-ch.few{flex:1 1 150px}
- .wm-hz{font-size:48px}.wm-top{gap:12px}.wm-ch{flex:1 1 150px}.wm-big{width:min(160px,100%)}
+ .wm{border-radius:28px 28px 0 0;border-bottom:0;max-height:92vh;animation:wmSheet .26s var(--spring)}.wm-in{padding:20px 16px 18px}.wm-ch.few{flex:1 1 100%}
+ .wm-hz{font-size:48px}.wm-top{gap:12px}.wm-tabs{display:flex}.wm-ch{display:none;flex:1 1 100%;max-width:none}.wm-ch.cur{display:block}.wm-big{width:min(160px,100%)}
  .wm-ex .zh{font-size:22px}
 }
 @keyframes wmSheet{from{transform:translateY(100%)}to{transform:none}}
@@ -3346,7 +3350,8 @@ function wmRender(){const {li,i}=WM,les=LESSONS[li],w=les.vocab[i],ex=w[4],tok=+
    <div class="wm-top"><div><div class="wm-py">${esc(w[1])}</div><div class="wm-hz hz">${esc(w[0])}</div></div>
     <div><div class="row" style="gap:8px;flex-wrap:wrap">${w[2]?`<span class="tag">${esc(w[2])}</span>`:''}${spk(clean,'',w[1])}</div><div class="wm-vi">${esc(w[3])}</div><div class="small muted">Bài ${les.n} · ${i+1}/${les.vocab.length}</div></div></div>
    <div class="wm-h">Thứ tự nét viết</div>
-   <div class="wm-chars">${chars.map(c=>`<div class="wm-ch ${chars.length<3?'few':''}" data-c="${esc(c)}"><div class="wm-load">Đang tải nét chữ…</div></div>`).join('')}</div>
+   ${chars.length>1?`<div class="wm-tabs">${chars.map((c,k)=>`<button class="wm-tab hz${k===0?' on':''}" data-act="wmChar" data-k="${k}">${esc(c)}</button>`).join('')}</div>`:''}
+   <div class="wm-chars">${chars.map((c,k)=>`<div class="wm-ch ${chars.length<3?'few':''}${k===0?' cur':''}" data-c="${esc(c)}"><div class="wm-load">Đang tải nét chữ…</div></div>`).join('')}</div>
    ${ex?`<div class="wm-h">Câu ví dụ</div><div class="wm-ex"><div style="flex:1"><div class="zh hz">${hzify(ex[0])}</div><div class="py">${esc(ex[1])}</div><div class="vi">${esc(ex[2])}</div></div>${spk(ex[0],'',ex[1])}</div>`:''}
    <div class="wm-nav"><button data-act="wmNav" data-d="-1">← Từ trước</button><span>${i+1} / ${les.vocab.length}</span><button data-act="wmNav" data-d="1">Từ sau →</button></div>
    <div class="wm-src">Dữ liệu nét chữ: Make Me a Hanzi (Arphic Public License)</div></div>`;
@@ -3355,8 +3360,8 @@ function wmRender(){const {li,i}=WM,les=LESSONS[li],w=les.vocab[i],ex=w[4],tok=+
     hzLoad(c).then(d=>{if(tok!==WMT||!box)return;box.dataset.n=d.s.length;wmFillChar(box,d,c)}).catch(()=>{if(tok!==WMT||!box)return;box.innerHTML='<div class="wm-load">Chưa tải được nét chữ này. Kiểm tra mạng rồi thử lại nhé.</div>'})})}
 let WMU=0;
 function wmFillChar(box,d,c){const id='w'+(++WMU);
-  box.innerHTML=`<div class="wm-big" id="${id}">${hzAnim(d,id)}</div><div class="wm-meta"><span class="hz" style="font-size:20px">${esc(c)}</span><span>${d.s.length} nét</span><button class="wm-re" data-act="wmReplay" data-c="${esc(c)}">↻ Viết lại</button></div><div class="wm-steps">${hzSteps(d)}</div>`}
-const WMACT={vWord:d=>wmOpen(S.L,+d.i),wmClose:()=>wmClose(),
+  box.innerHTML=`<div class="wm-big" id="${id}">${hzAnim(d,id)}</div><div class="wm-meta"><span class="hz" style="font-size:20px">${esc(c)}</span><span>${d.s.length} nét</span><button class="wm-re" data-act="wmReplay" data-c="${esc(c)}">↻ Viết lại</button></div>`}
+const WMACT={wmChar:(d,t)=>{const root=$('#wm');root.querySelectorAll('.wm-tab').forEach(b=>b.classList.toggle('on',b===t));root.querySelectorAll('.wm-ch').forEach((b,i)=>b.classList.toggle('cur',i===+d.k));const box=root.querySelectorAll('.wm-ch')[+d.k];if(box)hzLoad(box.dataset.c).then(x=>{const big=box.querySelector('.wm-big');if(big)big.innerHTML=hzAnim(x,big.id)}).catch(()=>{})},vWord:d=>wmOpen(S.L,+d.i),wmClose:()=>wmClose(),
   wmBack:(d,t,e)=>{if(e.target===t)wmClose()},
   wmNav:d=>{if(!WM)return;const n=LESSONS[WM.li].vocab.length;WM.i=(WM.i+ +d.d+n)%n;wmRender()},
   wmReplay:d=>{const box=$('#wm').querySelector(`.wm-ch[data-c="${d.c}"]`);if(!box)return;hzLoad(d.c).then(x=>{const big=box.querySelector('.wm-big');if(big)big.innerHTML=hzAnim(x,big.id)})}};
