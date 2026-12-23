@@ -907,6 +907,64 @@ html.dark-boot,body.dark{background-color:#0f1a26}
 /* chữ Hán xen trong câu tiếng Việt: cùng cỡ chữ, cùng đường cơ sở */
 .pxqt .hz,.pxstage .pxqt .hz,.opt .hz,.pxstage .opt .hz,.pxside .hz{font-size:1.04em;line-height:1;vertical-align:baseline}
 .opt>span:not(.L){line-height:1.45}
+
+/* ===== Chi tiết từ: nét viết + câu ví dụ ===== */
+.vhz.tap{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:2px 8px;margin-left:-8px;transition:background .15s}
+.vhz.tap:hover,.vhz.tap:focus-visible{background:var(--sky-l);outline:none}
+.vpen{width:13px;height:13px;fill:none;stroke:currentColor;opacity:.45;flex:none}
+body.wm-lock{overflow:hidden}
+.wm-back{position:fixed;inset:0;background:rgba(30,50,80,.5);backdrop-filter:blur(3px);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.wm-back.on{display:flex;animation:wmFade .18s ease}
+@keyframes wmFade{from{opacity:0}to{opacity:1}}
+@keyframes wmUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.wm{background:#fffdf8;border:3px solid #2b3a55;border-radius:28px;box-shadow:0 10px 0 rgba(43,58,85,.22);width:min(780px,100%);max-height:min(90vh,880px);overflow:hidden;position:relative;animation:wmUp .22s var(--spring);color:#1e3a66;display:flex;flex-direction:column}
+.wm-in{overflow-y:auto;padding:24px 26px 20px;flex:1;min-height:0;overscroll-behavior:contain}
+.wm-x{position:absolute;z-index:2;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:2.5px solid #2b3a55;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#2b3a55;display:grid;place-items:center}
+.wm-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding-right:46px}
+.wm-hz{font-size:60px;line-height:1.1;color:#1f4e6b}
+.wm-py{font-size:22px;font-weight:700;color:#2f6fb5}
+.wm-vi{font-size:19px;font-weight:700;margin:6px 0 4px}
+.wm-h{font-size:15px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#4d6f9c;margin:20px 0 10px}
+.wm-chars{display:flex;gap:14px;flex-wrap:wrap}
+.wm-ch{background:#fff;border:2px solid #cfe3f3;border-radius:22px;padding:12px;flex:1 1 200px;max-width:340px;text-align:center}
+.wm-ch.few{flex:0 1 230px}
+.wm-big{width:min(170px,100%);aspect-ratio:1;margin:0 auto;border-radius:14px;overflow:hidden;position:relative;background:#fffdf8}
+.wm-big svg,.wm-step svg{display:block;width:100%;height:100%}
+.wm-meta{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 10px;font-size:14px;font-weight:700;color:#4d6f9c}
+.wm-re{border:2px solid #2b3a55;background:#dff0fb;border-radius:99px;font-weight:700;font-size:13px;padding:4px 12px;cursor:pointer;color:#1e3a66;font-family:inherit}
+.wm-steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wm-step{width:40px;height:40px;border-radius:8px;background:#fffdf8;border:1.5px solid #d7e6f3;position:relative;overflow:hidden}
+.wm-step i{position:absolute;right:2px;bottom:0;font:700 10px Quicksand,sans-serif;color:#7a8fa9;font-style:normal}
+.wm-g{stroke:#c9d9ea;stroke-width:8;stroke-dasharray:24 18;fill:none}
+.wm-gh{fill:#e4edf6}
+.wm-dn{fill:#2b3a55}
+.wm-cur{fill:#e8743b}
+.wm-dr{fill:none;stroke:#1f4e6b;stroke-width:150;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len) 4000;stroke-dashoffset:var(--len);opacity:0;animation:wmDraw var(--dur) linear var(--del) both}
+@keyframes wmDraw{0%{opacity:1;stroke-dashoffset:var(--len)}100%{opacity:1;stroke-dashoffset:0}}
+.wm-ex{background:#fff;border:2px solid #cfe3f3;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.wm-ex .zh{font-size:26px;line-height:1.45;color:#1f4e6b}
+.wm-ex .py{font-size:16px;font-weight:600;color:#2f6fb5;margin-top:2px}
+.wm-ex .vi{font-size:16px;color:#4b6b95;margin-top:4px}
+.wm-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.wm-nav button{border:2.5px solid #2b3a55;background:#fff;border-radius:99px;font-weight:700;font-size:15px;padding:8px 16px;cursor:pointer;color:#1e3a66;font-family:inherit;box-shadow:0 3px 0 rgba(43,58,85,.2)}
+.wm-nav span{font-weight:700;color:#4d6f9c;font-size:14px}
+.wm-src{margin-top:12px;text-align:center;font-size:11px;color:#8da0b8}
+.wm-load{padding:36px 0;color:#6f8bb0;font-weight:600;font-size:14px}
+body.dark .wm{background:#172536;border-color:#8cc7e8;color:#e7e4dd;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+body.dark .wm-x,body.dark .wm-nav button{background:#1b2b3e;border-color:#8cc7e8;color:#e7e4dd}
+body.dark .wm-hz,body.dark .wm-ex .zh{color:#8cc7e8}body.dark .wm-py,body.dark .wm-ex .py{color:#83bce4}
+body.dark .wm-ch,body.dark .wm-ex{background:#1b2b3e;border-color:#26405a}
+body.dark .wm-big,body.dark .wm-step{background:#152835;border-color:#26405a}
+body.dark .wm-gh{fill:#26405a}body.dark .wm-dn{fill:#e7e4dd}body.dark .wm-g{stroke:#34526f}
+body.dark .wm-dr{stroke:#8cc7e8}body.dark .wm-re{background:#24404f;border-color:#8cc7e8;color:#e7e4dd}
+body.dark .wm-h,body.dark .wm-meta,body.dark .wm-ex .vi,body.dark .wm-nav span{color:#9ab8d6}
+@media (max-width:640px){
+ .wm-back{align-items:flex-end;padding:0}
+ .wm{border-radius:28px 28px 0 0;border-bottom:0;max-height:92vh;animation:wmSheet .26s var(--spring)}.wm-in{padding:20px 16px 18px}.wm-ch.few{flex:1 1 150px}
+ .wm-hz{font-size:48px}.wm-top{gap:12px}.wm-ch{flex:1 1 150px}.wm-big{width:min(160px,100%)}
+ .wm-ex .zh{font-size:22px}
+}
+@keyframes wmSheet{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -1556,10 +1614,10 @@ VIEWS.theory=()=>{
 let vReveal=false;
 function vocabTab(){
   const les=L();
-  return `<div class="row between" style="margin-bottom:6px"><span class="muted small">Bấm vào vùng mờ để hiện pinyin / nghĩa — tự kiểm tra mặt chữ trước nhé.</span>
+  return `<div class="row between" style="margin-bottom:6px"><span class="muted small">Bấm vào vùng mờ để hiện pinyin / nghĩa. Bấm vào chữ Hán để xem nét viết và câu ví dụ.</span>
    <button class="btn ghost sm sp" data-act="vReveal">${vReveal?'🙈 Che lại':'👀 Hiện tất cả'}</button></div>
    <table class="vtable">${les.vocab.map((w,i)=>`<tr><td style="width:1%"><span class="muted small">${i+1}</span></td>
-    <td style="width:1%"><span class="vhz hz">${esc(w[0])}</span></td><td style="width:1%">${spk(w[0].replace(/[（()）]/g,''),'',w[1])}</td>
+    <td style="width:1%"><span class="vhz hz tap" data-act="vWord" data-i="${i}" role="button" tabindex="0" title="Xem nét viết và câu ví dụ">${esc(w[0])}<svg class="vpen" aria-hidden="true"><use href="#i-pen"/></svg></span></td><td style="width:1%">${spk(w[0].replace(/[（()）]/g,''),'',w[1])}</td>
     <td><span class="vpy ${vReveal?'':'blur'}" data-act="reveal">${esc(w[1])}</span> <span class="vpos">${esc(w[2]||'')}</span><br><span class="${vReveal?'':'blur'}" data-act="reveal">${esc(w[3])}</span></td>
     <td style="width:1%"><button class="chip sp ${S.known[S.L+'-'+i]?'on':''}" data-act="known" data-i="${i}">${S.known[S.L+'-'+i]?'✓ Đã thuộc':'Đánh dấu'}</button></td></tr>`).join('')}</table>`;
 }
@@ -3265,12 +3323,51 @@ function moveToken(id){
 }
 
 /* ================== EVENTS ================== */
+
+/* ===== Chi tiết từ: thứ tự nét + câu ví dụ ===== */
+const HZC={};
+function hzLoad(c){const cp=c.codePointAt(0).toString(16);return HZC[cp]||(HZC[cp]=fetch('hz/'+cp+'.json').then(r=>{if(!r.ok)throw new Error('hz');return r.json()}).catch(e=>{delete HZC[cp];throw e}))}
+const HZ_GRID='<path class="wm-g" d="M0 0L1024 1024M1024 0L0 1024M512 0V1024M0 512H1024"/><rect x="4" y="4" width="1016" height="1016" fill="none" stroke="#c9d9ea" stroke-width="8"/>';
+function medLen(m){let L=0;for(let i=1;i<m.length;i++)L+=Math.hypot(m[i][0]-m[i-1][0],m[i][1]-m[i-1][1]);return L}
+function hzAnim(d,id){let t=.15,defs='',lines='';
+  d.s.forEach((p,i)=>{const m=d.m[i],len=Math.ceil(medLen(m))+30,dur=Math.max(.4,Math.min(.95,len/1300));
+    defs+=`<clipPath id="${id}c${i}"><path d="${p}"/></clipPath>`;
+    lines+=`<path d="M${m.map(q=>q.join(' ')).join(' L')}" clip-path="url(#${id}c${i})" class="wm-dr" style="--len:${len};--dur:${dur.toFixed(2)}s;--del:${t.toFixed(2)}s"/>`;t+=dur+.2});
+  return `<svg viewBox="0 0 1024 1024" role="img" aria-label="Viết từng nét">${HZ_GRID}<g transform="scale(1,-1) translate(0,-900)"><defs>${defs}</defs>${d.s.map(p=>`<path class="wm-gh" d="${p}"/>`).join('')}${lines}</g></svg>`}
+function hzSteps(d){return d.s.map((_,i)=>`<div class="wm-step"><svg viewBox="0 0 1024 1024"><g transform="scale(1,-1) translate(0,-900)">${d.s.map((p,j)=>`<path class="${j<i?'wm-dn':j===i?'wm-cur':'wm-gh'}" d="${p}"/>`).join('')}</g></svg><i>${i+1}</i></div>`).join('')}
+let WM=null,WMT=0;
+function wmEnsure(){let b=document.getElementById('wmBack');if(!b){b=document.createElement('div');b.id='wmBack';b.className='wm-back';b.dataset.act='wmBack';b.innerHTML='<div class="wm" role="dialog" aria-modal="true" aria-label="Chi tiết từ vựng" id="wm"></div>';document.body.appendChild(b)}return b}
+function wmOpen(li,i){WM={li,i};wmEnsure().classList.add('on');document.body.classList.add('wm-lock');wmRender()}
+function wmClose(){WM=null;WMT++;const b=document.getElementById('wmBack');if(b)b.classList.remove('on');document.body.classList.remove('wm-lock')}
+function wmRender(){const {li,i}=WM,les=LESSONS[li],w=les.vocab[i],ex=w[4],tok=++WMT;
+  const chars=[...new Set([...w[0]].filter(c=>/[\u4e00-\u9fff]/.test(c)))];
+  const clean=w[0].replace(/[（()）]/g,'');
+  $('#wm').innerHTML=`<button class="wm-x" data-act="wmClose" aria-label="Đóng">×</button><div class="wm-in" id="wmIn">
+   <div class="wm-top"><div><div class="wm-py">${esc(w[1])}</div><div class="wm-hz hz">${esc(w[0])}</div></div>
+    <div><div class="row" style="gap:8px;flex-wrap:wrap">${w[2]?`<span class="tag">${esc(w[2])}</span>`:''}${spk(clean,'',w[1])}</div><div class="wm-vi">${esc(w[3])}</div><div class="small muted">Bài ${les.n} · ${i+1}/${les.vocab.length}</div></div></div>
+   <div class="wm-h">Thứ tự nét viết</div>
+   <div class="wm-chars">${chars.map(c=>`<div class="wm-ch ${chars.length<3?'few':''}" data-c="${esc(c)}"><div class="wm-load">Đang tải nét chữ…</div></div>`).join('')}</div>
+   ${ex?`<div class="wm-h">Câu ví dụ</div><div class="wm-ex"><div style="flex:1"><div class="zh hz">${hzify(ex[0])}</div><div class="py">${esc(ex[1])}</div><div class="vi">${esc(ex[2])}</div></div>${spk(ex[0],'',ex[1])}</div>`:''}
+   <div class="wm-nav"><button data-act="wmNav" data-d="-1">← Từ trước</button><span>${i+1} / ${les.vocab.length}</span><button data-act="wmNav" data-d="1">Từ sau →</button></div>
+   <div class="wm-src">Dữ liệu nét chữ: Make Me a Hanzi (Arphic Public License)</div></div>`;
+  $('#wmIn').scrollTop=0;
+  chars.forEach(c=>{const box=$('#wm').querySelector(`.wm-ch[data-c="${c}"]`);
+    hzLoad(c).then(d=>{if(tok!==WMT||!box)return;box.dataset.n=d.s.length;wmFillChar(box,d,c)}).catch(()=>{if(tok!==WMT||!box)return;box.innerHTML='<div class="wm-load">Chưa tải được nét chữ này. Kiểm tra mạng rồi thử lại nhé.</div>'})})}
+let WMU=0;
+function wmFillChar(box,d,c){const id='w'+(++WMU);
+  box.innerHTML=`<div class="wm-big" id="${id}">${hzAnim(d,id)}</div><div class="wm-meta"><span class="hz" style="font-size:20px">${esc(c)}</span><span>${d.s.length} nét</span><button class="wm-re" data-act="wmReplay" data-c="${esc(c)}">↻ Viết lại</button></div><div class="wm-steps">${hzSteps(d)}</div>`}
+const WMACT={vWord:d=>wmOpen(S.L,+d.i),wmClose:()=>wmClose(),
+  wmBack:(d,t,e)=>{if(e.target===t)wmClose()},
+  wmNav:d=>{if(!WM)return;const n=LESSONS[WM.li].vocab.length;WM.i=(WM.i+ +d.d+n)%n;wmRender()},
+  wmReplay:d=>{const box=$('#wm').querySelector(`.wm-ch[data-c="${d.c}"]`);if(!box)return;hzLoad(d.c).then(x=>{const big=box.querySelector('.wm-big');if(big)big.innerHTML=hzAnim(x,big.id)})}};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act=vWord]')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');
   if(!t){if(popEl&&!e.target.closest('.pop'))closePop();return}
   const a=t.dataset.act,d=t.dataset;
   if(a!=='word'&&!t.closest('.pop'))closePop();
   if(PXACT[a]){PXACT[a](d);return}
+  if(WMACT[a]){WMACT[a](d,t,e);return}
   switch(a){
     case 'goal':{const G=[5,10,15,20,30];S.goal=G[(G.indexOf(S.goal||10)+1)%G.length];save();render({soft:true});break}
     case 'sideMini':{const on=!document.body.classList.contains('side-mini');document.body.classList.toggle('side-mini',on);try{localStorage.setItem('momo.side',on?'mini':'')}catch(e){}break}
@@ -3384,7 +3481,7 @@ document.addEventListener('input',e=>{
   const pm=e.target.dataset.pomo;if(pm){const v=Math.max(1,Math.min(90,+e.target.value||1));S.pomo[pm]=v;save();if(!P.run&&((pm==='focus'&&P.mode==='focus')||(pm==='brk'&&P.mode==='brk'))){P.left=v*60;renderShell();const b=$('#pomoT2');if(b)b.textContent=fmt(P.left)}}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');closePop()}
+  if(e.key==='Escape'){if(WM)wmClose();$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');closePop()}
   if(S.view==='quiz'&&Q&&!Q.done&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>-1&&Q.picked==null){const i=k%4;if(i<Q.list[Q.i].o.length&&!Q.elim.includes(i))pickAnswer(i)}else if(e.key==='Enter'&&Q.picked!=null)nextQ()}
   if(e.key==='Enter'&&e.target.id==='tyIn'&&!e.shiftKey){e.preventDefault();($('#tyRes').classList.contains('open')?$('[data-act="tyNav"][data-d="1"]'):$('[data-act="tyCheck"]')).click();return}
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)&&!$('.dlg')){

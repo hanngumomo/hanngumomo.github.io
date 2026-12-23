@@ -1,0 +1,1 @@
+Dữ liệu thứ tự nét chữ Hán trong thư mục này lấy từ dự án Make Me a Hanzi (https://github.com/skishore/makemeahanzi) qua gói hanzi-writer-data (https://github.com/chanind/hanzi-writer-data), theo giấy phép Arphic Public License (xem ARPHICPL.TXT).
